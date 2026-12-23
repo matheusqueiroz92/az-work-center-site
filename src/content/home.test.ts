@@ -7,7 +7,6 @@ import {
   homeMethod,
   homeProblems,
   homeSectionIds,
-  homeTrust,
 } from "@/content/home";
 
 describe("home copy", () => {
@@ -25,9 +24,18 @@ describe("home copy", () => {
   });
 
   it("preserva a headline, os CTAs e as contagens de conteúdo", () => {
+    expect(homeHero.eyebrow).toBe("Disponíveis para novos projetos");
     expect(homeHero.title).toBe(
       "Tecnologia que elimina gargalos e acelera empresas.",
     );
+    expect(homeHero.text).toBe(
+      "Desenvolvemos sistemas sob medida, automações com inteligência artificial e estruturas digitais para empresas que querem operar melhor e crescer com mais controle.",
+    );
+    expect(homeHero.primaryCta.label).toBe("Solicitar diagnóstico");
+    expect(homeHero.secondaryCta.label).toBe("Conhecer soluções");
+    expect(homeHero.eyebrow).not.toMatch(/Tecnologia aplicada a negócios/);
+    expect(homeHero.eyebrow).not.toMatch(/Vitória da Conquista/);
+    expect(homeHero.eyebrow).not.toMatch(/•/);
     expect(homeHero.primaryCta.href).toBe("/contato");
     expect(homeHero.secondaryCta.href).toBe("/solucoes");
     expect(homeProblems.items).toHaveLength(5);
@@ -52,9 +60,20 @@ describe("home copy", () => {
       "Entregas validadas.",
       "Evolução priorizada.",
     ]);
-    expect(homeEngagement.modes).toHaveLength(4);
-    expect(homeTrust.items).toHaveLength(6);
-    expect(homeCta.action.href).toBe("/contato");
+    expect(homeEngagement.formats).toHaveLength(4);
+    expect(homeEngagement.formatsLabel).toBe("Depois do diagnóstico");
+    expect(homeEngagement.formats[1]?.description).toBe(
+      "Organiza entregas previsíveis em marcos claros de construção e validação.",
+    );
+    expect(homeEngagement.commitment.title).toBe("Em qualquer formato");
+    expect(homeEngagement.cta).toEqual({
+      label: "Começar pelo diagnóstico",
+      href: "/contato",
+    });
+    expect(homeCta.submitLabel).toBe("Enviar contexto");
+    expect(homeCta.requiredNote).toBe("Todos os campos são obrigatórios.");
+    expect(homeCta.alternative.href).toBe("/contato");
+    expect(homeCta.fallback.href).toBe("/contato");
   });
 
   it("não usa linguagem de placeholder ou prova não aprovada", () => {
@@ -63,7 +82,6 @@ describe("home copy", () => {
       homeProblems,
       homeMethod,
       homeEngagement,
-      homeTrust,
       homeCta,
     });
 

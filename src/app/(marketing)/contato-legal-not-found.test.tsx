@@ -22,7 +22,6 @@ import { howWeWork } from "@/content/how-we-work";
 import { legalPages } from "@/content/legal";
 import { navigation } from "@/content/navigation";
 import { notFoundContent } from "@/content/not-found";
-import { solutionsIndex } from "@/content/solutions-index";
 import { listSolutions } from "@/lib/solutions";
 
 afterEach(() => {
@@ -101,7 +100,7 @@ describe("contato, legal e 404", () => {
       container.querySelector("main")?.hasAttribute("data-header-overlay"),
     ).toBe(false);
     expect(form).not.toBeNull();
-    expect(form?.getAttribute("method")?.toLowerCase()).toBe("post");
+    expect(form?.hasAttribute("method")).toBe(false);
     expect(form?.getAttribute("action") ?? "").not.toMatch(
       /[?&](name|email|phone|company|message)=/,
     );
@@ -129,10 +128,7 @@ describe("contato, legal e 404", () => {
     );
 
     const formSource = readFileSync(
-      path.join(
-        process.cwd(),
-        "src/app/(marketing)/contato/_components/contact-form.tsx",
-      ),
+      path.join(process.cwd(), "src/components/contact/contact-form.tsx"),
       "utf8",
     );
     expect(formSource).not.toMatch(/from ["']zod["']/);
@@ -205,10 +201,9 @@ describe("contato, legal e 404", () => {
     const diagnosisHrefs = [
       navigation.cta.href,
       homeHero.primaryCta.href,
-      homeCta.action.href,
+      homeCta.alternative.href,
       about.cta.action.href,
       howWeWork.cta.action.href,
-      solutionsIndex.cta.action.href,
       ...listSolutions().map((solution) => solution.cta.action.href),
     ];
 

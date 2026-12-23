@@ -7,8 +7,10 @@ import {
   contactFieldLimits,
   contactFields,
   contactGenericFormError,
+  contactBriefSource,
   contactHoneypotField,
   contactMinElapsedMs,
+  contactSourceField,
   contactStartedAtField,
   type ContactField,
 } from "@/lib/contact-fields";
@@ -19,8 +21,10 @@ export {
   contactFieldLimits,
   contactFields,
   contactGenericFormError,
+  contactBriefSource,
   contactHoneypotField,
   contactMinElapsedMs,
+  contactSourceField,
   contactStartedAtField,
   type ContactField,
 };
@@ -29,11 +33,12 @@ const phonePattern = /^\+?[0-9]{10,15}$/;
 
 export type ContactLead = {
   name: string;
-  company: string;
   email: string;
-  phone?: string;
-  need: ContactNeedKind;
   message: string;
+  company?: string;
+  phone?: string;
+  need?: ContactNeedKind;
+  source?: typeof contactBriefSource;
 };
 
 export type ContactFormCandidate = {
@@ -46,6 +51,7 @@ export type ContactFormCandidate = {
   companyWebsite: string;
   startedAt: string;
   attemptId: string;
+  source: string;
 };
 
 export type ContactFormParseResult =
@@ -88,6 +94,7 @@ export function parseContactFormData(
   const companyWebsite = readSingleText(formData, contactHoneypotField);
   const startedAt = readSingleText(formData, contactStartedAtField);
   const attemptId = readSingleText(formData, contactAttemptField);
+  const source = readSingleText(formData, contactSourceField);
 
   if (
     name === null ||
@@ -98,7 +105,8 @@ export function parseContactFormData(
     message === null ||
     companyWebsite === null ||
     startedAt === null ||
-    attemptId === null
+    attemptId === null ||
+    source === null
   ) {
     return { ok: false, formError: contactGenericFormError };
   }
@@ -115,6 +123,7 @@ export function parseContactFormData(
       companyWebsite,
       startedAt,
       attemptId,
+      source,
     },
   };
 }
@@ -248,4 +257,51 @@ export function parseContactLead(candidate: ContactFormCandidate):
   }
 
   return { ok: true, lead };
+}
+
+const contactBriefSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(contactFieldLimits.name.min, contactFieldErrorMessages.name)
+    .max(contactFieldLimits.name.max, contactFieldErrorMessages.name),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(contactFieldLimits.email.min, contactFieldErrorMessages.email)
+    .max(contactFieldLimits.email.max, contactFieldErrorMessages.email)
+    .pipe(z.email({ error: contactFieldErrorMessages.email })),
+  message: z
+    .string()
+    .trim()
+    .min(contactFieldLimits.message.min, contactFieldErrorMessages.message)
+    .max(contactFieldLimits.message.max, contactFieldErrorMessages.message),
+});
+
+export function parseContactBrief(candidate: ContactFormCandidate):
+  | { ok: true; lead: ContactLead }
+  | {
+      ok: false;
+      fieldErrors: Partial<Record<ContactField, string[]>>;
+    } {
+  const parsed = contactBriefSchema.safeParse({
+    name: candidate.name,
+    email: candidate.email,
+    message: candidate.message,
+  });
+
+  if (!parsed.success) {
+    return { ok: false, fieldErrors: fieldErrorsFromZod(parsed.error) };
+  }
+
+  return {
+    ok: true,
+    lead: {
+      name: parsed.data.name,
+      email: parsed.data.email,
+      message: parsed.data.message,
+      source: contactBriefSource,
+    },
+  };
 }

@@ -20,31 +20,36 @@ export function ServicesSection() {
           id="solucoes-titulo"
           as="h2"
           size="h2"
-          maxWidth="editorial"
+          maxWidth="none"
           eyebrow={homeServices.eyebrow}
           title={homeServices.title}
           description={homeServices.description}
-          className="gap-3"
+          layout="split"
         />
-        <div className="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="min-w-0 lg:col-span-7">
-            {servicePreviews.map((service, index) => (
-              <ServiceOffer
-                key={service.slug}
-                service={service}
-                index={index}
-              />
-            ))}
-          </div>
-          <div
-            className="border-border relative hidden min-w-0 border p-6 lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:col-span-5 lg:block [@media(max-height:40rem)]:static"
-            aria-hidden="true"
-            data-service-story-frame=""
-          >
-            <div data-service-story-fallback="">
-              <ServiceStoryDiagram slug="sistemas-sob-medida" />
+        <div className="@container mt-10 lg:mt-14">
+          <div className="grid items-start gap-10 @min-[58rem]:grid-cols-12 @min-[58rem]:gap-12">
+            <div
+              className="min-w-0 @min-[58rem]:col-span-5"
+              data-service-story-list=""
+            >
+              {servicePreviews.map((service, index) => (
+                <ServiceOffer
+                  key={service.slug}
+                  service={service}
+                  index={index}
+                />
+              ))}
             </div>
-            <ServiceStoryLoader />
+            <div
+              className="border-border relative hidden min-w-0 overflow-hidden border @min-[58rem]:sticky @min-[58rem]:top-[calc(var(--header-height)+2rem)] @min-[58rem]:col-span-7 @min-[58rem]:block [@media(max-height:40rem)]:static"
+              aria-hidden="true"
+              data-service-story-frame=""
+            >
+              <div data-service-story-fallback="">
+                <ServiceStoryDiagram slug="sistemas-sob-medida" />
+              </div>
+              <ServiceStoryLoader />
+            </div>
           </div>
         </div>
       </Container>

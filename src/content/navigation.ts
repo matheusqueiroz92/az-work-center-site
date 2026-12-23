@@ -14,18 +14,40 @@ const navItemSchema = z.object({
   href: navHrefSchema,
 });
 
+const socialHrefSchema = z
+  .string()
+  .trim()
+  .refine((href) => {
+    try {
+      const url = new URL(href);
+
+      return url.protocol === "https:" && !href.includes("#");
+    } catch {
+      return false;
+    }
+  }, "href social deve ser https, sem âncora");
+
+const socialItemSchema = z.object({
+  label: z.string().trim().min(1),
+  href: socialHrefSchema,
+});
+
 export type NavItem = z.infer<typeof navItemSchema>;
 
 const footerGroupsSchema = z
   .object({
-    work: z.array(navItemSchema).min(1),
+    social: z.array(socialItemSchema).min(1),
     company: z.array(navItemSchema).min(1),
-    legal: z.array(navItemSchema),
+    work: z.array(navItemSchema).min(1),
+    legal: z.array(navItemSchema).min(1),
   })
   .superRefine((groups, context) => {
-    const hrefs = [...groups.work, ...groups.company, ...groups.legal].map(
-      (item) => item.href,
-    );
+    const hrefs = [
+      ...groups.social,
+      ...groups.company,
+      ...groups.work,
+      ...groups.legal,
+    ].map((item) => item.href);
     const seen = new Set<string>();
 
     for (const href of hrefs) {
@@ -50,6 +72,14 @@ const navigationSchema = z.object({
 export type FooterNavigation = z.infer<typeof footerGroupsSchema>;
 export type Navigation = z.infer<typeof navigationSchema>;
 
+const instagram = {
+  label: "Instagram",
+  href: "https://www.instagram.com/azworkcenter",
+};
+const linkedin = {
+  label: "LinkedIn",
+  href: "https://www.linkedin.com/in/az-work-center-214601216/",
+};
 const solucoes = { label: "Soluções", href: "/solucoes" };
 const comoTrabalhamos = {
   label: "Como trabalhamos",
@@ -57,13 +87,17 @@ const comoTrabalhamos = {
 };
 const sobre = { label: "Sobre", href: "/sobre" };
 const contato = { label: "Contato", href: "/contato" };
+const privacidade = { label: "Política de privacidade", href: "/privacidade" };
+const cookies = { label: "Política de cookies", href: "/cookies" };
+const termos = { label: "Termos de uso", href: "/termos" };
 
 export const navigation = navigationSchema.parse({
   primary: [solucoes, comoTrabalhamos, sobre],
   footer: {
-    work: [solucoes],
-    company: [comoTrabalhamos, sobre, contato],
-    legal: [],
+    social: [instagram, linkedin],
+    company: [sobre, contato],
+    work: [solucoes, comoTrabalhamos],
+    legal: [privacidade, cookies, termos],
   },
   cta: {
     label: "Solicitar diagnóstico",
@@ -76,8 +110,9 @@ export function listNavigationItems(
 ): readonly NavItem[] {
   return [
     ...nav.primary,
-    ...nav.footer.work,
     ...nav.footer.company,
+    ...nav.footer.work,
+    ...nav.footer.social,
     ...nav.footer.legal,
     nav.cta,
   ];
@@ -86,5 +121,10 @@ export function listNavigationItems(
 export function listFooterItems(
   nav: Navigation = navigation,
 ): readonly NavItem[] {
-  return [...nav.footer.work, ...nav.footer.company, ...nav.footer.legal];
+  return [
+    ...nav.footer.company,
+    ...nav.footer.work,
+    ...nav.footer.social,
+    ...nav.footer.legal,
+  ];
 }

@@ -12,6 +12,8 @@ export type ContactField = (typeof contactFields)[number];
 export const contactHoneypotField = "companyWebsite";
 export const contactStartedAtField = "startedAt";
 export const contactAttemptField = "attemptId";
+export const contactSourceField = "source";
+export const contactBriefSource = "solucoes";
 export const contactIdempotencyPrefix = "contact-lead/";
 
 const contactAttemptIdPattern =

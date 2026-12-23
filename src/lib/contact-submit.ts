@@ -12,6 +12,7 @@ import {
   contactGenericFormError,
   isHoneypotFilled,
   isUnrealisticFillTime,
+  parseContactBrief,
   parseContactFormData,
   parseContactLead,
   type ContactLead,
@@ -82,6 +83,7 @@ export async function submitContactLead(input: {
   frequencyKey?: string;
   frequencyLimiter?: ContactFrequencyLimiter;
   createAttemptId?: () => string;
+  intent?: "full" | "brief";
 }): Promise<ContactActionState> {
   const parsed = parseContactFormData(input.formData);
 
@@ -93,7 +95,10 @@ export async function submitContactLead(input: {
     };
   }
 
-  const leadResult = parseContactLead(parsed.candidate);
+  const isBrief = input.intent === "brief";
+  const leadResult = isBrief
+    ? parseContactBrief(parsed.candidate)
+    : parseContactLead(parsed.candidate);
 
   if (!leadResult.ok) {
     return {
@@ -113,7 +118,14 @@ export async function submitContactLead(input: {
     return { status: "blocked" };
   }
 
-  if (!isContactAttemptId(parsed.candidate.attemptId)) {
+  const createAttemptId = input.createAttemptId ?? createContactAttemptId;
+  let attemptId = parsed.candidate.attemptId.trim();
+
+  if (isBrief && attemptId === "") {
+    attemptId = createAttemptId();
+  }
+
+  if (!isContactAttemptId(attemptId)) {
     return { status: "blocked" };
   }
 
@@ -125,7 +137,7 @@ export async function submitContactLead(input: {
     }
   }
 
-  const idempotencyKey = contactIdempotencyKey(parsed.candidate.attemptId);
+  const idempotencyKey = contactIdempotencyKey(attemptId);
   const existing = inflightDeliveries.get(idempotencyKey);
 
   if (existing) {
@@ -136,7 +148,7 @@ export async function submitContactLead(input: {
     lead: leadResult.lead,
     provider: input.provider,
     idempotencyKey,
-    createAttemptId: input.createAttemptId ?? createContactAttemptId,
+    createAttemptId,
   }).finally(() => {
     inflightDeliveries.delete(idempotencyKey);
   });

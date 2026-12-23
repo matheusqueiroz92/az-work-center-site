@@ -2,18 +2,20 @@ import type { SolutionPage } from "@/types/content";
 
 export const produtosDigitaisMvp = {
   slug: "produtos-digitais-mvp",
-  title: "Produtos digitais",
-  shortTitle: "Produtos digitais",
+  title: "Produtos digitais e SaaS",
+  shortTitle: "Produtos digitais e SaaS",
   href: "/solucoes/produtos-digitais-mvp",
   preview: {
-    outcome:
-      "Transformamos ideias em produtos digitais validáveis, da descoberta à primeira versão funcional, com uma base técnica preparada para evoluir.",
-    summary:
-      "Da compreensão da ideia à base que pode crescer: descoberta, primeira versão e evolução, sem tratar o primeiro release como produto acabado.",
+    homeSummary:
+      "Transformamos ideias em MVPs, produtos digitais e plataformas SaaS preparados para validar, lançar e evoluir.",
+    indexLead:
+      "Transformamos ideias em produtos digitais validáveis, de MVPs a plataformas SaaS, com uma base técnica preparada para evoluir.",
+    indexDetail:
+      "Trabalhamos da descoberta à primeira versão funcional, validando a proposta antes de ampliar o investimento.",
     capabilities: [
       "Descoberta e validação",
-      "Primeira versão funcional",
-      "Evolução contínua",
+      "MVP e primeira versão funcional",
+      "Plataformas SaaS e evolução contínua",
     ],
   },
   intro: {
@@ -180,9 +182,9 @@ export const produtosDigitaisMvp = {
     },
   },
   seo: {
-    title: "Produtos digitais e MVPs",
+    title: "Produtos digitais e SaaS",
     description:
-      "Descoberta, MVP e evolução de produtos digitais e SaaS, com recorte validável e base técnica para crescer.",
+      "Descoberta, MVP e evolução de produtos digitais e SaaS, com recorte validável e base técnica para lançar e crescer.",
   },
   composition: "scope",
 } as const satisfies SolutionPage;

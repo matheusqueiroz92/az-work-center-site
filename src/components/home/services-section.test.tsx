@@ -11,6 +11,7 @@ import { ServicesSection } from "@/components/home/services-section";
 import { serviceGroupName } from "@/components/home/service-offer";
 import { homeServices } from "@/content/home";
 import { servicePreviews } from "@/content/services";
+import { listSolutions } from "@/lib/solutions";
 
 afterEach(() => {
   cleanup();
@@ -97,9 +98,7 @@ describe("ServicesSection", () => {
       expect(
         getAllByRole("heading", { level: 3, name: service.title }),
       ).toHaveLength(1);
-      expect(section?.textContent).toContain(service.outcome);
-      expect(section?.textContent).not.toContain(service.summary);
-      expect(section?.textContent).toContain(homeServices.frontsLabel);
+      expect(section?.textContent).toContain(service.homeSummary);
       expect(
         getByRole("link", {
           name: `${homeServices.ctaLabel} de ${service.title}`,
@@ -115,13 +114,29 @@ describe("ServicesSection", () => {
     expect(container.querySelectorAll("[data-service-offer]")).toHaveLength(4);
     expect(container.querySelectorAll("[data-service-body]")).toHaveLength(4);
     expect(container.querySelectorAll("[data-service-copy]")).toHaveLength(4);
-    expect(container.querySelectorAll("[data-service-fronts]")).toHaveLength(4);
+    expect(container.querySelector("[data-service-fronts]")).toBeNull();
+    expect(container.querySelector("[data-service-capabilities]")).toBeNull();
+    expect(section?.textContent).not.toMatch(/frentes de entrega/i);
     expect(container.querySelector("[data-service-index]")).toBeNull();
     expect(section?.textContent).not.toMatch(/\b0[1-4]\b/);
-    expect(section?.textContent).not.toMatch(/MVPs/);
     expect(section?.textContent).not.toMatch(/Growth/);
-    expect(section?.textContent).toContain("Produtos digitais");
+    expect(section?.textContent).toContain("Produtos digitais e SaaS");
     expect(section?.textContent).toContain("Web e vendas digitais");
+    expect(section?.querySelectorAll("article")).toHaveLength(4);
+    for (const solution of listSolutions()) {
+      for (const capability of solution.preview.capabilities) {
+        expect(section?.textContent).not.toContain(capability);
+      }
+      expect(section?.textContent).not.toContain(solution.preview.indexLead);
+      if (solution.preview.indexDetail) {
+        expect(section?.textContent).not.toContain(
+          solution.preview.indexDetail,
+        );
+      }
+    }
+    expect(section?.textContent).not.toContain(
+      "Automatizamos tarefas repetitivas e aceleramos atendimento, análise e decisão com IA aplicada e validação humana. Assim, liberamos tempo sem substituir a equipe.",
+    );
     expect(section?.textContent).not.toContain(
       "Operação centralizada, menos retrabalho e mais controle.",
     );
@@ -170,19 +185,22 @@ describe("ServicesSection", () => {
     expect(serviceOfferSource).toContain("name={serviceGroupName}");
     expect(serviceOfferSource).toContain("data-service-story-item");
     expect(serviceOfferSource).toContain("data-service-copy");
-    expect(serviceOfferSource).toContain("data-service-fronts");
+    expect(serviceOfferSource).not.toContain("data-service-fronts");
+    expect(serviceOfferSource).not.toContain("data-service-capabilities");
     expect(serviceOfferSource).not.toMatch(/padStart|data-service-index/);
     expect(serviceOfferSource).not.toMatch(/border-l/);
-    expect(serviceOfferSource).not.toMatch(/service\.summary/);
-    expect(globalsCss).not.toMatch(
-      /\[data-service-capabilities\][\s\S]{0,80}border-l/,
-    );
-    expect(globalsCss).toMatch(/\[data-service-capability\]::before/);
+    expect(serviceOfferSource).toContain("service.homeSummary");
+    expect(serviceOfferSource).not.toMatch(/service\.outcome|service\.summary/);
+    expect(globalsCss).not.toMatch(/\[data-service-capabilities\]/);
+    expect(globalsCss).not.toMatch(/\[data-service-capability\]/);
     expect(globalsCss).toMatch(/\[data-service-summary\]::before/);
     expect(globalsCss).toMatch(/\[data-service-copy\]::before/);
     expect(globalsCss).toMatch(
       /\[data-service-cta\]:focus-visible \{[\s\S]*outline: 3px/,
     );
+    expect(globalsCss).not.toMatch(/clamp\(10rem, 32vh, 16rem\)/);
+    expect(globalsCss).toMatch(/\[data-service-story-list\]/);
+    expect(container.querySelector("[data-service-story-list]")).toBeTruthy();
     expect(container.querySelector("[data-service-story-frame]")).toBeTruthy();
     expect(
       container.querySelector("[data-service-story-fallback]"),

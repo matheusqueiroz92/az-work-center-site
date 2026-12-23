@@ -10,7 +10,7 @@ Atualização de escopo (D-047): a apresentação dos fundadores agora pertence 
 ┌───────────────────────────────────────────────────────────────────────┐
 │ LOGO     Soluções  Projetos  Como trabalhamos  Sobre   [Diagnóstico] │
 ├───────────────────────────────────────────────────────────────────────┤
-│ [eyebrow local]                                                       │
+│ [disponibilidade]                                                     │
 │                                                                       │
 │ TECNOLOGIA QUE ELIMINA             ┌───────────────────────────────┐  │
 │ GARGALOS E ACELERA                 │ diagrama + interface real     │  │
@@ -25,7 +25,7 @@ Atualização de escopo (D-047): a apresentação dos fundadores agora pertence 
 │ 02 / SOLUÇÕES                     ┌────────────────────────────────┐  │
 │ [Sistemas]                        │ arte/interface sticky          │  │
 │ [Automação e IA]                  │ muda conforme item ativo       │  │
-│ [Produtos digitais]               └────────────────────────────────┘  │
+│ [Produtos digitais e SaaS]        └────────────────────────────────┘  │
 │ [Web e vendas digitais]                                               │
 ├───────────────────────────────────────────────────────────────────────┤
 │ 03 / COMO TRABALHAMOS                                                │
@@ -33,14 +33,9 @@ Atualização de escopo (D-047): a apresentação dos fundadores agora pertence 
 │ esteira horizontal no desktop; linha vertical no mobile               │
 │ resultado por etapa + CTA “Conhecer nosso método”                     │
 ├───────────────────────────────────────────────────────────────────────┤
-│ 04 / PROJETOS                                                        │
-│ [bloco provisório de capacidades enquanto cases não são publicados]  │
-├───────────────────────────────────────────────────────────────────────┤
-│ 05 / QUEM CONSTRÓI                [foto real Matheus + Lucas]          │
-│ Tecnologia com visão de negócio   [papéis / credenciais curtas]       │
-├───────────────────────────────────────────────────────────────────────┤
-│ 06 / CONFIANÇA                                                       │
-│ processo transparente / operação local / suporte / tecnologias       │
+│ 04 / FORMAS DE TRABALHAR                                             │
+│ diagnóstico → quatro linhas → faixa com parágrafo e CTA /contato    │
+│ #capacidades; sem H2 de confiança                                    │
 ├───────────────────────────────────────────────────────────────────────┤
 │ 07 / FAQ                         perguntas em accordion acessível     │
 ├───────────────────────────────────────────────────────────────────────┤
@@ -56,7 +51,7 @@ Atualização de escopo (D-047): a apresentação dos fundadores agora pertence 
 ┌──────────────────────────────┐
 │ LOGO                    MENU │
 ├──────────────────────────────┤
-│ eyebrow                      │
+│ [disponibilidade]            │
 │ TECNOLOGIA QUE               │
 │ ELIMINA GARGALOS             │
 │ E ACELERA EMPRESAS.         │
@@ -85,9 +80,9 @@ Atualização de escopo (D-047): a apresentação dos fundadores agora pertence 
 │ 03 construir                 │
 │ 04 evoluir                   │
 ├──────────────────────────────┤
-│ bloco provisório/cases       │
-├──────────────────────────────┤
-│ confiança                    │
+│ formas de trabalhar          │
+│ diagnóstico, quatro linhas,  │
+│ faixa com parágrafo e CTA    │
 ├──────────────────────────────┤
 │ FAQ                          │
 ├──────────────────────────────┤
@@ -114,11 +109,11 @@ HomePage (Server)
 │   ├── ProcessNarrative (Server, PNG oficial via next/image no desktop)
 │   ├── ProcessStationMark (Server, recorte do mesmo PNG no mobile)
 │   └── ProcessLine / ProcessMobileTrack (Server/CSS View Timeline; camada base + preenchimento recortado)
-├── ProjectsPlaceholder | FeaturedCases (Server)
-├── TrustSection (Server)
+├── EngagementSection (Server, #capacidades; lista editorial, sem diagrama)
 ├── FAQSection (Server shell)
 │   └── Accordion (Client)
-├── FinalCTA (Server)
+├── FinalCTA (Server, #diagnostico; superfície brand full-bleed, conteúdo no container padrão, sem card)
+│   └── ContactForm modo compacto (Client; tokens só após hidratação)
 └── SiteFooter (Server)
     └── CookiePreferencesButton (Client)
 ```
@@ -129,6 +124,7 @@ HomePage (Server)
 - `#problemas`;
 - `#solucoes`;
 - `#metodo`;
+- `#capacidades`;
 - `#projetos` somente quando publicado;
 - `#faq`;
 - `#diagnostico`.
@@ -149,7 +145,6 @@ body
 │   ├── section > h2
 │   ├── section > h2
 │   ├── section > h2
-│   ├── section > h2
 │   └── section > h2
 └── footer
 ```
@@ -162,8 +157,7 @@ body
 | Problema | light |
 | Soluções | dark |
 | Método | paper/light |
-| Projetos | variável conforme mídia |
-| Confiança | dark |
+| Formas de trabalhar | dark |
 | FAQ | light |
 | CTA final | brand |
 | Footer | ink/dark |

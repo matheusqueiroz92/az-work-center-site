@@ -15,17 +15,32 @@ async function readRequestFrequencyKey(): Promise<string | undefined> {
   }
 }
 
-export async function submitContactAction(
-  _previousState: ContactActionState,
+async function submitWithIntent(
   formData: FormData,
+  intent: "full" | "brief",
 ): Promise<ContactActionState> {
   try {
     return await submitContactLead({
       formData,
       provider: getContactProvider(),
       frequencyKey: await readRequestFrequencyKey(),
+      intent,
     });
   } catch {
     return { status: "unavailable" };
   }
+}
+
+export async function submitContactAction(
+  _previousState: ContactActionState,
+  formData: FormData,
+): Promise<ContactActionState> {
+  return submitWithIntent(formData, "full");
+}
+
+export async function submitSolutionsBriefAction(
+  _previousState: ContactActionState,
+  formData: FormData,
+): Promise<ContactActionState> {
+  return submitWithIntent(formData, "brief");
 }

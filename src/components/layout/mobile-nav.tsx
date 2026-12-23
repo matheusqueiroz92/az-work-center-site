@@ -48,9 +48,10 @@ function CloseIcon() {
 export type MobileNavProps = {
   items: readonly NavItem[];
   cta: NavItem;
+  currentHref?: string;
 };
 
-export function MobileNav({ items, cta }: MobileNavProps) {
+export function MobileNav({ items, cta, currentHref }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -85,6 +86,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
               <li key={item.href} className="border-border border-b">
                 <Link
                   href={item.href}
+                  aria-current={item.href === currentHref ? "page" : undefined}
                   className="text-foreground min-h-touch text-body-lg flex items-center py-4 font-semibold"
                   onClick={() => setOpen(false)}
                 >

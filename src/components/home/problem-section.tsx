@@ -36,50 +36,55 @@ export function ProblemSection() {
       aria-labelledby="problemas-titulo"
     >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
-            <SectionHeading
-              id="problemas-titulo"
-              as="h2"
-              size="h2"
-              maxWidth="none"
-              eyebrow={homeProblems.eyebrow}
-              title={homeProblems.title}
-              description={homeProblems.description}
-            />
-          </div>
-          <ol
-            data-problem-list
-            className="border-border min-w-0 border-t lg:col-span-7"
-          >
-            {homeProblems.items.map((item, index) => {
-              return (
-                <li key={item.title} className="border-border min-w-0 border-b">
-                  <details
-                    data-problem-item
-                    name={problemGroupName}
-                    open={index === 0 || undefined}
+        <div className="@container">
+          <div className="grid gap-12 @min-[58rem]:grid-cols-12 @min-[58rem]:items-start @min-[58rem]:gap-16">
+            <div className="min-w-0 @min-[58rem]:col-span-5">
+              <SectionHeading
+                id="problemas-titulo"
+                as="h2"
+                size="h2"
+                maxWidth="none"
+                eyebrow={homeProblems.eyebrow}
+                title={homeProblems.title}
+                description={homeProblems.description}
+              />
+            </div>
+            <ol
+              data-problem-list
+              className="border-border min-w-0 border-t @min-[58rem]:col-span-7"
+            >
+              {homeProblems.items.map((item, index) => {
+                return (
+                  <li
+                    key={item.title}
+                    className="border-border min-w-0 border-b"
                   >
-                    <summary data-problem-summary>
-                      <span
-                        role="heading"
-                        aria-level={3}
-                        className="text-h3 text-foreground min-w-0 flex-1 font-semibold wrap-break-word"
-                      >
-                        {item.title}
-                      </span>
-                      <ProblemMarker />
-                    </summary>
-                    <div data-problem-body>
-                      <p className="text-body text-muted-foreground max-w-text">
-                        {item.description}
-                      </p>
-                    </div>
-                  </details>
-                </li>
-              );
-            })}
-          </ol>
+                    <details
+                      data-problem-item
+                      name={problemGroupName}
+                      open={index === 0 || undefined}
+                    >
+                      <summary data-problem-summary>
+                        <span
+                          role="heading"
+                          aria-level={3}
+                          className="text-h3 text-foreground min-w-0 flex-1 font-semibold wrap-break-word"
+                        >
+                          {item.title}
+                        </span>
+                        <ProblemMarker />
+                      </summary>
+                      <div data-problem-body>
+                        <p className="text-body text-muted-foreground max-w-text">
+                          {item.description}
+                        </p>
+                      </div>
+                    </details>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </Container>
     </Section>

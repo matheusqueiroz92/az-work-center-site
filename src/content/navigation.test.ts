@@ -17,21 +17,24 @@ describe("navigation", () => {
     }
   });
 
-  it("não aponta para Projetos nem para políticas ainda não aprovadas", () => {
+  it("não aponta para Projetos e inclui as políticas aprovadas no Footer", () => {
     const hrefs = listNavigationItems().map((item) => item.href);
 
     expect(hrefs).not.toContain("/projetos");
-    expect(hrefs).not.toContain("/privacidade");
-    expect(hrefs).not.toContain("/cookies");
+    expect(hrefs).toContain("/privacidade");
+    expect(hrefs).toContain("/cookies");
+    expect(hrefs).toContain("/termos");
   });
 
   it("não usa href vazio nem âncora genérica", () => {
     for (const item of listNavigationItems()) {
       expect(item.href).not.toBe("#");
       expect(item.href).not.toBe("");
-      expect(item.href.startsWith("/")).toBe(true);
       expect(item.href.includes("#")).toBe(false);
       expect(item.label.trim()).not.toBe("");
+      expect(
+        item.href.startsWith("/") || item.href.startsWith("https://"),
+      ).toBe(true);
     }
   });
 
@@ -58,19 +61,32 @@ describe("navigation", () => {
     expect(hrefs).toEqual([...new Set(hrefs)]);
     expect(labels).toEqual([...new Set(labels)]);
     expect(hrefs).toEqual([
-      "/solucoes",
-      "/como-trabalhamos",
       "/sobre",
       "/contato",
+      "/solucoes",
+      "/como-trabalhamos",
+      "https://www.instagram.com/azworkcenter",
+      "https://www.linkedin.com/in/az-work-center-214601216/",
+      "/privacidade",
+      "/cookies",
+      "/termos",
     ]);
-    expect(navigation.footer.work.map((item) => item.label)).toEqual([
-      "Soluções",
+    expect(navigation.footer.social.map((item) => item.label)).toEqual([
+      "Instagram",
+      "LinkedIn",
     ]);
     expect(navigation.footer.company.map((item) => item.label)).toEqual([
-      "Como trabalhamos",
       "Sobre",
       "Contato",
     ]);
-    expect(navigation.footer.legal).toEqual([]);
+    expect(navigation.footer.work.map((item) => item.label)).toEqual([
+      "Soluções",
+      "Como trabalhamos",
+    ]);
+    expect(navigation.footer.legal.map((item) => item.label)).toEqual([
+      "Política de privacidade",
+      "Política de cookies",
+      "Termos de uso",
+    ]);
   });
 });

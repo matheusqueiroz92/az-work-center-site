@@ -83,7 +83,8 @@ P-002 foi resolvida por Matheus: o vermelho digital é `#EF233C`, confirmado nos
 - pricing público;
 - integração avançada de CRM;
 - View Transitions;
-- GSAP/WebGL.
+- GSAP/WebGL;
+- páginas `/privacidade`, `/cookies` e `/termos`: os links do Footer já apontam para elas, mas as rotas ainda não existem. Publicar o conteúdo jurídico aprovado antes do próximo deploy de produção. Não usar texto provisório.
 
 ## Registro — Épico 2, primitives estáticas
 
@@ -669,7 +670,7 @@ Ver `docs/14-checklist-configuracao-resend.md`.
 - Data: 2026-09-18
 - Status: aceita
 - Contexto: o Header sticky ocupava fluxo e deixava uma faixa clara acima da Hero; a mídia não começava no topo da viewport.
-- Decisão: a Home marca `main` com `data-header-overlay`. O Header Server permanece no layout de marketing e, só nesse caso, passa a `position: fixed` por CSS estrutural (`body:has([data-header-overlay])`). A Hero começa no topo, atrás da moldura translúcida, sem alterar object-position, mídias ou os cálculos originais de min-height. Páginas internas (`/sobre`, `/solucoes`, `/como-trabalhamos`, `/contato`) não usam o atributo e conservam o Header sticky no fluxo. Sem ilha Client, pathname por texto, listener de scroll ou Motion.
+- Decisão: a Home marca `main` com `data-header-overlay`. O Header Server permanece no layout de marketing e, só nesse caso, passa a `position: fixed` por CSS estrutural (`body:has([data-header-overlay])`). A Hero começa no topo, atrás da moldura translúcida, sem alterar object-position, mídias ou os cálculos originais de min-height. Páginas internas (`/sobre`, `/solucoes/[slug]`, `/como-trabalhamos`, `/contato`) não usam o atributo e conservam o Header sticky no fluxo. O índice `/solucoes` também marca `main` com `data-header-overlay`: o Header fica fixo e transparente, com a mesma moldura flutuante da Home, sem faixa de tinta sólida. Sem ilha Client, pathname por texto, listener de scroll ou Motion.
 - Alternativas: Header Client com `usePathname`; dois layouts por route group; overlay em todas as rotas com spacer.
 - Consequências: D-018, D-048 e D-049 permanecem. Âncoras continuam com `scroll-padding-top`. Não reabre decisões da Hero, da marca ou da arquitetura.
 - Responsável: implementação nesta passagem
@@ -714,6 +715,75 @@ Ver `docs/14-checklist-configuracao-resend.md`.
 - Motion: View Timeline nomeada `--process-progress` (`contain 42%` → `exit 52%`). Trilho e nós vermelhos revelam-se juntos por um único recorte horizontal; números e títulos só ficam vermelhos depois do nó. Reduced motion e `scripting: none` mantêm o estado final/estático, sem importar Motion.
 - Desktop: uma narrativa SVG panorâmica Server, com quatro cenas alinhadas aos nós. Mobile: marcas simplificadas por etapa, sem reduzir a arte desktop. Padding-top da seção desce um nível (`section-space-compact`) para enxugar o vazio após a Atuação, sem mudar a ServicesSection.
 
+### Registro — Divulgação progressiva das quatro frentes
+
+- Data: 2026-09-28
+- Status: histórico. A frase sobre manter o metadado SEO interno como “Produtos digitais e MVPs” foi substituída pelo registro “Atuação concisa e nomenclatura de SaaS”. O restante deste registro continua válido.
+- Decisão: Home, índice de soluções e páginas internas deixam de compartilhar um único parágrafo. `preview.homeSummary` alimenta a Atuação da Home e os blocos de soluções relacionadas. `preview.indexLead` e `preview.indexDetail` alimentam `#ofertas` em `/solucoes`. As páginas internas seguem com o conteúdo detalhado já aprovado.
+- SaaS entra no título da terceira frente, “Produtos digitais e SaaS”. Continuam quatro frentes. A rota permanece `/solucoes/produtos-digitais-mvp`. Não há `/saas`.
+- Sistemas sob medida organizam a operação interna. Produtos digitais e SaaS são produto, plataforma ou serviço para usuários e clientes.
+- Consequências: breadcrumb, soluções relacionadas e o eyebrow da página de produtos passam a usar o título novo. A orientação de não alterar o metadado SEO interno, que nesta passagem ainda dizia “Produtos digitais e MVPs”, está superada. O título vigente é “Produtos digitais e SaaS”, conforme o registro seguinte. Hero, Header, Footer e a composição visual de `#ofertas` permanecem.
+
+### Registro — Atuação concisa e nomenclatura de SaaS
+
+- Data: 2026-09-28
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: a Home deixa de mostrar o rótulo “Frentes de entrega” e as listas de capacidades. Cada serviço fica com título, `homeSummary` e CTA “Conhecer solução”, com nome acessível específico. As capacidades permanecem em `#ofertas`. No desktop, a faixa de leitura fica em torno de 58% da viewport para a quarta ilustração ativar durante a leitura do último serviço, e o respiro final da lista fica curto (`clamp(3.5rem, 10vh, 6.5rem)`, ou `8rem` em desktops largos e baixos) para o painel soltar sem uma faixa preta vazia. Este registro substitui a orientação anterior de manter o SEO interno como “Produtos digitais e MVPs”.
+- O título da seção passa a “Quatro frentes, um mesmo ponto de partida”.
+- O metadata da rota `/solucoes/produtos-digitais-mvp` passa a “Produtos digitais e SaaS”. A rota não muda e não há redirect.
+
+### Registro — Fechamento único de `/solucoes`
+
+- Data: 2026-09-28
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: as duas seções finais do índice deixam de existir separadas. “Quando as ofertas trabalham juntas” e a faixa vermelha “Qual processo está limitando o crescimento da sua empresa hoje?” viram uma única seção `#fechamento`. O motivo é evitar dois encerramentos consecutivos e colocar o argumento ao lado da conversão.
+- Estrutura: superfície escura em largura total. Eyebrow “SOLUÇÕES CONECTADAS”, H2 “A solução começa pelo problema, não pelo pacote.” e o parágrafo de diagnóstico ficam à esquerda. O módulo `brand` à direita traz “PRÓXIMO PASSO”, o H3 “Vamos organizar o próximo passo.”, “Conte qual processo, produto ou canal precisa evoluir.” e o link “Solicitar diagnóstico” para `/contato`.
+- Responsivo: container query em 58rem. Acima disso, colunas 7 e 5. Abaixo, uma coluna, com o argumento antes do módulo. A altura vem do conteúdo e do espaçamento padrão da seção, sem `min-height: 100vh` e sem faixa vermelha de viewport.
+- Sem imagem e sem animação própria. O conteúdo e o CTA permanecem no HTML. A superfície escura descrita acima foi substituída pelo registro seguinte.
+
+### Registro — Fechamento de `/solucoes` em papel
+
+- Data: 2026-09-28
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: a consolidação em uma única seção `#fechamento` permanece. A primeira versão usava superfície escura, quase igual à do Footer, e a linha superior do rodapé não separava as duas massas. Argumento, CTA e navegação institucional pareciam o mesmo rodapé.
+- Superfície: `#fechamento` passa a usar o papel de `#ofertas`. O módulo vermelho continua interno, na superfície `brand`. Não há faixa vermelha em largura total.
+- Divisor: o último item de `#ofertas` mantém o filete da lista. O fechamento abre com uma linha no token de borda, alinhada ao container, para marcar a passagem entre as duas áreas claras.
+- Footer: permanece escuro, com a estrutura e a borda atuais. A separação principal é papel claro contra o rodapé escuro.
+- Ritmo: espaçamento compacto da seção, título no token de seção (`h2`), abaixo do display da Hero, e H3 no módulo. Sem imagem e sem animação própria. O módulo `brand` e o divisor próprio do fechamento foram substituídos pelo registro seguinte.
+
+### Registro — Miniformulário de diagnóstico em `/solucoes`
+
+- Data: 2026-09-28
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: `#fechamento` continua em papel claro, numa única seção. O módulo vermelho saiu porque dominava o H2 e parecia um card. No lugar, o argumento fica à esquerda e um miniformulário sem caixa fica à direita.
+- Campos: nome, e-mail e contexto livre. Não há empresa, telefone, orçamento, prazo nem escolha de frente. O visitante descreve o cenário sem precisar saber a solução.
+- Envio: a mesma Server Action e o mesmo `submitContactLead` de `/contato`. A origem `solucoes` escolhe um schema só com os três campos. Empresa e tipo não são preenchidos com texto inventado. Honeypot, tempo mínimo, attemptId e rate limit continuam. Sem JavaScript, a página estática envia o formulário e o servidor cria o attemptId quando ele vem vazio. Com JavaScript, o cliente gera esses tokens depois da hidratação.
+- Estados: botão “Enviar contexto”, pending “Enviando...”, sucesso “Contexto enviado.” e erro “Não foi possível enviar agora. Tente novamente em instantes.” O sucesso limpa os campos. Erro recuperável conserva o que foi digitado. Não há redirect.
+- Privacidade e analytics: o aviso factual de `/contato` é reutilizado. Não há checkbox novo, não há política publicada e não há evento com nome, e-mail ou mensagem. O e-mail interno omite empresa e tipo e inclui a origem `/solucoes`.
+- Divisor: o filete do último item de `#ofertas` permanece. O filete extra de `#fechamento` foi removido. O Footer escuro continua separado pela mudança de superfície.
+- A seleção do schema pelo campo `source` e o aviso de uso dos dados neste formulário foram substituídos pelo registro seguinte.
+
+### Registro — Diagnóstico curto com origem no servidor
+
+- Data: 2026-09-28
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: Home, `/solucoes` e `/contato` continuam com três funções. A Home permanece contato geral. `/contato` permanece a qualificação completa. `/solucoes` permanece o diagnóstico inicial, com nome, e-mail e contexto.
+- Schema: `submitContactAction` sempre usa o parser completo. `submitSolutionsBriefAction` sempre usa o parser curto e grava a origem `solucoes` no servidor. As duas chamam `submitContactLead`. Um campo oculto, uma query string ou o Referer não escolhem o parser nem a origem do e-mail.
+- Formulário: o aviso de uso dos dados saiu só deste miniformulário. Não há link de privacidade em `#fechamento`. Política de privacidade, cookies e termos continuam no Footer. Nome e e-mail ficam lado a lado a partir de 26rem de largura do próprio formulário. Abaixo disso, inclusive na coluna de 1024 px, empilham. O botão usa outro limite, 22rem: largura do conteúdo acima dele, para a coluna de 1024 px não esticar o botão, e largura total abaixo, no mobile. O textarea segue as três linhas do formulário compacto da Home.
+- Analytics: nenhum provider novo. A origem confiável fica no lead e no e-mail. A mensuração agregada continua pendente.
+- Páginas internas: seguem sem formulário, com os CTAs atuais.
+
+### Registro — Página piloto de Sistemas sob medida
+
+- Data: 2026-09-29
+- Status: implementação técnica na branch `feat/forms-analytics-privacy`, sem commit nesta passagem
+- Decisão: `/solucoes/sistemas-sob-medida` passa a ser a página piloto da nova profundidade das páginas internas. As outras três frentes, a Home e o índice `/solucoes` permanecem como estão.
+- Prova: o ERP das Óticas Queiroz aparece só como contexto nessa página. O case explica o mapeamento da operação, o pedido como núcleo da jornada e o atendimento por WhatsApp conectado ao ERP. Datas de desenvolvimento e produção e o nome do banco ficam fora da página; boleto aparece apenas como integração com o serviço financeiro utilizado pela empresa. Não há métrica quantitativa, depoimento, relação familiar, link de repositório nem afirmação de que o atendimento por WhatsApp é IA.
+- Rotas futuras: a página canônica do case será `/projetos/oticas-queiroz`. O índice `/projetos` será uma rodada própria. “Projetos” não entra na navegação principal até existir um conjunto mínimo de cases publicados.
+- Mídia: quatro ilustrações autorais em `public/media/solutions/sistemas-sob-medida/` (`system-orchestration-hero.png`, `fragmented-to-connected-editorial-v2.png`, `operational-shared-core-v3.png` e `continuous-product-cycle.png`). A transformação usa uma composição isométrica editorial de fragmentos, núcleo e módulos organizados. O método usa um anel gráfico sem texto rasterizado; o centro e os quatro momentos permanecem em HTML. No case, a síntese visual é deliberadamente mais simples: uma única câmara central distribui a base do ERP por três saídas, correspondentes a administração, equipe e clientes. Não há entradas, rede de linhas nem texto rasterizado; “ERP Óticas Queiroz” permanece em HTML sobre o núcleo.
+- Prints do case: `erp-dashboard-sanitized.png` e `erp-order-detail-sanitized.png` usam versões com os dados sensíveis ocultos. Os novos nomes evitam que o cache de otimização reutilize os prints anteriores. `whatsapp-order-status.jpeg` permanece como demonstração do fluxo e não expõe identificação do cliente. Nenhum desses assets entra em metadata, Open Graph ou JSON-LD.
+- Revisão estrutural: a página saiu de uma sequência de seções independentes (sinais, prática, capacidades, case, processo, tecnologia, FAQ, relacionadas e CTA) para cinco macroblocos: Hero, transformação da operação, projeto Óticas Queiroz, método e fechamento. No desktop, a Hero ocupa no mínimo `100svh`; a síntese “Processos dispersos → Operação centralizada → Decisões com contexto” sai da coluna esquerda e passa para baixo da arte. Pulsos CSS, sem nova ilha Client, destacam entradas em ordem irregular, núcleo e três saídas em sequência; `prefers-reduced-motion` mantém uma leitura estática. No case, os três prints ancoram capítulos editoriais numerados: entendimento da rotina, pedido como eixo e atendimento conectado. Dashboard e pedido usam a mesma janela de produto, com barra escura, domínio e imagem integral, sem recorte do conteúdo. O fluxo operacional passa a acompanhar o dashboard. As três primeiras etapas do WhatsApp usam setas verticais e a última aponta para o print. A síntese de acesso reduz a peça industrial ao núcleo do ERP e três saídas; os perfis são relacionados por alinhamento e espaço, sem conectores, pontos ou divisórias. Pagamento e suporte viram duas notas discretas sob uma única linha de separação. O link do sistema autenticado permanece como prova de que a solução está em operação. O método deixa a matriz numerada: título e copy ficam ao lado do anel contínuo, “Produto em uso” ocupa o centro em HTML e os quatro momentos aparecem como notas editoriais sem numeração. Uma faixa escura apresenta o critério de arquitetura e escolha das tecnologias sem listar a stack do projeto. FAQ, próximo passo e dois links relacionados, lado a lado e sem setas, ficam no fechamento. A superfície escura da Hero continua atrás do Header fixo, só nesta rota. Os três prints ficam em `narrative.proof.captures`, com `kind`, `alt` e legenda, para a troca futura não refazer a composição.
+
 ### Pendências pós-lançamento (abertas — não resolvidas)
 
 Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15-plano-pos-lancamento.md`.
@@ -730,6 +800,136 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - P-030: contratos de handoff Vendas→Projetos e Projetos→Suporte; versionamento da memória compartilhada.
 - P-031: avaliar OpenClaw, Hermes Agent ou outra ferramenta (nenhuma escolhida).
 - P-032: o que o cliente visualiza na visão de resultados; precificação do método/serviço (sem vender a plataforma interna).
+
+### D-052 — Formas de trabalhar unificadas em `#capacidades`
+
+- Data: 2026-09-23
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: a Home separava formatos de entrega e princípios de confiança em dois H2. A `ProcessSection` já explica o fluxo Entender → Definir → Construir → Evoluir; a parceria comercial precisava de uma leitura própria.
+- Decisão: manter `EngagementSection` em `#capacidades`, sem alterar `homeSectionIds`. A seção tem um único H2 e, nesta ordem, diagnóstico inicial, quatro formatos em lista editorial e uma faixa “Em qualquer formato” com o parágrafo de compromisso e o CTA “Começar pelo diagnóstico” para `/contato`. `TrustSection` e `homeTrust` saem da Home. Não há segundo H2 de confiança, diagrama, fork ou grade de princípios.
+- Alternativas: conservar as duas seções; transformar formatos em abas ou accordion.
+- Consequências: a Home fica com seis H2. A menção à condução direta permanece no parágrafo da faixa “Em qualquer formato” (D-047). Os textos “Atuação regional, estrutura expansível”, “Construção, suporte e evolução”, o H2 “Clareza do diagnóstico à evolução.” e o eyebrow “Confiança” saem da Home. O argumento regional não foi para Sobre nesta passagem e pode ser reavaliado na revisão dessa página. O fechamento é uma faixa compacta, na largura da lista, com a mesma superfície sutil do diagnóstico e o CTA dentro dela: à direita a partir de 1024 px e abaixo do texto nos viewports menores. Um filete de 2 px em `var(--primary)` fica no lado direito da faixa, com os mesmos recuos do filete esquerdo do diagnóstico.
+- Responsável: implementação nesta passagem
+
+### D-053 — Formulário compacto no fechamento da Home
+
+- Data: 2026-09-24
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: o fechamento `#diagnostico` era um botão isolado para `/contato`. O envio já existia na página de contato, com a mesma Server Action, validação e proteção contra duplicidade.
+- Decisão: a `FinalCtaSection` permanece Server Component. A seção inteira usa a superfície `brand`, até a borda da viewport, sem card, raio ou metade preta. O conteúdo fica no container padrão (`--container-max` e `--layout-gutter`): a copy começa no limite esquerdo e o formulário termina no limite direito. A partir de 1024 px as colunas dividem o container; abaixo disso empilham. O lado esquerdo mostra só a linha, o título e o parágrafo. À direita, no estado inicial, só campos e o botão. No modo compacto, “Tipo de necessidade” usa Select do Radix e envia um único `need`; `/contato` continua com o `<select>` nativo. O formulário compartilhado em `src/components/contact/contact-form.tsx` tem dois modos. `full` continua em `/contato`, com telefone opcional, caixas atuais e tokens gerados no servidor. `compact` na Home mostra nome, e-mail, empresa, tipo de necessidade e contexto em linhas pares no desktop, com controles de linha e sem telefone. Os tokens do modo compacto nascem em `useEffect` depois da hidratação, para `/` permanecer estática. Sem JavaScript, o formulário compacto fica oculto e um link abre `/contato`. Não há segunda Server Action, novo endpoint nem animação além da `CtaLine`.
+- Alternativas: duplicar o formulário na Home; gerar `startedAt` e `attemptId` no render do servidor da Home; tornar `/` dinâmica com `connection()`.
+- Consequências: D-033 e D-034 permanecem. O botão isolado “Solicitar diagnóstico” sai só dessa seção. Hero, Header e as demais seções não mudam. `/contato` continua dinâmica.
+- Responsável: implementação nesta passagem
+
+### D-054 — Eyebrow da Hero como disponibilidade
+
+- Data: 2026-09-25
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: a eyebrow da Hero anunciava “Tecnologia aplicada a negócios • Vitória da Conquista, BA”. A localização deixa de aparecer nesse ponto.
+- Decisão: a copy passa a ser “Disponíveis para novos projetos”, vinda de `homeHero.eyebrow`, em caixa alta só por CSS. Um círculo de 8 px em `--success` precede o texto; um anel pulsa em CSS (2,2 s, `--ease-standard`, só `transform` e `opacity`). A duração fica na variável local `--hero-availability-pulse`, sem alterar os tokens globais de motion. `HeroSection` continua Server Component. A Home permanece estática. Com `prefers-reduced-motion: reduce`, a pulsação some (`animation-name: none`, `transform: none`) e o círculo com o texto permanecem.
+- Alternativas: manter a localização na eyebrow; usar o vermelho primary no indicador; animar com Motion ou JavaScript.
+- Consequências: H1, subtítulo, CTAs, mídia, Header e as demais seções não mudam. “Vitória da Conquista” continua em outras páginas e no FAQ. O indicador é decorativo (`aria-hidden`).
+- Responsável: implementação nesta passagem
+
+### D-055 — Abertura de Automação e IA como transformação visual
+
+- Data: 2026-12-17
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: a abertura de `/solucoes/automacao-inteligencia-artificial` tinha uma faixa clara acima da Hero, copy longa, nenhum CTA e uma grande área vazia. O início também não demonstrava a diferença entre automatizar o previsível e devolver exceções para uma pessoa.
+- Decisão: Header e Hero compartilham a superfície escura. A copy passa a ser “Automatize rotinas repetitivas. Ganhe tempo para atender e decidir.”, seguida de um parágrafo curto, CTA de diagnóstico e âncora para o fluxo. O lado direito usa uma ilustração 3D exclusiva desta página: poucos fragmentos dispersos convergem para um núcleo e saem como uma única forma organizada. Não há palavras, cartões, rótulos, setas ou sequência escrita dentro da mídia. Três pulsos vermelhos discretos reforçam entrada, transformação e saída. A animação é explicativa, predeterminada, restrita a `transform` e `opacity` e não cria Client Component nem dependência. Em `prefers-reduced-motion: reduce`, a arte permanece estática.
+- Alternativas: reaproveitar a arte do índice de Soluções; representar cada entrada e saída por caixas nomeadas; diagrama de linhas finas; vídeo; animação com Motion; manter a abertura sem mídia.
+- Consequências: a coluna visual fica mais estreita e a coluna editorial recupera largura, reduzindo a altura do H1. A Hero ocupa a viewport no desktop e recebe uma composição compacta específica abaixo de 800 px de altura para manter os CTAs na primeira dobra. Tablet e mobile empilham copy e arte. As demais seções permanecem provisórias até suas revisões individuais.
+- Responsável: implementação nesta passagem
+
+### D-056 — Validação humana como checkpoint editorial
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: a seção “O fluxo só fecha com validação humana” repetia a sequência numerada de quatro passos já usada em outras partes do site. A copy era abstrata e não preparava o exemplo real do robô de demandas jurídicas.
+- Decisão: retirar os números e seguir a estratégia editorial já aprovada na página de Sistemas sob medida. No desktop, a ilustração 3D realista ocupa a coluna esquerda e título e argumento ficam empilhados à direita; no mobile, o texto volta a vir antes da arte. A manga foi prolongada dentro do próprio asset até sair pela borda superior. Uma máscara curta, restrita à faixa direita da arte, dissolve apenas a extremidade do tecido e evita o corte rígido sem clarear a mão nem os demais objetos. Três conceitos curtos em HTML fecham o bloco. “Uma pessoa valida” recebe um ícone vetorial de clique em vermelho, maior e sem contorno, que cria uma analogia com o controle físico da imagem sem adicionar outra mídia. O painel escuro e a nota de aplicação real saem. O robô de demandas jurídicas fica reservado para um bloco próprio. A seção não recebe animação, pois a Hero já concentra o movimento dominante e um segundo loop prejudicaria a hierarquia.
+- Alternativas: manter a régua 01–04; manter o checkpoint como painel escuro; criar outro diagrama 3D; antecipar o case completo; animar a passagem entre as etapas.
+- Consequências: a mensagem essencial permanece em HTML, a imagem é decorativa e a composição empilha em mobile. O case poderá aprofundar o projeto adiante sem repetir a explicação conceitual da fronteira entre IA e decisão humana. O asset `human-validation-control-v2.png` tem fundo transparente, 1448 × 1086 px e permanece lazy por estar abaixo da primeira dobra. A versão anterior foi preservada no repositório para comparação e possível reversão.
+- Responsável: implementação nesta passagem
+
+### D-057 — Aderência da automação como filtro de decisão
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: “Quando a rotina pede automação — e quando não” repetia o mesmo `EditorialList` usado em resultados, capacidades e exemplos. A seção tinha pouca hierarquia, não ajudava o visitante a reconhecer uma oportunidade real e usava uma formulação genérica com travessão.
+- Decisão: substituir a lista por uma composição editorial assimétrica. A área principal apresenta quatro sinais observáveis de uma rotina pronta para automação. Uma faixa lateral explicita a fronteira humana em três situações: risco ou consequência, informação incompleta e exceção fora da regra. O vermelho marca essa passagem de responsabilidade. A copy usa frases diretas, sem sequência numerada, e serve tanto a empresas quanto a profissionais que trabalham sozinhos.
+- Alternativas: manter a lista de sintomas; criar cards de “automatizar” e “não automatizar”; usar outro diagrama; animar a mudança entre fluxo automático e revisão humana.
+- Consequências: a seção deixa de parecer uma tabela e passa a orientar uma decisão. A Hero continua sendo o único momento animado dominante; esta composição permanece estática. O conteúdo essencial está em HTML, o layout empilha no mobile e a faixa lateral conserva sua função sem depender da cor.
+- Responsável: implementação nesta passagem
+
+### D-058 — Aderência da automação como pausa tipográfica
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente; substitui a composição visual da D-057
+- Contexto: a grade de quatro sinais e a faixa “A fronteira” continuavam espalhando informação, repetindo limites já explicados e acumulando filetes. O fundo vermelho escuro competia com a hierarquia da página.
+- Decisão: preservar a introdução em duas colunas e substituir toda a parte inferior por uma única mensagem tipográfica: “Quando a regra é clara, o fluxo segue. Quando o caso muda, alguém assume.” Abaixo dela ficam apenas três condições curtas, sem cards ou divisórias, e uma nota final informa que risco, exceção ou falta de informação tiram o caso do automático. O vermelho aparece somente na passagem para a responsabilidade humana e em um pequeno marcador.
+- Alternativas: refinar a grade existente; manter a faixa vermelha com menos conteúdo; criar outro diagrama; antecipar o case do robô de demandas.
+- Consequências: a seção ganha espaço negativo, reduz a carga cognitiva e deixa de competir com a ilustração da seção anterior. O conteúdo permanece em HTML, sem animação, e empilha naturalmente no mobile.
+- Responsável: implementação nesta passagem
+
+### D-059 — Instrumento visual para regra e contexto
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente; refina a D-058
+- Contexto: a primeira simplificação retirou a bagunça, mas deixou a metade direita sem função e criou espaço negativo excessivo. A seção parecia apenas um cartaz tipográfico.
+- Decisão: manter a introdução aprovada e reduzir a escala da mensagem principal. A parte inferior passa a usar duas áreas: copy e critérios à esquerda; à direita, um instrumento vetorial próprio representa a passagem de regra para contexto por meio de dois anéis, um ponteiro e um núcleo vermelho. O gráfico é decorativo, estático e não substitui o texto em HTML. Não há cards, tabela, faixa vermelha ou múltiplos conectores.
+- Alternativas: retornar à grade; ampliar apenas a tipografia; usar outra imagem 3D; animar o instrumento.
+- Consequências: a seção ocupa melhor a largura, preserva um foco visual e mantém a Hero como único momento de movimento dominante. No mobile, copy e instrumento empilham sem alterar a ordem de leitura essencial.
+- Responsável: implementação nesta passagem
+
+### D-060 — Instrumento em movimento e faixa de decisão
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente; refina a D-059
+- Contexto: o princípio tipográfico ainda alongava a seção, o instrumento ficava em posição secundária e os critérios finais pareciam dois trechos soltos, sem relação clara com a decisão representada pelo ponteiro.
+- Decisão: no desktop, o instrumento passa para a esquerda e a mensagem, em escala menor, para a direita. O ponteiro percorre brevemente os polos “Regra” e “Contexto” enquanto a seção entra na viewport e se estabiliza no centro. A lista e a nota isoladas dão lugar a uma única faixa editorial clara, dividida em “O fluxo pode seguir sozinho quando” e “Uma pessoa assume quando”.
+- Alternativas: manter o instrumento estático; criar um loop contínuo; conservar os critérios abaixo da mensagem; transformar a faixa em dois cards.
+- Consequências: a seção fica mais curta, o instrumento ganha função explicativa e o fechamento passa a conectar a regra à revisão humana. A animação usa somente `transform`, não repete em loop, não cria Client Component e deixa o ponteiro estático com `prefers-reduced-motion: reduce`.
+- Responsável: implementação nesta passagem
+
+### D-061 — Motion isolado para o instrumento de decisão
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente; substitui apenas o mecanismo de animação da D-060
+- Contexto: a primeira implementação dependia de scroll-driven animations em CSS. Em navegadores sem suporte efetivo a `animation-timeline: view()`, o ponteiro permanecia estático e a intenção não ficava perceptível.
+- Decisão: manter a composição aprovada e substituir somente o movimento por uma ilha Client em `src/components/motion`. O projeto já possui Motion 13.2.0; por isso, não entram GSAP nem Three.js. `useInView` dispara uma única sequência quando 45% do instrumento está visível, e `motion.g` movimenta apenas o ponteiro entre os polos antes de retornar ao centro. `LazyMotion` carrega `domAnimation`, enquanto `MotionConfig` e `useReducedMotion` preservam o estado estático para quem reduz movimento.
+- Alternativas: corrigir a animação CSS com `IntersectionObserver`; introduzir GSAP; renderizar o instrumento em Three.js; manter o gráfico estático.
+- Consequências: o movimento passa a funcionar de forma consistente sem transformar a seção inteira em Client Component. O bundle adicional fica restrito ao instrumento, o HTML editorial continua no servidor e não há loop, WebGL ou listener manual de scroll.
+- Responsável: implementação nesta passagem
+
+### D-062 — Oscilação ampla e desaceleração do ponteiro
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente; refina a D-061
+- Contexto: a primeira sequência em Motion funcionava, mas percorria um ângulo pequeno e concluía rápido demais para comunicar visualmente a procura por equilíbrio.
+- Decisão: ampliar a varredura para cerca de 82° entre os extremos e usar três oscilações com amplitude decrescente antes do repouso. A duração passa a duas vezes o token narrativo, 1,8 s, e as inversões usam a curva `ease-in-out` forte indicada para movimento na tela. O gatilho, a execução única e o estado de redução de movimento permanecem inalterados.
+- Alternativas: criar um loop contínuo; usar uma mola sem trajetória controlada; aumentar apenas a duração da sequência existente.
+- Consequências: o movimento fica mais legível e suave, sem transformar o instrumento em distração permanente. O ponteiro continua animando somente `transform` e termina exatamente centralizado.
+- Responsável: implementação nesta passagem
+
+### D-063 — Aplicações, Robô de Demandas e fechamento compacto
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: resultados esperados, capacidades, exemplos de aplicação e método repetiam a mesma tabela editorial e alongavam a página depois de três seções visualmente expressivas. Outras soluções, FAQ e CTA também ocupavam três blocos separados.
+- Decisão: reduzir as quatro seções intermediárias a duas. “Onde a automação entra” reúne capacidades e exemplos em atendimento e conhecimento, documentos e informações, e rotinas e integrações. A composição é tipográfica, não recebe mídia nem movimento. O Robô de Demandas aparece como exemplo anônimo de automação aplicada: demanda em texto livre pelo WhatsApp, estruturação com IA, minuta versionada e revisão humana obrigatória. O cliente, o domínio, o estado de implantação e qualquer afirmação de produção não entram na página. Uma visualização estática usa somente estados verificáveis do fluxo e nenhum dado real. FAQ e CTA passam a dividir a mesma seção, seguidos por dois links relacionados sem descrição ou seta.
+- Alternativas: manter as quatro listas; criar uma grade de capacidades; publicar uma captura real do painel; separar novamente FAQ, CTA e relacionadas.
+- Consequências: a página perde duas macroseções, alterna momentos visuais com uma pausa tipográfica e usa o projeto como evidência sem expor o cliente. O conteúdo essencial permanece em HTML e a composição continua Server Component.
+- Responsável: implementação nesta passagem
+
+### D-064 — Uma camada de leitura por frente de automação
+
+- Data: 2026-12-18
+- Status: aceita pela solicitação explícita mais recente
+- Contexto: a seção “Onde a automação entra” mantinha quatro camadas de texto por coluna — título, descrição, exemplo e ressalva — e voltava a explicar individualmente a validação humana já estabelecida nas seções anteriores.
+- Decisão: preservar a composição editorial em três colunas, mas reduzir cada frente a título e um único parágrafo. Exemplos e ressalvas individuais saem; uma faixa escura centralizada fecha a seção com uma frase comum e reafirma que a automação prepara o trabalho enquanto a decisão permanece com quem conhece o contexto.
+- Alternativas: manter as quatro camadas; transformar exemplos em acordeões; criar cards; adicionar uma nova ilustração.
+- Consequências: a seção fica mais curta, escaneável e distinta dos blocos anteriores, sem perder as três áreas de aplicação nem repetir mídia ou movimento.
+- Responsável: implementação nesta passagem
 
 ## Decisões que agentes não podem tomar sozinhos
 

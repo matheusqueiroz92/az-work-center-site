@@ -78,27 +78,14 @@ export function ServiceOffer({
           <ServiceMarker />
         </summary>
         <p data-service-copy="" className="text-body text-muted-foreground">
-          {service.outcome}
+          {service.homeSummary}
         </p>
         <div data-service-body="">
-          <p
-            data-service-fronts=""
-            className="text-label font-semibold uppercase"
-          >
-            {homeServices.frontsLabel}
-          </p>
-          <ul data-service-capabilities="">
-            {service.capabilities.map((capability) => (
-              <li key={capability} data-service-capability="">
-                {capability}
-              </li>
-            ))}
-          </ul>
           <Link
             href={service.href}
             data-service-cta=""
             aria-label={ctaName}
-            className="text-small min-h-touch border-border mt-6 inline-flex items-center gap-2 rounded-xs border px-4 py-2 font-semibold"
+            className="text-small min-h-touch border-border mt-5 inline-flex items-center gap-2 rounded-xs border px-4 py-2 font-semibold"
           >
             <span>{homeServices.ctaLabel}</span>
             <ServiceCtaArrow />

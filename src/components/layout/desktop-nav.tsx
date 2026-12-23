@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 
 export type DesktopNavProps = {
   className?: string;
+  currentHref?: string;
 };
 
-export function DesktopNav({ className }: DesktopNavProps) {
+export function DesktopNav({ className, currentHref }: DesktopNavProps) {
   return (
     <nav
       aria-label="Principal"
@@ -22,6 +23,7 @@ export function DesktopNav({ className }: DesktopNavProps) {
             <Link
               href={item.href}
               data-nav-link
+              aria-current={item.href === currentHref ? "page" : undefined}
               className="min-h-touch text-body"
             >
               {item.label}

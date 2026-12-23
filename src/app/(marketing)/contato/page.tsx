@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 
 import { ContactChannels } from "@/app/(marketing)/contato/_components/contact-channels";
-import { ContactForm } from "@/app/(marketing)/contato/_components/contact-form";
+import { ContactForm } from "@/components/contact/contact-form";
 import { EditorialList } from "@/components/internal/editorial-list";
 import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { Container } from "@/components/layout/container";

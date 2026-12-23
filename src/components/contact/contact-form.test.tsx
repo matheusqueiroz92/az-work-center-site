@@ -3,11 +3,34 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ReactNode } from "react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { ContactForm } from "@/app/(marketing)/contato/_components/contact-form";
+vi.mock("next/link", () => ({
+  default: ({
+    href,
+    children,
+    ...props
+  }: {
+    href: string;
+    children: ReactNode;
+    className?: string;
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+
+import { ContactForm } from "@/components/contact/contact-form";
 import { contact, contactNeedOptions } from "@/content/contact";
 import type { ContactActionState } from "@/lib/contact-action-state";
 
@@ -18,6 +41,13 @@ const { submitContactAction } = vi.hoisted(() => ({
 vi.mock("@/app/(marketing)/contato/actions", () => ({
   submitContactAction,
 }));
+
+beforeAll(() => {
+  HTMLElement.prototype.hasPointerCapture = () => false;
+  HTMLElement.prototype.setPointerCapture = () => undefined;
+  HTMLElement.prototype.releasePointerCapture = () => undefined;
+  HTMLElement.prototype.scrollIntoView = () => undefined;
+});
 
 afterEach(() => {
   cleanup();
@@ -49,10 +79,25 @@ const validationState = {
 } satisfies ContactActionState;
 
 function fieldValue(container: HTMLElement, field: string) {
-  return (
-    container.querySelector(`#contato-campo-${field}`) as
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null
-  )?.value;
+  const byId = container.querySelector(`#contato-campo-${field}`);
+  if (
+    byId instanceof HTMLInputElement ||
+    byId instanceof HTMLSelectElement ||
+    byId instanceof HTMLTextAreaElement
+  ) {
+    return byId.value;
+  }
+
+  const named = container.querySelector(`[name="${field}"]`);
+  if (
+    named instanceof HTMLInputElement ||
+    named instanceof HTMLSelectElement ||
+    named instanceof HTMLTextAreaElement
+  ) {
+    return named.value;
+  }
+
+  return "";
 }
 
 function expectPreservedValues(container: HTMLElement) {
@@ -71,36 +116,6 @@ function expectEmptyValues(container: HTMLElement) {
   expect(fieldValue(container, "phone")).toBe("");
   expect(fieldValue(container, "need")).toBe("");
   expect(fieldValue(container, "message")).toBe("");
-}
-
-async function fillValidForm(
-  user: ReturnType<typeof userEvent.setup>,
-  container: HTMLElement,
-) {
-  await user.type(
-    container.querySelector("#contato-campo-name")!,
-    filledValues.name,
-  );
-  await user.type(
-    container.querySelector("#contato-campo-company")!,
-    filledValues.company,
-  );
-  await user.type(
-    container.querySelector("#contato-campo-email")!,
-    filledValues.email,
-  );
-  await user.type(
-    container.querySelector("#contato-campo-phone")!,
-    filledValues.phone,
-  );
-  await user.selectOptions(
-    container.querySelector("#contato-campo-need")!,
-    filledValues.need,
-  );
-  await user.type(
-    container.querySelector("#contato-campo-message")!,
-    filledValues.message,
-  );
 }
 
 function setValidFormValues(container: HTMLElement) {
@@ -132,7 +147,11 @@ describe("ContactForm", () => {
     const form = container.querySelector("form");
 
     expect(form?.getAttribute("aria-labelledby")).toBe("formulario-titulo");
-    expect(form?.getAttribute("method")?.toLowerCase()).toBe("post");
+    expect(form?.hasAttribute("method")).toBe(false);
+    expect(form?.hasAttribute("encType")).toBe(false);
+    expect(container.querySelector("select")?.getAttribute("name")).toBe(
+      "need",
+    );
     expect(form?.getAttribute("action") ?? "").not.toMatch(
       /[?&](name|email|phone|company|message)=/,
     );
@@ -151,6 +170,12 @@ describe("ContactForm", () => {
         .querySelector("#contato-campo-email")
         ?.getAttribute("autocomplete"),
     ).toBe("email");
+    expect(
+      container.querySelector("#contato-campo-name")?.className,
+    ).not.toContain("bg-foreground/[0.06]");
+    expect(container.querySelector("#contato-campo-need")?.tagName).toBe(
+      "SELECT",
+    );
     expect(
       container
         .querySelector("#contato-campo-phone")
@@ -187,10 +212,7 @@ describe("ContactForm", () => {
 
   it("não guarda campos em variável mutável de escopo de módulo", () => {
     const formSource = readFileSync(
-      path.join(
-        process.cwd(),
-        "src/app/(marketing)/contato/_components/contact-form.tsx",
-      ),
+      path.join(process.cwd(), "src/components/contact/contact-form.tsx"),
       "utf8",
     );
 
@@ -213,7 +235,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     await user.click(getByRole("button", { name: contact.form.submitLabel }));
 
     await waitFor(() => {
@@ -234,9 +256,11 @@ describe("ContactForm", () => {
         .querySelector("#contato-campo-company")
         ?.getAttribute("aria-invalid"),
     ).toBeNull();
-    expect(document.activeElement).toBe(
-      container.querySelector("#contato-form-erros"),
-    );
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        container.querySelector("#contato-form-erros"),
+      );
+    });
     expect(
       container
         .querySelector("#contato-campo-name")
@@ -257,7 +281,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     await user.click(getByRole("button", { name: contact.form.submitLabel }));
 
     await waitFor(() => {
@@ -266,9 +290,11 @@ describe("ContactForm", () => {
       ).toBeTruthy();
     });
     expectPreservedValues(container);
-    expect(document.activeElement).toBe(
-      container.querySelector("#contato-form-status"),
-    );
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        container.querySelector("#contato-form-status"),
+      );
+    });
 
     unmount();
     const remounted = render(
@@ -285,7 +311,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     await user.click(getByRole("button", { name: contact.form.submitLabel }));
 
     await waitFor(() => {
@@ -310,7 +336,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     await user.click(getByRole("button", { name: contact.form.submitLabel }));
 
     await waitFor(() => {
@@ -333,7 +359,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     await user.click(getByRole("button", { name: contact.form.submitLabel }));
 
     await waitFor(() => {
@@ -561,8 +587,7 @@ describe("ContactForm", () => {
     expectEmptyValues(container);
   });
 
-  it("mantém rascunhos independentes entre duas instâncias", async () => {
-    const user = userEvent.setup();
+  it("mantém rascunhos independentes entre duas instâncias", () => {
     const first = render(
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
@@ -570,7 +595,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1800000000000" attemptId={remountAttemptId} />,
     );
 
-    await fillValidForm(user, first.container);
+    setValidFormValues(first.container);
 
     expectPreservedValues(first.container);
     expectEmptyValues(second.container);
@@ -590,7 +615,7 @@ describe("ContactForm", () => {
       <ContactForm startedAt="1700000000000" attemptId={defaultAttemptId} />,
     );
 
-    await fillValidForm(user, container);
+    setValidFormValues(container);
     const form = container.querySelector("form")!;
     const submit = getByRole("button", { name: contact.form.submitLabel });
 
@@ -629,8 +654,298 @@ describe("ContactForm", () => {
       ).toBeTruthy();
     });
     expectPreservedValues(container);
-    expect(document.activeElement).toBe(
-      container.querySelector("#contato-form-status"),
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        container.querySelector("#contato-form-status"),
+      );
+    });
+  });
+});
+
+const compactProps = {
+  mode: "compact" as const,
+  submitLabel: "Enviar contexto",
+  labelledBy: "diagnostico-titulo",
+  fallback: {
+    label: "Abrir o formulário de contato",
+    href: "/contato",
+  },
+};
+
+describe("ContactForm compact", () => {
+  it("omite telefone e notice, e só cria tokens depois da hidratação", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const html = renderToStaticMarkup(<ContactForm {...compactProps} />);
+
+    expect(html).not.toContain("Telefone ou WhatsApp");
+    expect(html).not.toContain(contact.form.notice);
+    expect(html).not.toContain(contact.form.dataUse);
+    expect(html).toContain("sr-only");
+    expect(html).toContain('name="attemptId" value=""');
+    expect(html).toContain('name="startedAt" value=""');
+    expect(html).toContain("disabled");
+    expect(html).toContain('href="/contato"');
+    expect(html).toContain(compactProps.fallback.label);
+    expect(html).toContain("[@media(scripting:none)]:hidden");
+    expect(html).toContain("[@media(scripting:enabled)]:hidden");
+
+    const { container, getByRole } = render(<ContactForm {...compactProps} />);
+
+    expect(container.querySelector("#contato-campo-phone")).toBeNull();
+    expect(container.querySelector("#contato-campo-name")?.className).toContain(
+      "bg-foreground/[0.06]",
     );
+    expect(
+      container.querySelector("#contato-campo-message")?.className,
+    ).toContain("bg-foreground/[0.06]");
+    expect(container.querySelector("#contato-campo-need")?.className).toContain(
+      "bg-foreground/[0.06]",
+    );
+    expect(container.textContent).not.toContain(contact.form.notice);
+    expect(container.textContent).not.toContain(contact.form.dataUse);
+    expect(
+      container.querySelector("#contato-dica-message")?.className,
+    ).toContain("sr-only");
+    expect(
+      container.querySelector(
+        "[data-compact-row='identity'] #contato-campo-name",
+      ),
+    ).toBeTruthy();
+    expect(
+      container.querySelector(
+        "[data-compact-row='identity'] #contato-campo-email",
+      ),
+    ).toBeTruthy();
+    expect(
+      container.querySelector(
+        "[data-compact-row='organization'] #contato-campo-company",
+      ),
+    ).toBeTruthy();
+    expect(
+      container.querySelector(
+        "[data-compact-row='organization'] #contato-campo-need",
+      ),
+    ).toBeTruthy();
+    expect(
+      container.querySelector(
+        "[data-compact-row='message'] #contato-campo-message",
+      ),
+    ).toBeTruthy();
+    const nativeNeed = container.querySelector("select");
+    expect(nativeNeed?.getAttribute("aria-hidden")).toBe("true");
+    expect(nativeNeed?.getAttribute("name")).toBe("need");
+    expect(container.querySelectorAll('[name="need"]')).toHaveLength(1);
+    expect(
+      getByRole("combobox", { name: contact.form.fields.need.label }),
+    ).toBeTruthy();
+    expect(
+      getByRole("button", { name: compactProps.submitLabel }).className,
+    ).toContain("bg-primary");
+    expect(
+      getByRole("button", { name: compactProps.submitLabel }).className,
+    ).toContain("lg:w-auto");
+    expect(
+      getByRole("button", { name: compactProps.submitLabel }).className,
+    ).toContain("lg:self-start");
+    expect(
+      container.querySelector("form")?.getAttribute("aria-labelledby"),
+    ).toBe("diagnostico-titulo");
+    expect(
+      getByRole("link", { name: compactProps.fallback.label }).getAttribute(
+        "href",
+      ),
+    ).toBe("/contato");
+
+    await waitFor(() => {
+      const attemptId = container
+        .querySelector('input[name="attemptId"]')
+        ?.getAttribute("value");
+      const startedAt = container
+        .querySelector('input[name="startedAt"]')
+        ?.getAttribute("value");
+
+      expect(attemptId).toMatch(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+      );
+      expect(startedAt).toMatch(/^[0-9]{10,16}$/);
+      expect(Number(startedAt)).toBeGreaterThan(0);
+    });
+
+    expect(
+      getByRole("button", { name: compactProps.submitLabel }).hasAttribute(
+        "disabled",
+      ),
+    ).toBe(false);
+  });
+
+  it("usa a mesma Server Action depois que os tokens existem", async () => {
+    submitContactAction.mockResolvedValue({
+      status: "validation",
+      fieldErrors: {},
+      formError: contact.form.errorSummaryTitle,
+    });
+    const { container } = render(<ContactForm {...compactProps} />);
+
+    await waitFor(() => {
+      expect(
+        container
+          .querySelector('input[name="attemptId"]')
+          ?.getAttribute("value"),
+      ).toMatch(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+      );
+    });
+
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() => {
+      expect(submitContactAction).toHaveBeenCalled();
+    });
+    expect(submitContactAction.mock.calls[0]?.[0]).toEqual({ status: "idle" });
+  });
+
+  it("preserva valores, foca o resumo e limpa só depois do sucesso", async () => {
+    const user = userEvent.setup();
+    submitContactAction.mockResolvedValue(validationState);
+
+    const { container, getByRole } = render(<ContactForm {...compactProps} />);
+
+    await waitFor(() => {
+      expect(
+        getByRole("button", { name: compactProps.submitLabel }).hasAttribute(
+          "disabled",
+        ),
+      ).toBe(false);
+    });
+
+    fireEvent.change(container.querySelector("#contato-campo-name")!, {
+      target: { value: filledValues.name },
+    });
+    fireEvent.change(container.querySelector("#contato-campo-company")!, {
+      target: { value: filledValues.company },
+    });
+    fireEvent.change(container.querySelector("#contato-campo-email")!, {
+      target: { value: filledValues.email },
+    });
+    const needTrigger = getByRole("combobox", {
+      name: contact.form.fields.need.label,
+    });
+    needTrigger.focus();
+    await user.keyboard("{Enter}{Enter}");
+    expect(fieldValue(container, "need")).toBe(filledValues.need);
+    fireEvent.change(container.querySelector("#contato-campo-message")!, {
+      target: { value: filledValues.message },
+    });
+
+    await user.click(getByRole("button", { name: compactProps.submitLabel }));
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        container.querySelector("#contato-form-erros"),
+      );
+    });
+    expect(fieldValue(container, "name")).toBe(filledValues.name);
+    expect(fieldValue(container, "email")).toBe(filledValues.email);
+    expect(fieldValue(container, "need")).toBe(filledValues.need);
+    expect(
+      container.querySelector("#contato-form-erros")?.innerHTML,
+    ).not.toContain("text-error");
+    expect(container.querySelector("#contato-campo-phone")).toBeNull();
+
+    submitContactAction.mockResolvedValue({ status: "blocked" });
+    await user.click(getByRole("button", { name: compactProps.submitLabel }));
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        container.querySelector("#contato-form-status"),
+      );
+    });
+    expect(fieldValue(container, "company")).toBe(filledValues.company);
+
+    submitContactAction.mockResolvedValue({
+      status: "success",
+      submissionId: "fake_opaque",
+      nextAttemptId: remountAttemptId,
+    });
+    await user.click(getByRole("button", { name: compactProps.submitLabel }));
+
+    await waitFor(() => {
+      expect(fieldValue(container, "name")).toBe("");
+    });
+    expect(fieldValue(container, "message")).toBe("");
+    expect(
+      container.querySelector('input[name="attemptId"]')?.getAttribute("value"),
+    ).toBe(remountAttemptId);
+  });
+
+  it("não usa estado mutável de módulo nem storage", () => {
+    const formSource = readFileSync(
+      path.join(process.cwd(), "src/components/contact/contact-form.tsx"),
+      "utf8",
+    );
+
+    expect(formSource).toMatch(/useEffect\(/);
+    expect(formSource).toMatch(/createContactAttemptId\(/);
+    expect(formSource).toMatch(/if \(!tokensReady/);
+    expect(formSource).not.toMatch(/^let\s+/m);
+    expect(formSource).not.toMatch(
+      /localStorage|sessionStorage|document\.cookie/,
+    );
+    expect(formSource).toMatch(/submitContactAction/);
+    expect(formSource).toMatch(/action=\{formAction\}/);
+    expect(formSource).not.toMatch(/\smethod=/);
+    expect(formSource).not.toMatch(/\sencType=/);
+  });
+
+  it("seleciona o tipo de necessidade pelo teclado e envia um único need", async () => {
+    const user = userEvent.setup();
+    submitContactAction.mockResolvedValue({
+      status: "validation",
+      fieldErrors: {},
+      formError: contact.form.errorSummaryTitle,
+    });
+    const { container, getByRole } = render(<ContactForm {...compactProps} />);
+
+    await waitFor(() => {
+      expect(
+        getByRole("button", { name: compactProps.submitLabel }).hasAttribute(
+          "disabled",
+        ),
+      ).toBe(false);
+    });
+
+    const trigger = getByRole("combobox", {
+      name: contact.form.fields.need.label,
+    });
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    const listbox = screen.getByRole("listbox");
+    expect(listbox.querySelectorAll("[role='option']")).toHaveLength(
+      contactNeedOptions.length,
+    );
+    expect(listbox.className).toContain("bg-background");
+    expect(listbox.className).not.toMatch(/blue|2563eb/i);
+    await user.keyboard("{ArrowDown}{ArrowUp}");
+    expect(document.querySelector("[data-highlighted]")?.className).toContain(
+      "bg-primary",
+    );
+    await user.keyboard("{Enter}");
+    expect(fieldValue(container, "need")).toBe(contactNeedOptions[0]!.kind);
+    expect(document.activeElement).toBe(trigger);
+
+    await user.keyboard(" ");
+    expect(
+      document.querySelector("[data-state='checked']")?.className,
+    ).toContain("font-semibold");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(container.querySelectorAll('select[name="need"]')).toHaveLength(1);
+
+    fireEvent.submit(container.querySelector("form")!);
+    await waitFor(() => {
+      expect(submitContactAction).toHaveBeenCalled();
+    });
+    const formData = submitContactAction.mock.calls[0]?.[1] as FormData;
+    expect(formData.getAll("need")).toEqual([contactNeedOptions[0]!.kind]);
   });
 });

@@ -29,7 +29,7 @@ Lighthouse é diagnóstico, não objetivo isolado. Dados reais de Web Vitals tê
 - um H1 por página;
 - headings sem saltos semânticos injustificados;
 - landmarks com nomes quando houver repetição;
-- breadcrumb em páginas internas.
+- breadcrumb em páginas internas, exceto o índice de primeiro nível `/solucoes`.
 
 ### Teclado
 
@@ -154,7 +154,7 @@ Checklist por rota:
 - H1 único;
 - OG/Twitter image;
 - links internos;
-- breadcrumb onde aplicável;
+- breadcrumb onde aplicável, fora de páginas de primeiro nível como `/solucoes`;
 - JSON-LD válido;
 - status HTTP correto;
 - index/noindex correto;

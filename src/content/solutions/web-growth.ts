@@ -6,10 +6,12 @@ export const webGrowth = {
   shortTitle: "Web e vendas digitais",
   href: "/solucoes/web-growth",
   preview: {
-    outcome:
-      "Criamos sites e experiências digitais preparados para atrair demanda, medir resultados e transformar visitas em oportunidades e vendas.",
-    summary:
-      "Site, e-commerce e medição trabalhados juntos. Tráfego entra quando existe estrutura para converter e acompanhar.",
+    homeSummary:
+      "Criamos sites, lojas online e experiências digitais orientados a demanda, conversão e mensuração.",
+    indexLead:
+      "Criamos sites, landing pages e lojas virtuais preparados para captar demanda, medir comportamento e transformar visitas em oportunidades.",
+    indexDetail:
+      "Estruturamos analytics, eventos, SEO técnico e otimização de conversão para que presença digital e mídia trabalhem com dados.",
     capabilities: [
       "Sites, landing pages e lojas virtuais",
       "Mensuração e análise",

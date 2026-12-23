@@ -1,42 +1,42 @@
+import { ContactForm } from "@/components/contact/contact-form";
 import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
 import { CtaLine } from "@/components/motion/cta-line";
-import { ButtonLink } from "@/components/ui/button-link";
 import { homeCta } from "@/content/home";
 
 export function FinalCtaSection() {
   return (
-    <Section
+    <section
       id="diagnostico"
-      surface="brand"
-      spacing="default"
       aria-labelledby="diagnostico-titulo"
+      data-surface="brand"
+      className="bg-background text-foreground"
     >
-      <Container>
-        <CtaLine />
-        <div className="grid items-end gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8">
-            <h2
-              id="diagnostico-titulo"
-              className="text-h2 text-foreground font-semibold"
-            >
-              {homeCta.title}
-            </h2>
-            <p className="text-lead text-foreground max-w-text mt-6">
-              {homeCta.text}
-            </p>
-          </div>
-          <div className="min-w-0 lg:col-span-4 lg:flex lg:justify-end">
-            <ButtonLink
-              href={homeCta.action.href}
-              size="lg"
-              className="w-full lg:w-auto"
-            >
-              {homeCta.action.label}
-            </ButtonLink>
-          </div>
+      <Container className="py-section-compact lg:grid lg:grid-cols-2 lg:items-start">
+        <div data-cta-copy="" className="lg:pr-12">
+          <CtaLine />
+          <h2
+            id="diagnostico-titulo"
+            className="text-h2 text-foreground font-semibold"
+          >
+            {homeCta.title}
+          </h2>
+          <p className="text-lead text-foreground max-w-text mt-6">
+            {homeCta.text}
+          </p>
+        </div>
+        <div data-cta-form="" className="relative mt-10 lg:mt-0 lg:pl-12">
+          <div
+            aria-hidden="true"
+            className="bg-border pointer-events-none absolute inset-y-0 left-0 hidden w-px lg:block"
+          />
+          <ContactForm
+            mode="compact"
+            submitLabel={homeCta.submitLabel}
+            labelledBy="diagnostico-titulo"
+            fallback={homeCta.fallback}
+          />
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

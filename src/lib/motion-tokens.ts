@@ -11,8 +11,12 @@
 
 export const durationDeliberateMs = 650;
 export const durationDeliberateSeconds = 0.65;
+export const durationNarrativeSeconds = 0.9;
+export const durationExplanatorySeconds = durationNarrativeSeconds * 2;
 
 export const easeEmphasized = [0.16, 1, 0.3, 1] as const;
+export const easeStandard = [0.22, 1, 0.36, 1] as const;
+export const easeInOut = [0.77, 0, 0.175, 1] as const;
 
 export const panelSpring = {
   type: "spring",

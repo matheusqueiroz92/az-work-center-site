@@ -191,14 +191,15 @@ src/lib/contact-provider.ts        # seleção disabled vs resend
 src/app/(marketing)/contato/
 ├── page.tsx                       # Server Component; tokens por requisição
 ├── actions.ts                     # Server Action pública
-└── _components/contact-form.tsx   # ilha Client (useActionState, pending, foco)
+└── _components/                   # canais e toast da página
+src/components/contact/contact-form.tsx  # ilha Client compartilhada (full e compact)
 ```
 
 - A mutação vive na Server Action, não em Route Handler. Runtime Node.js padrão; sem Edge.
 - `connection()` em `/contato` permanece intencional: a rota é dinâmica (`ƒ`) para `startedAt` e `attemptId` por requisição/render.
 - Valores digitados ficam só no estado local da instância da ilha Client (`useState`). `ContactActionState` não ecoa PII. Sem JavaScript, o POST continua sem querystring; os campos não são recolocados no HTML de erro.
 - `CONTACT_PROVIDER=disabled` (padrão local/Development) devolve `unavailable`. `CONTACT_PROVIDER=resend` exige destinatário, remetente e chave do próprio escopo da Vercel. Preview não herda Production.
-- O SDK Resend e a chave ficam fora do bundle Client. Home, `/sobre` e 404 não carregam o formulário nem o adapter.
+- O SDK Resend e a chave ficam fora do bundle Client. A Home reutiliza a mesma ilha em modo compacto: os tokens nascem no cliente, depois da hidratação, e `/` permanece estática. `/contato` continua dinâmica por `connection()`. `/sobre` e 404 não carregam o formulário nem o adapter.
 - `replyTo` é o e-mail do lead; `from` nunca é o lead. HTML do usuário é escapado.
 - Idempotência: chave `contact-lead/<attemptId>` no mecanismo oficial do Resend (janela de 24 h). Não é exactly-once absoluto. Timeout ambíguo e `unavailable` conservam o mesmo `attemptId`. Após sucesso, o servidor emite `nextAttemptId` opaco; a ilha Client atualiza o campo oculto. Sem JS, um novo render da página gera outro identificador.
 - Frequência in-memory é best-effort por instância, com mapa limitado e TTL, sem IP bruto. Sem IP confiável, a camada é ignorada (não há bucket global). Rate limit distribuído permanece configuração posterior no Vercel Firewall, se aplicável ao endpoint da Server Action; não está aplicado.

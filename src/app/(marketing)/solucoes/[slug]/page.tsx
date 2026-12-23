@@ -53,8 +53,17 @@ export default async function SolutionPage({
 
   const Composition = compositions[solution.slug as SolutionSlug];
 
+  const headerOverlay = [
+    "sistemas-sob-medida",
+    "automacao-inteligencia-artificial",
+  ].includes(solution.slug);
+
   return (
-    <main id="conteudo" tabIndex={-1}>
+    <main
+      id="conteudo"
+      tabIndex={-1}
+      {...(headerOverlay ? { "data-header-overlay": "" } : {})}
+    >
       <Composition solution={solution} />
     </main>
   );

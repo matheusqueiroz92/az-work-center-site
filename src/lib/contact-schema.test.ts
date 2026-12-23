@@ -13,6 +13,7 @@ import {
   isHoneypotFilled,
   isUnrealisticFillTime,
   normalizePhoneInput,
+  parseContactBrief,
   parseContactFormData,
   parseContactLead,
 } from "@/lib/contact-schema";
@@ -31,6 +32,7 @@ function candidate(overrides: Record<string, string> = {}) {
     companyWebsite: "",
     startedAt: String(Date.now() - 5_000),
     attemptId: "550e8400-e29b-41d4-a716-446655440000",
+    source: "",
     ...overrides,
   };
 }
@@ -122,6 +124,7 @@ describe("parseContactFormData", () => {
         companyWebsite: "",
         startedAt: "",
         attemptId: "",
+        source: "",
       },
     });
   });
@@ -165,6 +168,40 @@ describe("parseContactLead", () => {
     expect(parseContactLead(candidate({ need: "orçamento" })).ok).toBe(false);
     expect(parseContactLead(candidate({ email: "invalido" })).ok).toBe(false);
     expect(parseContactLead(candidate({ phone: "abc" })).ok).toBe(false);
+  });
+});
+
+describe("parseContactBrief", () => {
+  it("aceita nome, e-mail e contexto sem empresa nem tipo", () => {
+    const parsed = parseContactBrief(
+      candidate({
+        company: "",
+        phone: "",
+        need: "",
+        source: "solucoes",
+      }),
+    );
+
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.lead).toEqual({
+        name: "João da Conceição",
+        email: "contato@empresa.com.br",
+        message: longContext,
+        source: "solucoes",
+      });
+      expect(Object.hasOwn(parsed.lead, "company")).toBe(false);
+      expect(Object.hasOwn(parsed.lead, "need")).toBe(false);
+      expect(Object.hasOwn(parsed.lead, "phone")).toBe(false);
+    }
+  });
+
+  it("rejeita nome, e-mail e contexto vazios ou inválidos", () => {
+    expect(parseContactBrief(candidate({ name: " " })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ email: "" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ email: "invalido" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ message: "" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ message: "curto" })).ok).toBe(false);
   });
 });
 

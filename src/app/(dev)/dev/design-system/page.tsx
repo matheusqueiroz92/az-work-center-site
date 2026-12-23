@@ -467,3 +467,19 @@ export default function DesignSystemPage() {
     </main>
   );
 }
+/**
+ * ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+ * ┃ SOBRE ESTA PÁGINA (Design System Interno)                        ┃
+ * ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+ * ┃ Esta página demonstra os componentes visuais, tokens e padrões   ┃
+ * ┃ do design system da AZ Work Center. Serve como referência e      ┃
+ * ┃ inventário interno — NÃO é conteúdo público, nem será indexada.  ┃
+ * ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+ * ┃ Como acessar:                                                    ┃
+ * ┃ 1. Apenas ambientes NÃO-produtivos permitem acesso.              ┃
+ * ┃ 2. O acesso está disponível em:                                  ┃
+ * ┃    /dev/design-system                                            ┃
+ * ┃ 3. Caso tente acessar em produção, a página retornará 404.       ┃
+ * ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+ */
+//

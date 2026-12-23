@@ -19,10 +19,118 @@ export type EditorialItem = {
   description: string;
 };
 
+export type SolutionImage = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+export type ProofCaptureKind = "dashboard" | "order" | "whatsapp";
+
+export type ProofCapture = SolutionImage & {
+  alt: string;
+  caption: string;
+  title?: string;
+  kind: ProofCaptureKind;
+};
+
+export type ProofChapter = EditorialItem & {
+  id: "operation" | "order" | "whatsapp";
+  number: string;
+  capture: ProofCaptureKind;
+  flow?: readonly string[];
+  steps?: readonly string[];
+};
+
+export type SolutionNarrative = {
+  secondaryAction: {
+    label: string;
+    href: `#${string}`;
+  };
+  heroStages: readonly [string, string, string];
+  heroImage: SolutionImage;
+  operation: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    image: SolutionImage;
+    concepts: readonly EditorialItem[];
+  };
+  proof: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    chapters: readonly ProofChapter[];
+    accessTitle: string;
+    accessImage: SolutionImage;
+    accessCore: EditorialItem;
+    roles: readonly EditorialItem[];
+    payment: EditorialItem;
+    support: string;
+    links: readonly { label: string; href: string }[];
+    captures: readonly ProofCapture[];
+  };
+  method: {
+    eyebrow: string;
+    image: SolutionImage;
+    centerLabel: string;
+  };
+  technology: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    note: string;
+  };
+  close: {
+    faqTitle: string;
+    relatedTitle: string;
+    ctaEyebrow: string;
+    related: readonly {
+      slug: SolutionSlug;
+    }[];
+  };
+};
+
 export type SolutionPreviewFields = {
-  outcome: string;
-  summary: string;
+  homeSummary: string;
+  indexLead: string;
+  indexDetail?: string;
   capabilities: readonly [string, string, string];
+};
+
+export type AutomationApplication = {
+  title: string;
+  description: string;
+};
+
+export type AutomationNarrative = {
+  applications: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    summary: string;
+    items: readonly [
+      AutomationApplication,
+      AutomationApplication,
+      AutomationApplication,
+    ];
+  };
+  proof: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    chapters: readonly [EditorialItem, EditorialItem, EditorialItem];
+    flow: readonly [string, string, string, string];
+    summary: string;
+  };
+  close: {
+    faqTitle: string;
+    ctaEyebrow: string;
+    relatedTitle: string;
+    related: readonly [{ slug: SolutionSlug }, { slug: SolutionSlug }];
+  };
 };
 
 export type SolutionPage = {
@@ -36,6 +144,24 @@ export type SolutionPage = {
     text: string;
   };
   symptoms: readonly EditorialItem[];
+  automationFit?: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    principle: {
+      automatic: string;
+      progress: string;
+      exception: string;
+      human: string;
+    };
+    band: {
+      automaticLabel: string;
+      automaticText: string;
+      humanLabel: string;
+      humanText: string;
+    };
+  };
+  automationNarrative?: AutomationNarrative;
   outcomes: readonly EditorialItem[];
   capabilities: readonly EditorialItem[];
   examples: readonly EditorialItem[];
@@ -59,6 +185,7 @@ export type SolutionPage = {
     description: string;
   };
   composition: SolutionComposition;
+  narrative?: SolutionNarrative;
 };
 
 export type Service = {
@@ -79,9 +206,7 @@ export type ServicePreview = {
   slug: string;
   href: string;
   title: string;
-  outcome: string;
-  summary: string;
-  capabilities: readonly [string, string, string];
+  homeSummary: string;
 };
 
 export type CaseStudy = {

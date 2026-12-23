@@ -10,7 +10,7 @@ function ContactChannelItem({
 }) {
   return (
     <li className="flex min-w-0 flex-col gap-6 py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-      <p className="text-h3 text-foreground font-semibold break-words">
+      <p className="text-h3 text-foreground font-semibold wrap-break-word">
         {channel.displayValue}
       </p>
       <ButtonLink

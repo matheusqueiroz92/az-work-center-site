@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/container";
 import { Section, type SectionSurface } from "@/components/layout/section";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
 export type ContextualCtaProps = {
   title: string;
@@ -11,6 +12,8 @@ export type ContextualCtaProps = {
   };
   titleId: string;
   surface?: SectionSurface;
+  eyebrow?: string;
+  className?: string;
 };
 
 export function ContextualCta({
@@ -19,12 +22,20 @@ export function ContextualCta({
   action,
   titleId,
   surface = "brand",
+  eyebrow,
+  className,
 }: ContextualCtaProps) {
   return (
-    <Section surface={surface} spacing="default" aria-labelledby={titleId}>
+    <Section
+      surface={surface}
+      spacing="default"
+      aria-labelledby={titleId}
+      className={className}
+    >
       <Container>
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-8">
+            {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
             <h2 id={titleId} className="text-h2 text-foreground font-semibold">
               {title}
             </h2>

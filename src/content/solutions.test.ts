@@ -4,8 +4,8 @@ import { servicePreviews } from "@/content/services";
 import { listSolutions, toServicePreview } from "@/lib/solutions";
 import { solutionSlugs } from "@/types/content";
 
-const forbidden =
-  /óticas queiroz|m\.agendy|dentyvo|rebouças|em breve|%\s*de|\+300|líder|melhor empresa/i;
+const unpublishedClients = /m\.agendy|dentyvo|rebouças/i;
+const inventedProof = /em breve|%\s*de|\+300|líder|melhor empresa/i;
 
 describe("solution pages", () => {
   it("expõe as quatro ofertas com composição e FAQ próprias", () => {
@@ -24,7 +24,18 @@ describe("solution pages", () => {
       expect(solution.faqs.length).toBeGreaterThanOrEqual(3);
       expect(solution.relatedSlugs).not.toContain(solution.slug);
       expect(solution.preview.capabilities).toHaveLength(3);
+      expect(solution.preview.homeSummary).not.toBe(solution.preview.indexLead);
+      expect(solution.preview.indexDetail).toBeTruthy();
+      expect(solution.preview.homeSummary).not.toBe(
+        solution.preview.indexDetail,
+      );
     }
+
+    expect(solutions.map((solution) => solution.title)).not.toContain("SaaS");
+    expect(
+      solutions.find((solution) => solution.slug === "produtos-digitais-mvp")
+        ?.href,
+    ).toBe("/solucoes/produtos-digitais-mvp");
 
     const headlines = new Set(
       solutions.map((solution) => solution.intro.headline),
@@ -45,7 +56,11 @@ describe("solution pages", () => {
   it("não publica cases, métricas nem dados empresariais fictícios", () => {
     for (const solution of listSolutions()) {
       const text = JSON.stringify(solution);
-      expect(text).not.toMatch(forbidden);
+      expect(text).not.toMatch(unpublishedClients);
+      expect(text).not.toMatch(inventedProof);
+      if (solution.slug !== "sistemas-sob-medida") {
+        expect(text).not.toMatch(/óticas queiroz/i);
+      }
       expect(text).not.toMatch(/cnpj|\(\d{2}\)\s*\d/i);
       expect(text).not.toMatch(/@azworkcenter|mailto:/i);
       expect(solution.seo.title).not.toBe(solution.seo.description);

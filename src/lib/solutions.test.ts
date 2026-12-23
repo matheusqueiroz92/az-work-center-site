@@ -16,7 +16,7 @@ describe("solutions helpers", () => {
       "Web e vendas digitais",
     );
     expect(getSolutionBySlug("produtos-digitais-mvp")?.title).toBe(
-      "Produtos digitais",
+      "Produtos digitais e SaaS",
     );
     expect(getSolutionBySlug("web-growth")?.href).toBe("/solucoes/web-growth");
     expect(getSolutionBySlug("produtos-digitais-mvp")?.href).toBe(

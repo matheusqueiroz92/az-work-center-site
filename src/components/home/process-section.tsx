@@ -43,12 +43,13 @@ export function ProcessSection() {
           id="metodo-titulo"
           as="h2"
           size="h2"
-          maxWidth="editorial"
+          maxWidth="none"
           eyebrow={homeMethod.eyebrow}
           title={homeMethod.title}
           description={homeMethod.description}
+          layout="split"
         />
-        <div data-process-belt="" className="relative mt-10 lg:mt-12">
+        <div data-process-belt="" className="relative mt-8 lg:mt-10">
           <div data-process-progress="">
             <div data-process-stage="">
               <ProcessNarrative />

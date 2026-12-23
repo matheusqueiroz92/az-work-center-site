@@ -20,7 +20,7 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
   return (
     <>
       <InternalPageIntro
-        eyebrow="Produtos digitais"
+        eyebrow="Produtos digitais e SaaS"
         title={solution.intro.headline}
         description={solution.intro.text}
         current={solution.title}

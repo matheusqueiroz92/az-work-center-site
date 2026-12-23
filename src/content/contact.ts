@@ -109,7 +109,7 @@ export const contact = {
       },
       need: {
         label: "Tipo de necessidade",
-        placeholder: "Selecione o tipo de necessidade",
+        placeholder: "Selecione",
       },
       message: {
         label: "Contexto",

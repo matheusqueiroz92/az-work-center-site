@@ -43,9 +43,23 @@ describe("SiteHeader", () => {
     const wordmark = getByRole("link", { name: company.name });
 
     expect(wordmark.getAttribute("href")).toBe("/");
+    const images = [...wordmark.querySelectorAll("img")];
+    expect(images).toHaveLength(2);
+    expect(images[0]?.getAttribute("src")).toContain(
+      "logo-az-work-center-vermelho-branco-horizontal",
+    );
+    expect(images[1]?.getAttribute("src")).toContain(
+      "logo-az-work-center-branco-vermelho-horizontal",
+    );
+    expect(images.every((image) => image.getAttribute("alt") === "")).toBe(
+      true,
+    );
     expect(
-      wordmark.querySelector('img[src*="az-wordmark-on-dark"]'),
-    ).toBeTruthy();
+      images.every((image) => image.getAttribute("width") === "1988"),
+    ).toBe(true);
+    expect(
+      images.every((image) => image.getAttribute("height") === "616"),
+    ).toBe(true);
   });
 
   it("aponta o CTA para o diagnóstico", () => {
@@ -97,6 +111,24 @@ describe("SiteHeader", () => {
   });
 });
 
+describe("SiteHeader current page", () => {
+  it("marca somente o href explícito como página atual", () => {
+    const { getByRole } = render(<SiteHeader currentHref="/solucoes" />);
+    const header = getByRole("banner");
+    const current = header.querySelector('a[href="/solucoes"]');
+
+    expect(current?.getAttribute("aria-current")).toBe("page");
+    expect(current?.textContent).toBe("Soluções");
+    expect(
+      header.querySelector('a[href="/"]')?.getAttribute("aria-label"),
+    ).toBe(company.name);
+    expect(header.textContent).not.toContain("Início");
+    expect(
+      header.querySelector('a[href="/sobre"]')?.hasAttribute("aria-current"),
+    ).toBe(false);
+  });
+});
+
 describe("DesktopNav", () => {
   it("lista os destinos principais sem âncora vazia", () => {
     const { getByRole, container } = render(<DesktopNav />);
@@ -116,6 +148,8 @@ describe("DesktopNav", () => {
     expect(nav.className).not.toContain("rounded-md");
     expect(nav.className).not.toMatch(/(?:^|\s)border(?:\s|$)/);
     expect(nav.querySelectorAll("[data-nav-link]")).toHaveLength(3);
+    expect(nav.querySelector("[aria-current]")).toBeNull();
+    expect(nav.textContent).not.toContain("Início");
     expect(nav.querySelector("[data-nav-cta]")).toBeTruthy();
     expect(nav.querySelector("[data-nav-cta]")?.className).toContain(
       "hover:bg-primary",
@@ -125,42 +159,197 @@ describe("DesktopNav", () => {
 
 describe("SiteFooter", () => {
   it("mostra assinatura oficial e informações aprovadas", () => {
-    const { getByRole, getByText } = render(<SiteFooter />);
+    const { getByRole, getByText, queryByText } = render(<SiteFooter />);
+    const footer = getByRole("contentinfo");
 
-    expect(getByRole("contentinfo")).toBeTruthy();
-    const brand = getByRole("link", {
-      name: `${company.name} — Soluções que Transformam`,
-    });
+    expect(footer.tagName).toBe("FOOTER");
+    const brand = getByRole("link", { name: company.name });
     expect(brand.getAttribute("href")).toBe("/");
-    expect(
-      brand.querySelector('img[src*="az-wordmark-slogan-on-dark"]'),
-    ).toBeTruthy();
+    const brandImage = brand.querySelector("img");
+    expect(brandImage?.getAttribute("src")).toContain(
+      "logo-az-work-center-vermelho-branco-horizontal",
+    );
+    expect(brandImage?.getAttribute("alt")).toBe("");
+    expect(brandImage?.getAttribute("width")).toBe("1988");
+    expect(brandImage?.getAttribute("height")).toBe("616");
+    expect(brand.querySelector('img[src*="slogan"]')).toBeNull();
     expect(getByText(company.descriptor)).toBeTruthy();
-    expect(getByText(company.regionLabel)).toBeTruthy();
-    expect(
-      getByText(new RegExp(`© ${new Date().getFullYear()} ${company.name}`)),
-    ).toBeTruthy();
+    expect(queryByText(company.regionLabel)).toBeNull();
+    expect(queryByText(/soluções que transformam/i)).toBeNull();
+    expect(footer.textContent).toContain(
+      `© ${new Date().getFullYear()} ${company.name}. Todos os direitos reservados. · CNPJ: ${company.cnpj}`,
+    );
   });
 
-  it("não exibe dados empresariais pendentes", () => {
+  it("agrupa Empresa, Atuação e políticas com os hrefs aprovados", () => {
+    const { getByRole } = render(<SiteFooter />);
+    const socialNav = getByRole("navigation", {
+      name: "Navegação das redes sociais",
+    });
+    const companyNav = getByRole("navigation", {
+      name: "Navegação da empresa",
+    });
+    const workNav = getByRole("navigation", { name: "Áreas de atuação" });
+    const legalNav = getByRole("navigation", { name: "Políticas e termos" });
+
+    expect(
+      [...socialNav.querySelectorAll("a")].map((link) => [
+        link.textContent?.replace(" (abre em nova aba)", "").trim(),
+        link.getAttribute("href"),
+        link.getAttribute("target"),
+        link.getAttribute("rel"),
+      ]),
+    ).toEqual([
+      [
+        "Instagram",
+        "https://www.instagram.com/azworkcenter",
+        "_blank",
+        "noopener noreferrer",
+      ],
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/in/az-work-center-214601216/",
+        "_blank",
+        "noopener noreferrer",
+      ],
+    ]);
+    expect(
+      [...companyNav.querySelectorAll("a")].map((link) => [
+        link.textContent?.trim(),
+        link.getAttribute("href"),
+      ]),
+    ).toEqual([
+      ["Sobre", "/sobre"],
+      ["Contato", "/contato"],
+    ]);
+    expect(
+      [...workNav.querySelectorAll("a")].map((link) => [
+        link.textContent?.trim(),
+        link.getAttribute("href"),
+      ]),
+    ).toEqual([
+      ["Soluções", "/solucoes"],
+      ["Como trabalhamos", "/como-trabalhamos"],
+    ]);
+    expect(
+      [...legalNav.querySelectorAll("a")].map((link) => [
+        link.textContent?.trim(),
+        link.getAttribute("href"),
+      ]),
+    ).toEqual([
+      ["Política de privacidade", "/privacidade"],
+      ["Política de cookies", "/cookies"],
+      ["Termos de uso", "/termos"],
+    ]);
+    expect(socialNav.querySelectorAll('a[href*="linkedin.com"]')).toHaveLength(
+      1,
+    );
+    expect(
+      socialNav.querySelector('a[href*="instagram.com"] svg'),
+    ).toBeTruthy();
+    expect(
+      socialNav.querySelector('a[href*="instagram.com"] [aria-hidden="true"]'),
+    ).toBeTruthy();
+    expect(socialNav.querySelector('a[href*="linkedin.com"] svg')).toBeTruthy();
+    expect(
+      socialNav.querySelector('a[href*="linkedin.com"] [aria-hidden="true"]'),
+    ).toBeTruthy();
+    expect(companyNav.querySelector("svg")).toBeNull();
+    expect(companyNav.querySelector("ul")).toBeTruthy();
+    expect(workNav.querySelector("ul")).toBeTruthy();
+    expect(legalNav.querySelector("ul")).toBeTruthy();
+  });
+
+  it("mantém a ordem semântica marca, empresa, atuação, copyright e políticas", () => {
+    const { getByRole } = render(<SiteFooter />);
+    const footer = getByRole("contentinfo");
+    const brand = getByRole("link", { name: company.name });
+    const socialNav = getByRole("navigation", {
+      name: "Navegação das redes sociais",
+    });
+    const companyNav = getByRole("navigation", {
+      name: "Navegação da empresa",
+    });
+    const workNav = getByRole("navigation", { name: "Áreas de atuação" });
+    const legalNav = getByRole("navigation", { name: "Políticas e termos" });
+    const copyright = footer.querySelector("[data-footer-bottom] p");
+
+    expect(
+      brand.compareDocumentPosition(companyNav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      companyNav.compareDocumentPosition(workNav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      workNav.compareDocumentPosition(socialNav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      socialNav.compareDocumentPosition(copyright!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      copyright!.compareDocumentPosition(legalNav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(footer.querySelector("[tabindex]")).toBeNull();
+  });
+
+  it("agrupa a navegação à direita e mantém duas colunas em todos os breakpoints", () => {
+    const { getByRole } = render(<SiteFooter />);
+    const footer = getByRole("contentinfo");
+    const top = footer.querySelector("[data-footer-top]");
+    const navigation = footer.querySelector("[data-footer-navigation]");
+    const bottom = footer.querySelector("[data-footer-bottom]");
+    const legalList = footer.querySelector(
+      '[aria-label="Políticas e termos"] ul',
+    );
+
+    expect(top?.className).toContain("md:grid-cols-[minmax(0,1fr)_auto]");
+    expect(top?.className).not.toContain("lg:grid-cols-3");
+    expect(navigation?.className).toContain("grid-cols-3");
+    expect(navigation?.className).toContain("w-full");
+    expect(navigation?.className).not.toMatch(
+      /overflow-x-hidden|overflow-x-clip/,
+    );
+    expect(navigation?.className).toContain(
+      "md:grid-cols-[max-content_max-content_max-content]",
+    );
+    expect(navigation?.className).toContain("md:justify-self-end");
+    expect(bottom?.className).toContain("lg:justify-between");
+    expect(legalList?.className).toContain("flex-col");
+    expect(legalList?.className).toContain("md:flex-row");
+    expect(legalList?.className).toContain("md:justify-end");
+  });
+
+  it("permanece no fluxo, visível e sem altura ou overflow que corte o conteúdo", () => {
+    const { getByRole } = render(<SiteFooter />);
+    const footer = getByRole("contentinfo");
+    const className = footer.className;
+
+    expect(className).not.toMatch(
+      /hidden|h-screen|max-h-|overflow-hidden|overflow-y-hidden/,
+    );
+    expect(footer.getAttribute("hidden")).toBeNull();
+    expect(className).not.toContain("absolute");
+    expect(className).not.toContain("fixed");
+  });
+
+  it("não exibe cidade, slogan antigo nem canais não aprovados", () => {
     const { container, queryByRole } = render(<SiteFooter />);
     const text = container.textContent ?? "";
 
-    expect(text).not.toMatch(/cnpj/i);
+    expect(text).not.toMatch(/vitória da conquista/i);
+    expect(text).not.toMatch(/soluções que transformam/i);
     expect(text).not.toMatch(/whatsapp/i);
-    expect(text).not.toMatch(/instagram|linkedin|facebook/i);
+    expect(text).not.toMatch(/facebook/i);
     expect(text).not.toMatch(/@/);
     expect(text).not.toMatch(/\(\d{2}\)\s*\d/);
     expect(
       queryByRole("link", { name: /e-mail|telefone|endereço/i }),
     ).toBeNull();
-  });
-
-  it("não expõe destinos legais enquanto as políticas não estão aprovadas", () => {
-    const { queryByRole } = render(<SiteFooter />);
-
-    expect(queryByRole("link", { name: "Privacidade" })).toBeNull();
-    expect(queryByRole("link", { name: "Cookies" })).toBeNull();
     expect(queryByRole("link", { name: "Projetos" })).toBeNull();
   });
 

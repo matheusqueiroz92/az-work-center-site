@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { submitContactAction } from "@/app/(marketing)/contato/actions";
+import {
+  submitContactAction,
+  submitSolutionsBriefAction,
+} from "@/app/(marketing)/contato/actions";
 import {
   contactAttemptField,
+  contactBriefSource,
   contactHoneypotField,
   contactIdempotencyKey,
+  contactSourceField,
 } from "@/lib/contact-fields";
 import { createContactFrequencyLimiter } from "@/lib/contact-frequency";
 import {
@@ -102,6 +107,183 @@ describe("submitContactLead", () => {
     expect(result.status).toBe("success");
     expect(provider.delivered[0]?.phone).toBeUndefined();
     expect(Object.hasOwn(provider.delivered[0]!, "phone")).toBe(false);
+  });
+
+  it("entrega o diagnóstico curto sem empresa, tipo ou telefone inventados", async () => {
+    const provider = createFakeContactProvider({ submissionId: "brief_1" });
+    const result = await submitContactLead({
+      formData: validFormData({
+        company: "",
+        phone: "",
+        need: "",
+        [contactSourceField]: "origem-forjada",
+      }),
+      provider,
+      intent: "brief",
+      createAttemptId: () => otherAttemptId,
+    });
+
+    expect(result.status).toBe("success");
+    expect(provider.delivered).toEqual([
+      {
+        name: pii.name,
+        email: pii.email,
+        message: pii.message,
+        source: "solucoes",
+      },
+    ]);
+    expect(serialized(result)).not.toContain(pii.email);
+  });
+
+  it("cria attemptId no servidor quando o diagnóstico curto chega sem JavaScript", async () => {
+    const minted = [
+      "6ba7b810-9dad-41d1-80b4-00c04fd430c8",
+      "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    ];
+    const provider = createFakeContactProvider();
+    const result = await submitContactLead({
+      formData: validFormData({
+        company: "",
+        phone: "",
+        need: "",
+        startedAt: "",
+        [contactAttemptField]: "",
+        [contactSourceField]: "origem-forjada",
+      }),
+      provider,
+      intent: "brief",
+      createAttemptId: () => minted.shift() ?? attemptId,
+    });
+
+    expect(result).toMatchObject({
+      status: "success",
+      nextAttemptId: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    });
+    expect(provider.idempotencyKeys).toEqual([
+      contactIdempotencyKey("6ba7b810-9dad-41d1-80b4-00c04fd430c8"),
+    ]);
+  });
+
+  it("mantém empresa obrigatória quando source=solucoes chega no fluxo completo", async () => {
+    const provider = createFakeContactProvider();
+    const result = await submitContactLead({
+      formData: validFormData({
+        company: "",
+        [contactSourceField]: contactBriefSource,
+      }),
+      provider,
+      intent: "full",
+    });
+
+    expect(result.status).toBe("validation");
+    expect(provider.delivered).toHaveLength(0);
+  });
+
+  it("bloqueia honeypot, envio rápido e attemptId inválido no diagnóstico curto", async () => {
+    const provider = createFakeContactProvider();
+    const briefData = {
+      company: "",
+      phone: "",
+      need: "",
+    };
+
+    const honeypot = await submitContactLead({
+      formData: validFormData({
+        ...briefData,
+        [contactHoneypotField]: "https://spam.example",
+      }),
+      provider,
+      intent: "brief",
+    });
+    const fast = await submitContactLead({
+      formData: validFormData({
+        ...briefData,
+        startedAt: String(Date.now()),
+      }),
+      provider,
+      intent: "brief",
+      now: Date.now(),
+    });
+    const invalidAttempt = await submitContactLead({
+      formData: validFormData({
+        ...briefData,
+        [contactAttemptField]: "nao-e-uuid",
+      }),
+      provider,
+      intent: "brief",
+    });
+
+    expect(honeypot).toEqual({ status: "blocked" });
+    expect(fast).toEqual({ status: "blocked" });
+    expect(invalidAttempt).toEqual({ status: "blocked" });
+    expect(provider.delivered).toHaveLength(0);
+  });
+
+  it("deduplica o diagnóstico curto e aplica rate limit no envio seguinte", async () => {
+    const provider = createFakeContactProvider({ delayMs: 30 });
+    const limiter = createContactFrequencyLimiter({
+      maxAttempts: 1,
+      windowMs: 60_000,
+    });
+    const briefAttemptId = "8d9e6679-7425-40de-944b-e07fc1f90ae8";
+    const nextAttemptId = "9e0f7780-8536-41ef-a55c-f18ad20a01b9";
+    const laterAttemptId = "a1b2c3d4-e5f6-4123-a456-426614174000";
+    const briefData = validFormData({
+      company: "",
+      phone: "",
+      need: "",
+      [contactAttemptField]: briefAttemptId,
+      [contactSourceField]: "query-forjada",
+    });
+
+    const [first, duplicate] = await Promise.all([
+      submitContactLead({
+        formData: briefData,
+        provider,
+        intent: "brief",
+        createAttemptId: () => nextAttemptId,
+      }),
+      submitContactLead({
+        formData: briefData,
+        provider,
+        intent: "brief",
+        createAttemptId: () => nextAttemptId,
+      }),
+    ]);
+    const allowed = await submitContactLead({
+      formData: validFormData({
+        company: "",
+        phone: "",
+        need: "",
+        [contactAttemptField]: nextAttemptId,
+      }),
+      provider,
+      intent: "brief",
+      frequencyKey: "hashed-brief",
+      frequencyLimiter: limiter,
+      createAttemptId: () => laterAttemptId,
+    });
+    const limited = await submitContactLead({
+      formData: validFormData({
+        company: "",
+        phone: "",
+        need: "",
+        [contactAttemptField]: laterAttemptId,
+      }),
+      provider,
+      intent: "brief",
+      frequencyKey: "hashed-brief",
+      frequencyLimiter: limiter,
+      createAttemptId: () => attemptId,
+    });
+
+    expect(first.status).toBe("success");
+    expect(duplicate.status).toBe("success");
+    expect(allowed.status).toBe("success");
+    expect(provider.delivered).toHaveLength(2);
+    expect(provider.delivered[0]?.source).toBe("solucoes");
+    expect(provider.delivered[1]?.source).toBe("solucoes");
+    expect(limited).toEqual({ status: "blocked" });
   });
 
   it("não chama o provider em validação, blocked, honeypot ou envio rápido", async () => {
@@ -385,7 +567,7 @@ describe("submitContactLead", () => {
   });
 });
 
-describe("submitContactAction", () => {
+describe("submitContactAction e submitSolutionsBriefAction", () => {
   it("usa o provider resolvido do ambiente local desabilitado", async () => {
     const result = await submitContactAction(
       { status: "idle" },
@@ -412,5 +594,57 @@ describe("submitContactAction", () => {
     expect(result).toEqual({ status: "unavailable" });
     expect(serialized(result)).not.toContain(pii.email);
     spy.mockRestore();
+  });
+
+  it("fixa o schema no servidor e ignora source, query e referer", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const actionSource = readFileSync(
+      join(process.cwd(), "src/app/(marketing)/contato/actions.ts"),
+      "utf8",
+    );
+    const lead = await import("@/lib/contact-submit");
+    const spy = vi
+      .spyOn(lead, "submitContactLead")
+      .mockResolvedValue({ status: "blocked" });
+
+    await submitContactAction(
+      { status: "idle" },
+      validFormData({
+        company: "",
+        [contactSourceField]: contactBriefSource,
+      }),
+    );
+    await submitSolutionsBriefAction(
+      { status: "idle" },
+      validFormData({
+        company: "",
+        need: "",
+        phone: "",
+        [contactSourceField]: "origem-forjada",
+      }),
+    );
+
+    expect(spy.mock.calls[0]?.[0]).toMatchObject({ intent: "full" });
+    expect(spy.mock.calls[1]?.[0]).toMatchObject({ intent: "brief" });
+    expect(actionSource).not.toMatch(/searchParams|referer|request\.url/i);
+    spy.mockRestore();
+  });
+
+  it("mantém a action curta indisponível sem provider e sem PII", async () => {
+    const result = await submitSolutionsBriefAction(
+      { status: "idle" },
+      validFormData({
+        company: "",
+        need: "",
+        phone: "",
+        [contactSourceField]: contactBriefSource,
+      }),
+    );
+
+    expect(result).toEqual({ status: "unavailable" });
+    expect(serialized(result)).not.toMatch(
+      /Maria Lead|maria.lead@exemplo|77988887777/,
+    );
   });
 });

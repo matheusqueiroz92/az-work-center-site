@@ -1,17 +1,41 @@
 export const solutionsIndex = {
   eyebrow: "Soluções",
-  title: "Quais processos a AZ organiza — e por onde começar.",
-  text: "A AZ Work Center desenvolve sistemas sob medida, automações com inteligência artificial, produtos digitais e estruturas web para empresas de Vitória da Conquista e região. As quatro ofertas se combinam quando o problema atravessa operação, rotina e presença digital.",
-  integration: {
-    title: "Quando as ofertas trabalham juntas",
-    text: "Um sistema sem medição vira caixa-preta. Automação sem processo claro só acelera o improviso. Um MVP sem canal de conversa não aprende. Site sem operação atrás dele capta demanda que a equipe não sustenta. Quando duas frentes se cruzam, o diagnóstico diz por onde começar — não um pacote único.",
+  title:
+    "Da operação à presença digital, construímos o que faz o negócio avançar.",
+  text: "Sistemas sob medida, automação e IA, produtos digitais e experiências web. Cada frente pode atuar separadamente ou em conjunto, conforme o contexto da empresa.",
+  explore: {
+    label: "Explorar as soluções",
+    href: "#ofertas",
   },
-  cta: {
-    title: "Qual processo está limitando o crescimento da sua empresa hoje?",
-    text: "Conte o contexto. Em uma conversa inicial, ajudamos a organizar o problema e avaliar o próximo passo mais adequado.",
-    action: {
-      label: "Solicitar diagnóstico",
-      href: "/contato",
+  close: {
+    eyebrow: "SOLUÇÕES CONECTADAS",
+    title: "A solução começa pelo problema, não pelo pacote.",
+    text: "Um sistema pode precisar de automação. Um produto pode depender de uma presença digital capaz de validar demanda. No diagnóstico, organizamos o contexto e definimos o que priorizar, combinar e construir primeiro.",
+    next: {
+      eyebrow: "PRÓXIMO PASSO",
+      title: "Conte o que precisa evoluir.",
+      text: "Não precisa ter a solução definida. Conte o cenário em poucas linhas.",
+      fields: {
+        name: {
+          label: "Seu nome",
+          placeholder: "Como chamar você?",
+        },
+        email: {
+          label: "Seu e-mail",
+          placeholder: "voce@empresa.com",
+        },
+        message: {
+          label: "O que precisa evoluir?",
+          placeholder:
+            "Descreva o processo, produto ou canal que precisa evoluir.",
+        },
+      },
+      submitLabel: "Enviar contexto",
+      pendingLabel: "Enviando...",
+      successTitle: "Contexto enviado.",
+      successText:
+        "Recebemos sua mensagem e entraremos em contato para entender o próximo passo.",
+      errorText: "Não foi possível enviar agora. Tente novamente em instantes.",
     },
   },
   seo: {
