@@ -1,0 +1,115 @@
+/* Composição de /solucoes/produtos-digitais-mvp.
+   Arquivo próprio para não disputar globals.css com as outras páginas. */
+
+[data-produtos-frame] {
+  container-name: produtos;
+  container-type: inline-size;
+}
+
+[data-produtos-hero-layout] {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+[data-produtos-hero-copy] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.4rem, 2.25vw, 2rem);
+}
+
+[data-produtos-hero-copy] h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 10vw, 4.4rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+[data-produtos-hero-copy] [class*="text-lead"] {
+  max-width: 36rem;
+}
+
+[data-produtos-hero-figure] {
+  width: min(100%, 38rem);
+  min-width: 0;
+  margin: 0;
+}
+
+[data-produtos-hero-art] {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+
+[data-produtos-hero-art] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-produtos-hero-legend] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+}
+
+[data-legend] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+[data-legend]::before {
+  content: "";
+  width: 0.625rem;
+  aspect-ratio: 1;
+  background: var(--primary);
+}
+
+[data-legend="next"]::before {
+  background: transparent;
+  border: 1px solid var(--muted-foreground);
+}
+
+/* A peça vermelha encaixa uma vez, na direção da profundidade da ilustração. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-produtos-hero-piece] {
+    animation: produtos-primeira-versao var(--duration-narrative)
+      var(--ease-emphasized) var(--duration-slow) backwards;
+  }
+}
+
+@keyframes produtos-primeira-versao {
+  from {
+    opacity: 0;
+    transform: translate3d(-5%, -6.25%, 0);
+  }
+}
+
+@container produtos (min-width: 54rem) {
+  [data-produtos-hero-layout] {
+    grid-template-columns: minmax(0, 1fr) minmax(27rem, 1fr);
+  }
+
+  [data-produtos-hero-copy] h1 {
+    font-size: clamp(3.35rem, 4.15cqi, 4rem);
+  }
+
+  [data-produtos-hero-figure] {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  body:has([data-header-overlay]) [data-produtos-hero] {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    padding-top: calc(var(--header-height) + clamp(3rem, 6svh, 5rem));
+    padding-bottom: clamp(4rem, 8svh, 6.5rem);
+  }
+}

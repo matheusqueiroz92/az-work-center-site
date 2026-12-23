@@ -1,13 +1,18 @@
+import Image from "next/image";
+
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ButtonLink } from "@/components/ui/button-link";
 import { listRelatedSolutions } from "@/lib/solutions";
 import type { SolutionPage } from "@/types/content";
+
+import "@/styles/produtos-digitais.css";
 
 const ancestors = [
   { label: "Início", href: "/" },
@@ -19,16 +24,10 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
 
   return (
     <>
-      <InternalPageIntro
-        eyebrow="Produtos digitais e SaaS"
-        title={solution.intro.headline}
-        description={solution.intro.text}
-        current={solution.title}
-        ancestors={ancestors}
-        titleId="solucao-titulo"
-      />
+      <ProdutosHero solution={solution} />
 
       <Section
+        id="primeira-versao"
         surface="light"
         spacing="default"
         aria-labelledby="recorte-titulo"
@@ -168,5 +167,74 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
         titleId="cta-solucao-titulo"
       />
     </>
+  );
+}
+
+const heroArt = { width: 1680, height: 1344 } as const;
+const heroArtSizes = "(min-width: 80rem) 38rem, (min-width: 54rem) 46vw, 92vw";
+
+function ProdutosHero({ solution }: { solution: SolutionPage }) {
+  return (
+    <Section
+      as="header"
+      data-produtos-hero=""
+      surface="dark"
+      spacing="default"
+      aria-labelledby="solucao-titulo"
+    >
+      <Container data-produtos-frame="">
+        <div data-produtos-hero-layout="">
+          <div data-produtos-hero-copy="">
+            <Breadcrumb
+              items={ancestors}
+              current={solution.title}
+              className="max-w-full"
+            />
+            <SectionHeading
+              id="solucao-titulo"
+              as="h1"
+              size="display-md"
+              maxWidth="none"
+              eyebrow={solution.title}
+              title={solution.intro.headline}
+              description={solution.intro.text}
+            />
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink href="/contato" size="lg">
+                Solicitar diagnóstico
+              </ButtonLink>
+              <ButtonLink href="#primeira-versao" variant="secondary" size="lg">
+                Ver como funciona
+              </ButtonLink>
+            </div>
+          </div>
+
+          <figure data-produtos-hero-figure="">
+            <div data-produtos-hero-art="">
+              <Image
+                src="/media/solutions/produtos-digitais-mvp/product-base.webp"
+                alt=""
+                {...heroArt}
+                priority
+                fetchPriority="high"
+                sizes={heroArtSizes}
+              />
+              <Image
+                data-produtos-hero-piece=""
+                src="/media/solutions/produtos-digitais-mvp/product-first-version.webp"
+                alt=""
+                {...heroArt}
+                priority
+                sizes={heroArtSizes}
+              />
+            </div>
+            <figcaption data-produtos-hero-legend="" className="text-small">
+              <span data-legend="now">Primeira versão, já em uso</span>
+              <span data-legend="next">Recursos que entram depois</span>
+            </figcaption>
+          </figure>
+        </div>
+      </Container>
+    </Section>
   );
 }

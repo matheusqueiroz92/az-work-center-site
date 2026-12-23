@@ -931,6 +931,15 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Consequências: a seção fica mais curta, escaneável e distinta dos blocos anteriores, sem perder as três áreas de aplicação nem repetir mídia ou movimento.
 - Responsável: implementação nesta passagem
 
+### Registro — Abertura de Produtos digitais e SaaS
+
+- Data: 2026-12-23
+- Status: em avaliação por Matheus
+- Contexto: a abertura usava o componente genérico das páginas internas, sem ilustração, sem botões e com um título difícil de entender.
+- Decisão: seguir a abertura de Sistemas sob medida e Automação e IA aplicada, com cabeçalho sobreposto, texto à esquerda e ilustração 3D à direita. O painel é o produto. A peça vermelha é a primeira versão, e as peças soltas são os recursos que entram depois.
+- Movimento: a peça vermelha encaixa uma única vez ao carregar, só com `transform` e `opacity`, usando os tokens existentes. Com redução de movimento, ela já aparece encaixada.
+- Implementação: Server Component, sem Motion no cliente. O CSS fica em `src/styles/produtos-digitais.css`. As imagens são duas camadas WebP renderizadas do mesmo modelo 3D.
+
 ## Decisões que agentes não podem tomar sozinhos
 
 - renomear a empresa;

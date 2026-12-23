@@ -19,8 +19,8 @@ export const produtosDigitaisMvp = {
     ],
   },
   intro: {
-    headline: "Do problema ao primeiro recorte que dá para aprender.",
-    text: "Ajudamos na descoberta, no protótipo navegável, na arquitetura, no MVP, em produtos SaaS e na manutenção depois do primeiro release. O MVP é um recorte com critério — não o produto inteiro no primeiro ciclo nem uma garantia de validação comercial.",
+    headline: "Tire seu produto do papel sem construir tudo de uma vez.",
+    text: "Criamos MVPs e plataformas SaaS a partir de uma primeira versão enxuta, pronta para uso real e preparada para crescer.",
   },
   symptoms: [
     {

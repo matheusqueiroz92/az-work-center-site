@@ -56,6 +56,7 @@ export default async function SolutionPage({
   const headerOverlay = [
     "sistemas-sob-medida",
     "automacao-inteligencia-artificial",
+    "produtos-digitais-mvp",
   ].includes(solution.slug);
 
   return (

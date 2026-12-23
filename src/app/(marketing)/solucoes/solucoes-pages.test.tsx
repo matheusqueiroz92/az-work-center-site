@@ -431,9 +431,11 @@ describe("solutions routes", () => {
       expect(
         container.querySelector("main")?.hasAttribute("data-header-overlay"),
       ).toBe(
-        ["sistemas-sob-medida", "automacao-inteligencia-artificial"].includes(
-          solution.slug,
-        ),
+        [
+          "sistemas-sob-medida",
+          "automacao-inteligencia-artificial",
+          "produtos-digitais-mvp",
+        ].includes(solution.slug),
       );
       expect(
         container.querySelector("main")?.hasAttribute("data-header-surface"),
@@ -620,6 +622,32 @@ describe("solutions routes", () => {
     );
     expect(copy?.textContent).toContain(solution.preview.indexLead);
     expect(copy?.textContent).not.toContain(solution.preview.indexDetail);
+  });
+
+  it("abre produtos digitais com a primeira versão em destaque", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container, getAllByRole } = render(page);
+    const hero = container.querySelector("[data-produtos-hero]");
+    const images = [
+      ...(hero?.querySelectorAll("[data-produtos-hero-art] img") ?? []),
+    ];
+    const anchor = hero?.querySelector('a[href^="#"]')?.getAttribute("href");
+
+    expect(
+      container.querySelector("main")?.hasAttribute("data-header-overlay"),
+    ).toBe(true);
+    expect(hero?.getAttribute("data-surface")).toBe("dark");
+    expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(hero?.querySelector('a[href="/contato"]')?.textContent).toBe(
+      "Solicitar diagnóstico",
+    );
+    expect(container.querySelector(anchor ?? "#ausente")).not.toBeNull();
+    expect(images).toHaveLength(2);
+    expect(images.every((image) => image.getAttribute("alt") === "")).toBe(
+      true,
+    );
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
