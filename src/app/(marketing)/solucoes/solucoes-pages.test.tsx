@@ -130,7 +130,8 @@ describe("solutions routes", () => {
     const solutionsLink = header.querySelector('a[href="/solucoes"]');
     const hero = container.querySelector("[data-solutions-hero]");
     const art = hero?.querySelector("[data-solutions-art]");
-    const picture = art?.querySelector("picture");
+    const pictures = art?.querySelectorAll("picture");
+    const picture = pictures?.[0];
     const desktopSource = picture?.querySelector("source");
     const heroImage = picture?.querySelector("img");
     const globals = readFileSync(
@@ -212,6 +213,11 @@ describe("solutions routes", () => {
     expect(heroImage?.getAttribute("height")).toBe("1672");
     expect(desktopSource?.getAttribute("width")).toBe("1672");
     expect(desktopSource?.getAttribute("height")).toBe("941");
+    expect(pictures).toHaveLength(2);
+    expect(pictures?.[1]?.hasAttribute("data-solutions-art-unlit")).toBe(true);
+    expect(pictures?.[1]?.querySelector("img")?.getAttribute("src")).toBe(
+      heroImage?.getAttribute("src"),
+    );
     expect(picture?.querySelectorAll("img")).toHaveLength(1);
     expect(picture?.querySelectorAll("source")).toHaveLength(1);
     expect(heroSource).not.toContain("use client");
@@ -251,13 +257,6 @@ describe("solutions routes", () => {
     const { container, getAllByRole } = render(<SolutionsIndexPage />);
     const offers = container.querySelector("#ofertas");
     const articles = offers?.querySelectorAll("[data-offer-article]");
-    const stageSource = readFileSync(
-      join(
-        process.cwd(),
-        "src/app/(marketing)/solucoes/solution-offers-stage.tsx",
-      ),
-      "utf8",
-    );
     const offersSource = readFileSync(
       join(process.cwd(), "src/app/(marketing)/solucoes/solution-offers.tsx"),
       "utf8",
@@ -270,23 +269,6 @@ describe("solutions routes", () => {
       join(process.cwd(), "src/app/(marketing)/solucoes/page.tsx"),
       "utf8",
     );
-    const styles = readFileSync(
-      join(process.cwd(), "src/styles/globals.css"),
-      "utf8",
-    );
-    const offersStart = styles.indexOf("[data-offers-layout]");
-    const offersCss = styles.slice(
-      offersStart,
-      styles.indexOf(
-        "@media (prefers-reduced-motion: no-preference)",
-        offersStart,
-      ),
-    );
-    const stageRules = [
-      ...offersCss.matchAll(/\[data-offers-stage\] \{[^}]*\}/g),
-    ]
-      .map((match) => match[0])
-      .join("\n");
     const solutions = listSolutions();
 
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -295,35 +277,17 @@ describe("solutions routes", () => {
     expect(offers?.innerHTML).not.toContain("lg:grid-cols-12");
     expect(articles).toHaveLength(solutions.length);
     expect(offersSource).not.toContain("use client");
-    expect(stageSource).toContain("IntersectionObserver");
-    expect(stageSource).not.toContain("addEventListener");
-    expect(stageSource).not.toContain("solutionsIndex");
     expect(heroSource).toContain("title={solutionsIndex.title}");
     expect(heroSource).toContain("description={solutionsIndex.text}");
     expect(heroSource).toContain("href={solutionsIndex.explore.href}");
     expect(pageSource).not.toContain("force-dynamic");
     expect(pageSource).not.toContain("cookies(");
     expect(pageSource).not.toContain("headers(");
-    expect(solutionOfferArt["sistemas-sob-medida"]).toBe(
-      "/media/solutions/solution-sistemas-sob-medida.webp",
+    expect(new Set(Object.values(solutionOfferArt)).size).toBe(
+      solutions.length,
     );
-    expect(solutionOfferArt["automacao-inteligencia-artificial"]).toBe(
-      "/media/solutions/solution-automacao-ia.webp",
-    );
-    expect(solutionOfferArt["produtos-digitais-mvp"]).toBe(
-      "/media/solutions/solution-produtos-digitais.webp",
-    );
-    expect(solutionOfferArt["web-growth"]).toBe(
-      "/media/solutions/solution-web-vendas.webp",
-    );
-    expect(stageRules).not.toContain("--az-ink-950");
-    expect(stageRules).not.toContain("border");
-    expect(stageRules).not.toContain("radius");
-    expect(offersCss).toContain("object-fit: contain");
-    expect(offersCss).toContain("position: sticky");
-    expect(offersCss).not.toContain("object-fit: cover");
     expect(offers?.textContent).toContain(
-      "Quatro frentes que podem atuar separadamente ou em conjunto, conforme o momento e a necessidade do negócio.",
+      "Veja o que cada uma resolve e abra a que mais se parece com o seu caso. Se ficar em dúvida, o diagnóstico ajuda a escolher.",
     );
     expect(offers?.textContent).not.toContain(
       "Cada faixa aponta para a página da solução.",
@@ -381,8 +345,6 @@ describe("solutions routes", () => {
 
       const asset = solutionOfferArt[solution.slug];
       const link = article.querySelector("a");
-      const figureSource = article.querySelector("source");
-      const stageFrame = offers?.querySelectorAll("[data-offer-frame]")[index];
 
       expect(article.textContent).toContain(solution.title);
       expect(article.textContent).toContain(solution.preview.indexLead);
@@ -395,18 +357,11 @@ describe("solutions routes", () => {
       }
       expect(link?.getAttribute("href")).toBe(solution.href);
       expect(link?.textContent).toBe(`Ver solução de ${solution.title}`);
-      expect(figureSource?.getAttribute("media")).toBe("(max-width: 1023px)");
-      expect(figureSource?.getAttribute("srcset")).toBe(asset);
-      expect(article.querySelector("img")?.getAttribute("alt")).toBe("");
-      expect(stageFrame?.querySelector("source")?.getAttribute("media")).toBe(
-        "(min-width: 1024px)",
-      );
-      expect(stageFrame?.querySelector("source")?.getAttribute("srcset")).toBe(
+      const image = article.querySelector("img");
+      expect(decodeURIComponent(image?.getAttribute("src") ?? "")).toContain(
         asset,
       );
-      expect(stageFrame?.querySelector("img")?.getAttribute("alt")).toBe("");
-      expect(stageSource).not.toContain(solution.title);
-      expect(stageSource).not.toContain(solution.preview.indexLead);
+      expect(image?.getAttribute("alt")).toBe("");
     });
   });
 
@@ -497,10 +452,6 @@ describe("solutions routes", () => {
       join(process.cwd(), "src/app/(marketing)/solucoes/solutions-close.tsx"),
       "utf8",
     );
-    const offersCss = readFileSync(
-      join(process.cwd(), "src/styles/globals.css"),
-      "utf8",
-    );
     const { container, getByRole, getAllByRole, queryByRole } = render(
       <SolutionsIndexPage />,
     );
@@ -574,9 +525,6 @@ describe("solutions routes", () => {
       "Quatro frentes, um mesmo ponto de partida",
     );
     expect(offers?.querySelectorAll("li")).toHaveLength(12);
-    expect(offersCss).toMatch(
-      /\[data-offer-article\]:last-child\s*\{[^}]*border-bottom:\s*1px solid var\(--border\)/,
-    );
     expect(pageSource).not.toContain("force-dynamic");
     expect(pageSource).not.toContain("cookies(");
     expect(pageSource).not.toContain("headers(");
@@ -598,10 +546,10 @@ describe("solutions routes", () => {
     const { container } = render(
       <SolutionOffers solutions={[withoutDetail]} />,
     );
-    const copy = container.querySelector("[data-offer-copy]");
+    const copy = container.querySelector("[data-offer-article]");
     const paragraphs = [...(copy?.querySelectorAll("p") ?? [])];
 
-    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs).toHaveLength(1);
     expect(paragraphs.every((paragraph) => paragraph.textContent?.trim())).toBe(
       true,
     );

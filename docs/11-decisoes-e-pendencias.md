@@ -16,7 +16,7 @@
 | D-010 | Server Components por padrão | SEO, performance e menor JavaScript |
 | D-011 | Design editorial tecnológico industrial | autoria, maturidade e diferenciação de template IA |
 | D-012 | Alternar light/dark | ritmo e contraste, sem repetir site atual totalmente escuro |
-| D-013 | Projetos fora da navegação até o Épico 9 | conteúdo de cases ainda não aprovado |
+| D-013 | Projetos fora da navegação até o Épico 9 (substituída em 24/12/2026: item no menu e no Footer) | conteúdo de cases ainda não aprovado |
 | D-014 | Soluções em `/solucoes/[slug]` com composição própria | metadata, params e visual distintos por oferta |
 | D-015 | Privacidade e Cookies fora do Footer e sem rotas públicas até P-008 | texto jurídico ainda não aprovado |
 | D-016 | `/contato` sem formulário no Épico 4, com WhatsApp e e-mail reais | canais confirmados por Matheus; envio pelo site fica no Épico 6 |
@@ -136,7 +136,7 @@ Implementação na branch `feat/internal-pages`. D-013 a D-016 foram aceitas por
 ### D-013 — Remover “Projetos” da navegação até o Épico 9
 
 - Data: 2026-09-12
-- Status: aceita
+- Status: substituída em 24/12/2026. Matheus confirmou a autorização dos três clientes e pediu o item no menu e no Footer.
 - Contexto: `/projetos` não tem conteúdo aprovado (D-009). Header, menu mobile e Footer já exibiam o destino, que retornava 404.
 - Decisão: remover o item da navegação; não criar página vazia; não redirecionar para a Home nem para `#capacidades`; reintroduzir no Épico 9 com cases reais.
 - Alternativas rejeitadas: página “em breve”; teaser que duplica `/solucoes`; manter o link morto.
@@ -1132,3 +1132,12 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Implementação: `ServiceStoryArt` substitui `ServiceStoryDiagram` na Home. O componente antigo e o CSS dele foram removidos.
 - Fotos: a seção "Quem conduz" usa fotos provisórias de Matheus e Lucas. Elas serão trocadas pelas fotos com a farda da empresa.
 - Projetos: Matheus enviou três sites para o portfólio: Déborah Queiroz Advocacia (site), Rebouças & Bulhões (página de campanha) e Flowra Care (loja). As telas foram capturadas em 24/12/2026, sem avisos de cookies, contagem de promoção ou balões flutuantes.
+
+### Registro — Página Soluções
+
+- Data: 24/12/2026
+- Status: aguardando avaliação de Matheus
+- Contexto: Matheus pediu para conferir se `/solucoes` segue o padrão das outras páginas.
+- Problema: a mesma figura de quatro blocos aparecia na abertura e nas quatro soluções, mudando só o bloco vermelho. No computador, metade da seção ficava vazia. A abertura era a única sem animação e o título encostava na foto.
+- Decisão proposta: um objeto 3D próprio por solução, em duas colunas; abertura em que o módulo vermelho acende; filete vermelho no formulário, como no fechamento das páginas de solução.
+- Correção: na navegação sem recarga, o menu continuava marcando "Soluções" em outras páginas. Cada rota passou a ter o próprio slot de Header.

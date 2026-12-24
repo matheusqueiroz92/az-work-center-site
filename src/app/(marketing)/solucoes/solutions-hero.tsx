@@ -4,6 +4,8 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 import { solutionsIndex } from "@/content/solutions-index";
 
+import "@/styles/solucoes.css";
+
 const solutionsHeroDesktopMedia = "(min-width: 1024px)";
 
 const solutionsHeroDesktop = {
@@ -33,6 +35,31 @@ function ExploreArrow() {
   );
 }
 
+/* As duas camadas usam o mesmo arquivo: a de cima, apagada, some na abertura. */
+function SolutionsHeroPicture({ unlit = false }: { unlit?: boolean }) {
+  return (
+    <picture data-solutions-art-unlit={unlit ? "" : undefined}>
+      <source
+        media={solutionsHeroDesktopMedia}
+        srcSet={solutionsHeroDesktop.src}
+        width={solutionsHeroDesktop.width}
+        height={solutionsHeroDesktop.height}
+        data-solutions-hero-source="desktop"
+      />
+      <img
+        src={solutionsHeroMobile.src}
+        alt=""
+        width={solutionsHeroMobile.width}
+        height={solutionsHeroMobile.height}
+        data-solutions-hero-media=""
+        decoding="async"
+        fetchPriority="high"
+        draggable={false}
+      />
+    </picture>
+  );
+}
+
 export function SolutionsHero() {
   return (
     <Section
@@ -43,25 +70,8 @@ export function SolutionsHero() {
       className="py-0"
     >
       <div data-solutions-art="" aria-hidden="true">
-        <picture>
-          <source
-            media={solutionsHeroDesktopMedia}
-            srcSet={solutionsHeroDesktop.src}
-            width={solutionsHeroDesktop.width}
-            height={solutionsHeroDesktop.height}
-            data-solutions-hero-source="desktop"
-          />
-          <img
-            src={solutionsHeroMobile.src}
-            alt=""
-            width={solutionsHeroMobile.width}
-            height={solutionsHeroMobile.height}
-            data-solutions-hero-media=""
-            decoding="async"
-            fetchPriority="high"
-            draggable={false}
-          />
-        </picture>
+        <SolutionsHeroPicture />
+        <SolutionsHeroPicture unlit />
         <div data-solutions-art-shade="" />
       </div>
       <Container data-solutions-copy="" className="relative z-10">
@@ -71,7 +81,7 @@ export function SolutionsHero() {
             as="h1"
             size="display-md"
             maxWidth="none"
-            className="gap-3"
+            className="gap-5"
             eyebrow={solutionsIndex.eyebrow}
             title={solutionsIndex.title}
             description={solutionsIndex.text}

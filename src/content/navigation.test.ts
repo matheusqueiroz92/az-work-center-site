@@ -6,7 +6,13 @@ import {
   navigation,
 } from "@/content/navigation";
 
-const expectedHrefs = ["/solucoes", "/como-trabalhamos", "/sobre", "/contato"];
+const expectedHrefs = [
+  "/solucoes",
+  "/projetos",
+  "/como-trabalhamos",
+  "/sobre",
+  "/contato",
+];
 
 describe("navigation", () => {
   it("contém os destinos públicos atuais", () => {
@@ -17,10 +23,9 @@ describe("navigation", () => {
     }
   });
 
-  it("não aponta para Projetos e inclui as políticas aprovadas no Footer", () => {
+  it("inclui as políticas aprovadas no Footer", () => {
     const hrefs = listNavigationItems().map((item) => item.href);
 
-    expect(hrefs).not.toContain("/projetos");
     expect(hrefs).toContain("/privacidade");
     expect(hrefs).toContain("/cookies");
     expect(hrefs).toContain("/termos");
@@ -45,9 +50,10 @@ describe("navigation", () => {
     });
   });
 
-  it("mantém a navegação do Header sem o destino de Projetos", () => {
+  it("mostra Projetos na navegação do Header", () => {
     expect(navigation.primary.map((item) => item.href)).toEqual([
       "/solucoes",
+      "/projetos",
       "/como-trabalhamos",
       "/sobre",
     ]);
@@ -64,6 +70,7 @@ describe("navigation", () => {
       "/sobre",
       "/contato",
       "/solucoes",
+      "/projetos",
       "/como-trabalhamos",
       "https://www.instagram.com/azworkcenter",
       "https://www.linkedin.com/in/az-work-center-214601216/",
@@ -81,6 +88,7 @@ describe("navigation", () => {
     ]);
     expect(navigation.footer.work.map((item) => item.label)).toEqual([
       "Soluções",
+      "Projetos",
       "Como trabalhamos",
     ]);
     expect(navigation.footer.legal.map((item) => item.label)).toEqual([

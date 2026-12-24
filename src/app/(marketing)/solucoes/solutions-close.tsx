@@ -29,7 +29,10 @@ export function SolutionsClose() {
                 {close.text}
               </p>
             </div>
-            <div className="min-w-0 @min-[58rem]:col-span-5">
+            <div
+              data-solutions-brief=""
+              className="min-w-0 @min-[58rem]:col-span-5"
+            >
               <Eyebrow>{close.next.eyebrow}</Eyebrow>
               <h3
                 id="solucoes-fechamento-formulario"

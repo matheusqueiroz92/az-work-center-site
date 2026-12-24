@@ -33,7 +33,7 @@ export default function SolutionsIndexPage() {
             size="h2"
             maxWidth="editorial"
             title="Quatro frentes, um mesmo ponto de partida"
-            description="Quatro frentes que podem atuar separadamente ou em conjunto, conforme o momento e a necessidade do negócio."
+            description="Veja o que cada uma resolve e abra a que mais se parece com o seu caso. Se ficar em dúvida, o diagnóstico ajuda a escolher."
           />
           <SolutionOffers solutions={solutions} />
         </Container>

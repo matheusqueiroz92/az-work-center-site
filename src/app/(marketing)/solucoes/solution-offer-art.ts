@@ -1,18 +1,15 @@
 import type { SolutionSlug } from "@/types/content";
 
 export const solutionOfferArtSize = {
-  width: 1254,
-  height: 1254,
+  width: 1200,
+  height: 900,
 } as const;
 
+/* Um objeto próprio por solução, diferente dos usados na Home e nas páginas internas. */
 export const solutionOfferArt = {
-  "sistemas-sob-medida": "/media/solutions/solution-sistemas-sob-medida.webp",
+  "sistemas-sob-medida": "/media/solutions/indice-sistemas-sob-medida.webp",
   "automacao-inteligencia-artificial":
-    "/media/solutions/solution-automacao-ia.webp",
-  "produtos-digitais-mvp": "/media/solutions/solution-produtos-digitais.webp",
-  "web-growth": "/media/solutions/solution-web-vendas.webp",
+    "/media/solutions/indice-automacao-inteligencia-artificial.webp",
+  "produtos-digitais-mvp": "/media/solutions/indice-produtos-digitais-mvp.webp",
+  "web-growth": "/media/solutions/indice-web-growth.webp",
 } as const satisfies Record<SolutionSlug, string>;
-
-/** Fallback de 1×1 para o `<img>` quando o `<source media>` não corresponde. */
-export const solutionOfferArtFallback =
-  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";

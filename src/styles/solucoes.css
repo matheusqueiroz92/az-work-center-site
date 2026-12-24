@@ -1,0 +1,80 @@
+/* Página Soluções: abertura que acende, quatro soluções e formulário. */
+
+/* A foto começa apagada e o módulo vermelho acende uma vez. Sem animação, a
+   camada apagada nunca aparece. */
+[data-solutions-art] [data-solutions-art-unlit] {
+  opacity: 0;
+  filter: grayscale(1) brightness(0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-solutions-art] [data-solutions-art-unlit] {
+    animation: solutions-light-up 1400ms var(--ease-standard) 350ms backwards;
+  }
+}
+
+@keyframes solutions-light-up {
+  from {
+    opacity: 1;
+  }
+}
+
+[data-offers] {
+  container-name: offers;
+  container-type: inline-size;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+[data-offers-list] {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-offer-article] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+[data-offer-art] {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin-bottom: 2rem;
+}
+
+@container offers (min-width: 44rem) {
+  [data-offers-list] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* O mesmo filete vermelho que marca a chamada no fechamento das soluções. */
+@container (min-width: 58rem) {
+  [data-solutions-brief] {
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--primary);
+  }
+}
+
+/* Tablet: a foto desce para o módulo vermelho aparecer abaixo do texto. */
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  [data-solutions-art] img {
+    transform: translateY(24%);
+  }
+}
+
+/* Telas menores com a foto ao lado: ela recua para não passar atrás do texto. */
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
+  [data-solutions-art] img {
+    transform: translateX(11%);
+  }
+
+  [data-solutions-hero] [data-solutions-copy-column] {
+    max-width: 29rem;
+  }
+}

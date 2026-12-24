@@ -139,6 +139,7 @@ describe("DesktopNav", () => {
 
     expect(hrefs).toEqual([
       "/solucoes",
+      "/projetos",
       "/como-trabalhamos",
       "/sobre",
       "/contato",
@@ -147,7 +148,7 @@ describe("DesktopNav", () => {
     expect(nav.hasAttribute("data-desktop-nav")).toBe(true);
     expect(nav.className).not.toContain("rounded-md");
     expect(nav.className).not.toMatch(/(?:^|\s)border(?:\s|$)/);
-    expect(nav.querySelectorAll("[data-nav-link]")).toHaveLength(3);
+    expect(nav.querySelectorAll("[data-nav-link]")).toHaveLength(4);
     expect(nav.querySelector("[aria-current]")).toBeNull();
     expect(nav.textContent).not.toContain("Início");
     expect(nav.querySelector("[data-nav-cta]")).toBeTruthy();
@@ -229,6 +230,7 @@ describe("SiteFooter", () => {
       ]),
     ).toEqual([
       ["Soluções", "/solucoes"],
+      ["Projetos", "/projetos"],
       ["Como trabalhamos", "/como-trabalhamos"],
     ]);
     expect(
@@ -350,7 +352,6 @@ describe("SiteFooter", () => {
     expect(
       queryByRole("link", { name: /e-mail|telefone|endereço/i }),
     ).toBeNull();
-    expect(queryByRole("link", { name: "Projetos" })).toBeNull();
   });
 
   it("não repete destinos nem labels de navegação", () => {

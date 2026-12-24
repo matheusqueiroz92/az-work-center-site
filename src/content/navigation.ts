@@ -81,6 +81,7 @@ const linkedin = {
   href: "https://www.linkedin.com/in/az-work-center-214601216/",
 };
 const solucoes = { label: "Soluções", href: "/solucoes" };
+const projetos = { label: "Projetos", href: "/projetos" };
 const comoTrabalhamos = {
   label: "Como trabalhamos",
   href: "/como-trabalhamos",
@@ -92,11 +93,11 @@ const cookies = { label: "Política de cookies", href: "/cookies" };
 const termos = { label: "Termos de uso", href: "/termos" };
 
 export const navigation = navigationSchema.parse({
-  primary: [solucoes, comoTrabalhamos, sobre],
+  primary: [solucoes, projetos, comoTrabalhamos, sobre],
   footer: {
     social: [instagram, linkedin],
     company: [sobre, contato],
-    work: [solucoes, comoTrabalhamos],
+    work: [solucoes, projetos, comoTrabalhamos],
     legal: [privacidade, cookies, termos],
   },
   cta: {
