@@ -48,6 +48,52 @@ export const howWeWork = {
       },
     ],
   },
+  agreements: {
+    eyebrow: "O que fica combinado",
+    title: "Antes de construir, você sabe o que esperar.",
+    text: "Alinhamos cinco pontos com você em cada projeto. Os detalhes ficam na proposta e no contrato.",
+    scope: {
+      title: "Escopo",
+      text: "Se o rumo mudar, conversamos e combinamos de novo antes de seguir.",
+      image: { src: "/media/process/scope.webp", width: 1458, height: 884 },
+      items: [
+        {
+          title: "O que entra",
+          description: "O que vamos construir e entregar.",
+        },
+        {
+          title: "O que fica de fora",
+          description: "O que não faz parte deste projeto.",
+        },
+        {
+          title: "O que depende de terceiros",
+          description: "Acessos, sistemas e serviços de outras empresas.",
+        },
+      ],
+    },
+    items: [
+      {
+        title: "Comunicação",
+        description:
+          "Você fala direto com os fundadores e participa das decisões. A frequência das reuniões e o canal são combinados em cada projeto.",
+      },
+      {
+        title: "Qualidade",
+        description:
+          "Testamos com quem vai usar. Os critérios para aprovar cada parte são definidos antes de construir.",
+      },
+      {
+        title: "Documentação",
+        description:
+          "Registramos o que é preciso para usar, manter e evoluir o que foi entregue.",
+      },
+      {
+        title: "Propriedade",
+        description:
+          "Você entende o que recebe e o que pode usar. As regras de propriedade intelectual ficam no contrato.",
+      },
+    ],
+  },
   principles: {
     title: "Princípios de parceria",
     items: [
@@ -86,26 +132,6 @@ export const howWeWork = {
   contracting: {
     title: "Modelos de contratação",
     text: "A construção pode ser um projeto por escopo e marcos ou um time dedicado, conforme previsibilidade e maturidade. Não há tabela pública de preço nem pacote único.",
-  },
-  communication: {
-    title: "Comunicação e rituais",
-    text: "A conversa e a condução ficam com os fundadores. O cliente participa das decisões. Frequência de reunião, canal e rito se combinam no projeto — esta página não fixa prazo de atendimento nem calendário.",
-  },
-  scope: {
-    title: "Definição de escopo",
-    text: "O escopo deixa explícito o que entra, o que fica de fora e o que depende de terceiro. Mudança de rumo vira uma nova conversa, não um acréscimo silencioso.",
-  },
-  quality: {
-    title: "Qualidade e validação",
-    text: "Construímos em ciclos curtos e validamos com quem usa. Os critérios de aceite entram no recorte do ciclo — sem cláusula de garantia jurídica nesta página.",
-  },
-  documentation: {
-    title: "Documentação",
-    text: "Registramos o necessário para operar e evoluir o que foi entregue. O formato depende do projeto; não existe um dossiê padrão para todo trabalho.",
-  },
-  delivery: {
-    title: "Entrega e propriedade intelectual",
-    text: "O cliente precisa entender o que recebe e o que pode usar. As cláusulas de propriedade intelectual ficam no contrato, não neste texto.",
   },
   faqs: [
     {

@@ -43,6 +43,13 @@ describe("institutional pages", () => {
     expect(
       container.querySelectorAll("#caminho-do-projeto ol > li"),
     ).toHaveLength(4);
+    for (const item of [
+      ...howWeWork.agreements.scope.items,
+      ...howWeWork.agreements.items,
+    ]) {
+      expect(text).toContain(item.title);
+      expect(text).toContain(item.description);
+    }
     expect(text).not.toMatch(/tabela de preço|em breve/i);
     expect(text).not.toMatch(/\d+\s*dias úteis/i);
   });

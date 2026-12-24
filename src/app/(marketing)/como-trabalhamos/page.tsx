@@ -1,4 +1,7 @@
-import { ProjectPath } from "@/app/(marketing)/como-trabalhamos/how-we-work-sections";
+import {
+  Agreements,
+  ProjectPath,
+} from "@/app/(marketing)/como-trabalhamos/how-we-work-sections";
 import { SolutionHero } from "@/app/(marketing)/solucoes/_compositions/solution-hero";
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { EditorialList } from "@/components/internal/editorial-list";
@@ -13,14 +16,7 @@ import "@/styles/como-trabalhamos.css";
 
 const ancestors = [{ label: "Início", href: "/" }] as const;
 
-const longForm = [
-  howWeWork.contracting,
-  howWeWork.communication,
-  howWeWork.scope,
-  howWeWork.quality,
-  howWeWork.documentation,
-  howWeWork.delivery,
-] as const;
+const longForm = [howWeWork.contracting] as const;
 
 export const metadata = createPageMetadata(
   howWeWork.seo.title,
@@ -37,9 +33,10 @@ export default function HowWeWorkPage() {
         ancestors={ancestors}
       />
       <ProjectPath content={howWeWork.path} />
+      <Agreements content={howWeWork.agreements} />
 
       <Section
-        surface="dark"
+        surface="light"
         spacing="default"
         aria-labelledby="principios-titulo"
       >

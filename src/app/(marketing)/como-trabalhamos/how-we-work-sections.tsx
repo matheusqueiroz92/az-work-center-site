@@ -60,3 +60,71 @@ export function ProjectPath({ content }: { content: HowWeWork["path"] }) {
     </Section>
   );
 }
+
+export function Agreements({ content }: { content: HowWeWork["agreements"] }) {
+  const { scope } = content;
+
+  return (
+    <Section
+      id="o-que-fica-combinado"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="combinado-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="combinado-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="none"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <div data-agreement-scope="">
+          <div data-agreement-scope-text="">
+            <h3 className="text-h2 text-foreground font-semibold">
+              {scope.title}
+            </h3>
+            <ul data-agreement-scope-items="">
+              {scope.items.map((item) => (
+                <li key={item.title}>
+                  <h4 className="text-body-lg text-foreground font-semibold">
+                    {item.title}
+                  </h4>
+                  <p className="text-body text-muted-foreground">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-body text-foreground">{scope.text}</p>
+          </div>
+          <Image
+            {...scope.image}
+            alt=""
+            sizes="(min-width: 54rem) 42rem, 92vw"
+          />
+        </div>
+
+        <ul data-agreement-list="">
+          {content.items.map((item) => (
+            <li key={item.title}>
+              <h3 className="text-h3 text-foreground font-semibold">
+                {item.title}
+              </h3>
+              <p className="text-body text-muted-foreground">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
+  );
+}

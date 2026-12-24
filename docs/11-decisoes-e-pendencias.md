@@ -1058,10 +1058,11 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Redesenho de Como trabalhamos
 
 - Data: 2026-12-24
-- Status: seção 1 (abertura) aprovada por Matheus; seção 2 (o caminho do projeto) em avaliação
+- Status: seções 1 (abertura) e 2 (o caminho do projeto) aprovadas por Matheus; seção 3 (o que fica combinado) em avaliação
 - Decisão: a página passa de 13 blocos para 5 seções. A abertura segue as páginas de solução, com `SolutionHero`. A ilustração mostra quatro degraus: peças soltas, base definida, construção e bloco completo.
 - Decisão: "O caminho do projeto" reúne diagnóstico, descoberta, construção e evolução, uma linha por etapa, com o que o cliente recebe. A descoberta continua descrita como etapa paga e opcional.
-- Pendência: as outras três seções ainda usam a composição anterior e serão trocadas uma por vez. A discussão sobre animar as ilustrações 3D fica para depois de todas as páginas.
+- Decisão: "O que fica combinado" destaca o escopo, com ilustração do que entra, do que fica de fora e do que depende de terceiros. Comunicação, qualidade, documentação e propriedade ficam em uma lista curta.
+- Pendência: as outras duas seções ainda usam a composição anterior e serão trocadas uma por vez. A discussão sobre animar as ilustrações 3D fica para depois de todas as páginas.
 
 ## Decisões que agentes não podem tomar sozinhos
 
