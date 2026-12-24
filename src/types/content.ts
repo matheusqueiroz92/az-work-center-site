@@ -218,6 +218,13 @@ export type WebNarrative = {
       EditorialItem,
     ];
   };
+  method: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    deliveryLabel: string;
+    steps: readonly (EditorialItem & { delivery: string })[];
+  };
 };
 
 export type SolutionPage = {

@@ -823,6 +823,24 @@ describe("solutions routes", () => {
     expect(container.querySelector("#sintomas-titulo")).toBeNull();
   });
 
+  it("apresenta as etapas de web com a entrega de cada uma", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container } = render(page);
+    const steps = [...container.querySelectorAll("#como-conduzimos ol > li")];
+
+    expect(steps.map((step) => step.querySelector("h3")?.textContent)).toEqual([
+      "Entender",
+      "Desenhar",
+      "Construir",
+      "Melhorar",
+    ]);
+    for (const step of steps) {
+      expect(step.textContent).toContain("Você recebe");
+    }
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({

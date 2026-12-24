@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { ContextualCta } from "@/components/internal/contextual-cta";
-import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
 import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
@@ -41,27 +40,7 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
       <VisitJourney content={narrative.journey} />
       <WebFormats content={narrative.formats} />
       <TrafficBase content={narrative.traffic} />
-
-      <Section
-        surface="dark"
-        spacing="narrative"
-        aria-labelledby="metodo-titulo"
-      >
-        <Container width="editorial">
-          <SectionHeading
-            id="metodo-titulo"
-            as="h2"
-            size="h2"
-            title={solution.process.title}
-            description={solution.process.text}
-          />
-          <EditorialList
-            className="mt-12"
-            items={solution.process.steps}
-            numbered
-          />
-        </Container>
-      </Section>
+      <WebMethod content={narrative.method} />
 
       <RelatedSolutions solutions={related} titleId="relacionadas-titulo" />
       <FaqBlock
@@ -222,6 +201,46 @@ function TrafficBase({ content }: { content: WebNarrative["traffic"] }) {
             ))}
           </ul>
         </div>
+      </Container>
+    </Section>
+  );
+}
+
+function WebMethod({ content }: { content: WebNarrative["method"] }) {
+  return (
+    <Section
+      id="como-conduzimos"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="metodo-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="metodo-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ol data-web-method="">
+          {content.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <p data-web-method-delivery="">
+                <span>{content.deliveryLabel}</span>
+                {step.delivery}
+              </p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </Section>
   );

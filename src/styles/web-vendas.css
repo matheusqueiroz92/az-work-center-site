@@ -476,3 +476,87 @@
     background: var(--primary);
   }
 }
+
+/* Como conduzimos: o trecho vermelho do filete avança a cada etapa. */
+
+[data-web-method] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+[data-web-method] li {
+  --step: 25%;
+
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.75rem 2.5rem;
+  background:
+    linear-gradient(var(--primary), var(--primary)) 0 0 / var(--step) 2px
+      no-repeat,
+    linear-gradient(var(--border), var(--border)) 0 0 / 100% 1px no-repeat;
+}
+
+[data-web-method] li:nth-child(2) {
+  --step: 50%;
+}
+
+[data-web-method] li:nth-child(3) {
+  --step: 75%;
+}
+
+[data-web-method] li:nth-child(4) {
+  --step: 100%;
+
+  padding-bottom: 0;
+}
+
+[data-web-method] h3 {
+  font-size: clamp(2.5rem, 5.6cqi, 4.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+[data-web-method] p {
+  max-width: 32rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[data-web-method] [data-web-method-delivery] {
+  color: var(--foreground);
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+[data-web-method-delivery] span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-small);
+  font-weight: 400;
+}
+
+@container solution (min-width: 42rem) {
+  [data-web-method] li {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  [data-web-method] h3 {
+    grid-row: span 2;
+  }
+}
+
+@container solution (min-width: 64rem) {
+  [data-web-method] li {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: 3rem;
+    padding-block: 2rem 3.25rem;
+  }
+
+  [data-web-method] h3 {
+    grid-row: auto;
+  }
+}

@@ -92,6 +92,38 @@ export const webGrowth = {
         },
       ],
     },
+    method: {
+      eyebrow: "Como conduzimos",
+      title: "Quatro etapas, e cada uma termina com uma entrega.",
+      text: "Você acompanha pelo que já dá para ver e usar, e decide com a gente o que entra na etapa seguinte.",
+      deliveryLabel: "Você recebe",
+      steps: [
+        {
+          title: "Entender",
+          description:
+            "Vemos o que o seu site faz hoje, quem chega até ele e o que acontece depois do primeiro contato.",
+          delivery: "Um diagnóstico do que manter, corrigir e criar",
+        },
+        {
+          title: "Desenhar",
+          description:
+            "Definimos as páginas, os textos principais e o que será medido, antes de programar.",
+          delivery: "As telas para você aprovar",
+        },
+        {
+          title: "Construir",
+          description:
+            "Desenvolvemos, testamos no celular e no computador e ligamos a medição.",
+          delivery: "O projeto no ar, com a medição funcionando",
+        },
+        {
+          title: "Melhorar",
+          description:
+            "Com o acompanhamento combinado na proposta, lemos os dados com você e escolhemos o que ajustar primeiro.",
+          delivery: "Uma lista curta dos próximos ajustes",
+        },
+      ],
+    },
   },
   symptoms: [
     {
