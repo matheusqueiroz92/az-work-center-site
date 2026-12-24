@@ -125,3 +125,62 @@ export function History({ content }: { content: About["history"] }) {
     </Section>
   );
 }
+
+export function Founders({
+  content,
+  people,
+}: {
+  content: About["foundersSection"];
+  people: About["founders"];
+}) {
+  return (
+    <Section
+      id="fundadores"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="fundadores-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="fundadores-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="none"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <div data-about-founders="">
+          {people.map((person) => (
+            <article key={person.name}>
+              <Image
+                src={person.art}
+                alt=""
+                {...content.image}
+                sizes="(min-width: 54rem) 24rem, 70vw"
+              />
+              <h3 className="text-foreground">{person.name}</h3>
+              <p className="text-body-lg text-foreground font-semibold">
+                {person.role}
+              </p>
+              <p className="text-body text-muted-foreground">{person.bio}</p>
+              <ul
+                aria-label={`${content.areasLabel} de ${person.name}`}
+                className="text-body text-foreground"
+              >
+                {person.areas.map((area) => (
+                  <li key={area}>{area}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}

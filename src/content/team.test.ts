@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { founders, foundersNote } from "@/content/team";
+import { founders } from "@/content/team";
 
 describe("founders", () => {
   it("apresenta somente Matheus e Lucas", () => {
@@ -11,7 +11,7 @@ describe("founders", () => {
   });
 
   it("não inclui foto, Gildásio ou cargo societário", () => {
-    const serialized = `${JSON.stringify(founders)} ${foundersNote}`;
+    const serialized = JSON.stringify(founders);
 
     expect(serialized).not.toMatch(/gildásio|gildasio/i);
     expect(serialized).not.toMatch(/sócio|ceo|cto|cmo/i);

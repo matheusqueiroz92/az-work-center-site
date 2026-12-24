@@ -1,4 +1,4 @@
-import { founders, foundersNote } from "@/content/team";
+import { founders } from "@/content/team";
 
 export const about = {
   title: "Sobre",
@@ -68,9 +68,10 @@ export const about = {
   founders,
   foundersSection: {
     eyebrow: "Quem conduz",
-    title:
-      "Tecnologia com visão de negócio e gente responsável por cada entrega.",
-    note: foundersNote,
+    title: "Você fala direto com quem faz.",
+    text: "Matheus e Lucas atendem os clientes e conduzem os projetos. Cada um cuida de uma parte do trabalho.",
+    areasLabel: "Áreas de atuação",
+    image: { width: 934, height: 756 },
   },
   manifesto:
     "A AZ nasceu da união de experiências diferentes e evoluiu fazendo: ouvindo, testando, construindo e aprendendo. Criamos soluções digitais com engenharia, visão de negócio e responsabilidade — próximas o bastante para compreender o contexto e ambiciosas o bastante para preparar o próximo passo.",

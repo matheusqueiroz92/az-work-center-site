@@ -3,15 +3,26 @@ import type { TeamMember } from "@/types/content";
 export const founders = [
   {
     name: "Matheus Queiroz",
-    role: "Engenharia de software, desenvolvimento web full stack, produto e IA aplicada.",
-    bio: "Cuida da arquitetura, do produto e da construção das soluções — do sistema à automação.",
+    role: "Engenharia e produto",
+    bio: "Planeja e constrói os sites, sistemas e automações. Define como cada solução vai funcionar e acompanha a construção até a entrega.",
+    areas: [
+      "Engenharia de software",
+      "Desenvolvimento web full stack",
+      "Produto digital",
+      "IA aplicada",
+    ],
+    art: "/media/about/fundador-engenharia.webp",
   },
   {
     name: "Lucas Queiroz",
-    role: "Growth, vendas pela internet, tráfego e estratégia comercial.",
-    bio: "Cuida do enquadramento comercial e da estrutura de crescimento — da conversa inicial à presença que precisa converter.",
+    role: "Vendas e crescimento",
+    bio: "Conduz a parte comercial, da primeira conversa à estratégia para atrair clientes e vender mais pela internet.",
+    areas: [
+      "Estratégia comercial",
+      "Vendas pela internet",
+      "Tráfego",
+      "Growth",
+    ],
+    art: "/media/about/fundador-vendas.webp",
   },
 ] as const satisfies readonly TeamMember[];
-
-export const foundersNote =
-  "Atendimento e condução ficam com os fundadores. Atuação inicial em Vitória da Conquista e região.";

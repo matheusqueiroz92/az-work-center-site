@@ -1,9 +1,12 @@
 import { AboutNarrative } from "@/app/(marketing)/sobre/_components/about-narrative";
-import { History, Opening } from "@/app/(marketing)/sobre/about-sections";
+import {
+  Founders,
+  History,
+  Opening,
+} from "@/app/(marketing)/sobre/about-sections";
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/layout/section-heading";
 import { about } from "@/content/about";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -21,43 +24,8 @@ export default function AboutPage() {
       <Opening title={about.title} intro={about.intro} art={about.heroArt} />
 
       <History content={about.history} />
+      <Founders content={about.foundersSection} people={about.founders} />
       <AboutNarrative />
-
-      <Section
-        id="fundadores"
-        surface="light"
-        spacing="default"
-        aria-labelledby="fundadores-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="fundadores-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            eyebrow={about.foundersSection.eyebrow}
-            title={about.foundersSection.title}
-          />
-          <div className="border-border mt-12 grid gap-12 border-t pt-12 lg:grid-cols-2 lg:gap-16">
-            {about.founders.map((founder) => (
-              <article key={founder.name} className="min-w-0">
-                <h3 className="font-editorial text-h2 text-foreground">
-                  {founder.name}
-                </h3>
-                <p className="text-body-lg text-foreground max-w-text mt-4">
-                  {founder.role}
-                </p>
-                <p className="text-body text-muted-foreground max-w-text mt-4">
-                  {founder.bio}
-                </p>
-              </article>
-            ))}
-          </div>
-          <p className="text-body text-muted-foreground max-w-text mt-12">
-            {about.foundersSection.note}
-          </p>
-        </Container>
-      </Section>
 
       <Section
         surface="dark"

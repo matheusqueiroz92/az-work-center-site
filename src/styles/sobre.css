@@ -153,3 +153,59 @@
     gap: 2.5rem;
   }
 }
+
+/* Quem conduz: duas colunas, com o nome como título editorial. */
+[data-about-founders] {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-about-founders] > article {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+[data-about-founders] img {
+  width: min(100%, 22rem);
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+[data-about-founders] h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.25rem, 5cqi, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+[data-about-founders] article > p {
+  max-width: 32rem;
+}
+
+[data-about-founders] ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-founders] li {
+  border-top: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+
+@container solution (min-width: 40rem) {
+  [data-about-founders] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem clamp(2rem, 6cqi, 5rem);
+  }
+
+  /* As listas começam na mesma altura nas duas colunas. */
+  [data-about-founders] > article {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}

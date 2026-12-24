@@ -351,6 +351,8 @@ export type TeamMember = {
   name: string;
   role: string;
   bio?: string;
+  areas?: readonly string[];
+  art?: string;
   photo?: string;
 };
 

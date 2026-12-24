@@ -102,12 +102,13 @@ describe("institutional pages", () => {
       ).toBeTruthy();
       expect(section?.textContent).toContain(founder.role);
       expect(section?.textContent).toContain(founder.bio);
+      for (const area of founder.areas) {
+        expect(section?.textContent).toContain(area);
+      }
     }
 
-    expect(
-      container.textContent?.split(about.foundersSection.note),
-    ).toHaveLength(2);
-    expect(section?.querySelector("img")).toBeNull();
+    // Sem fotos aprovadas, a seção só tem ilustrações decorativas.
+    expect(section?.querySelectorAll("img:not([alt=''])")).toHaveLength(0);
   });
 
   it("usa o Header sobreposto em Como trabalhamos e em Sobre", () => {
