@@ -1,7 +1,16 @@
 export const howWeWork = {
-  eyebrow: "Como trabalhamos",
-  title: "Como a parceria funciona depois da primeira conversa.",
-  text: "Não é uma receita fechada nem um prazo prometido. É o modo de organizar diagnóstico, descoberta, construção e evolução conforme o contexto.",
+  slug: "como-trabalhamos",
+  title: "Como trabalhamos",
+  intro: {
+    headline: "Você acompanha cada etapa do projeto.",
+    text: "Primeiro entendemos o problema. Depois definimos com você o que será feito, construímos em partes e seguimos melhorando com o uso.",
+  },
+  heroArt: {
+    base: "/media/process/hero-base.webp",
+    piece: "/media/process/hero-top.webp",
+    width: 1390,
+    height: 1238,
+  },
   principles: {
     title: "Princípios de parceria",
     items: [

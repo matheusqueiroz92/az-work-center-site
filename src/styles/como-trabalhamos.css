@@ -1,0 +1,6 @@
+/* Composição de /como-trabalhamos. */
+
+/* A última parte desce e completa o bloco no degrau mais alto. */
+[data-solution-hero="como-trabalhamos"] {
+  --hero-piece-from: translate3d(0, -9%, 0);
+}

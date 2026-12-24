@@ -90,20 +90,28 @@ describe("institutional pages", () => {
     expect(section?.querySelector("img")).toBeNull();
   });
 
-  it("não ativa o Header overlay nas páginas internas", () => {
+  it("usa o Header sobreposto em Como trabalhamos e mantém o padrão em Sobre", () => {
     const about = render(<AboutPage />);
     const howWeWorkPage = render(<HowWeWorkPage />);
+    const aboutMain = about.container.querySelector("main");
+    const howWeWorkMain = howWeWorkPage.container.querySelector("main");
 
-    expect(about.container.querySelector("main")?.id).toBe("conteudo");
-    expect(
-      about.container
-        .querySelector("main")
-        ?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
-    expect(
-      howWeWorkPage.container
-        .querySelector("main")
-        ?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
+    expect(aboutMain?.hasAttribute("data-header-overlay")).toBe(false);
+    expect(howWeWorkMain?.hasAttribute("data-header-overlay")).toBe(true);
+  });
+
+  it("abre Como trabalhamos com o percurso ilustrado e uma âncora válida", () => {
+    const { container, getByRole } = render(<HowWeWorkPage />);
+    const hero = container.querySelector(
+      "[data-solution-hero='como-trabalhamos']",
+    );
+    const next = getByRole("link", { name: "Ver como funciona" });
+
+    expect(hero?.querySelector("h1")?.textContent).toBe(
+      howWeWork.intro.headline,
+    );
+    expect(hero?.querySelectorAll("img[alt='']")).toHaveLength(2);
+    expect(hero?.textContent).not.toContain("Soluções");
+    expect(container.querySelector(next.getAttribute("href")!)).toBeTruthy();
   });
 });

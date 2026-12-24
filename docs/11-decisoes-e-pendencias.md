@@ -1055,6 +1055,13 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Decisão: ilustrações 3D no mesmo material das outras páginas. Abertura: quatro módulos travados por um núcleo vermelho, sem a legenda com setas. Operação: itens soltos, o mesmo núcleo da abertura e as informações em ordem. Acessos: uma base com o nome da loja e três pilhas de alturas diferentes, na ordem Administração, Equipe e Clientes. Ciclo: quatro trechos encadeados, com as cores das marcas da lista. Os prints das Óticas Queiroz continuam.
 - Implementação: saem os pulsos contínuos e o CSS sem uso em `globals.css`. O CSS novo fica em `src/styles/sistemas.css`. A abertura usa as camadas de `solution-base.css`.
 
+### Registro — Redesenho de Como trabalhamos
+
+- Data: 2026-12-24
+- Status: seção 1 (abertura) em avaliação por Matheus
+- Decisão: a página passa de 13 blocos para 5 seções. A abertura segue as páginas de solução, com `SolutionHero`. A ilustração mostra quatro degraus: peças soltas, base definida, construção e bloco completo.
+- Pendência: as outras quatro seções ainda usam a composição anterior e serão trocadas uma por vez. A discussão sobre animar as ilustrações 3D fica para depois de todas as páginas.
+
 ## Decisões que agentes não podem tomar sozinhos
 
 - renomear a empresa;

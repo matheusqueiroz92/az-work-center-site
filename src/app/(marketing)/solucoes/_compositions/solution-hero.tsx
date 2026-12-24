@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ComponentProps } from "react";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -9,7 +10,7 @@ import type { SolutionPage } from "@/types/content";
 
 import "@/styles/solution-base.css";
 
-const ancestors = [
+const solutionAncestors = [
   { label: "Início", href: "/" },
   { label: "Soluções", href: "/solucoes" },
 ] as const;
@@ -29,10 +30,12 @@ export function SolutionHero({
   solution,
   layers,
   nextHref,
+  ancestors = solutionAncestors,
 }: {
-  solution: SolutionPage;
+  solution: Pick<SolutionPage, "title" | "intro"> & { slug: string };
   layers: SolutionHeroLayers;
   nextHref: `#${string}`;
+  ancestors?: ComponentProps<typeof Breadcrumb>["items"];
 }) {
   const { base, piece, ...size } = layers;
 

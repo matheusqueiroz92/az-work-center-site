@@ -1,12 +1,14 @@
+import { SolutionHero } from "@/app/(marketing)/solucoes/_compositions/solution-hero";
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { howWeWork } from "@/content/how-we-work";
 import { createPageMetadata } from "@/lib/metadata";
+
+import "@/styles/como-trabalhamos.css";
 
 const ancestors = [{ label: "Início", href: "/" }] as const;
 
@@ -29,14 +31,12 @@ export const metadata = createPageMetadata(
 
 export default function HowWeWorkPage() {
   return (
-    <main id="conteudo" tabIndex={-1}>
-      <InternalPageIntro
-        eyebrow={howWeWork.eyebrow}
-        title={howWeWork.title}
-        description={howWeWork.text}
-        current="Como trabalhamos"
+    <main id="conteudo" tabIndex={-1} data-header-overlay="">
+      <SolutionHero
+        solution={howWeWork}
+        layers={howWeWork.heroArt}
+        nextHref="#caminho-do-projeto"
         ancestors={ancestors}
-        titleId="como-trabalhamos-titulo"
       />
 
       <Section
@@ -59,6 +59,7 @@ export default function HowWeWorkPage() {
       {longForm.map((block, index) => (
         <Section
           key={block.title}
+          id={index === 0 ? "caminho-do-projeto" : undefined}
           surface={index % 2 === 0 ? "light" : "dark"}
           spacing="narrative"
           aria-labelledby={`${block.title.toLowerCase().replaceAll(" ", "-")}-titulo`}
