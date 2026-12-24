@@ -1072,7 +1072,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Data: 2026-12-24
 - Status: seção 1 (abertura) em avaliação
 - Decisão: a página passará de 12 blocos para 5 seções: abertura, história, quem conduz, como pensamos e fechamento.
-- Decisão: a abertura usa `SolutionHero` e o Header sobreposto. A ilustração mostra a casa da família ao lado da empresa. É um desenho simbólico e não representa a sede.
+- Decisão: a abertura usa `SolutionHero` e o Header sobreposto. Matheus recusou a primeira ilustração, uma casa ao lado da empresa, porque não transmitia uma empresa de tecnologia. A nova mostra uma estação de desenvolvimento web: código no monitor e o site no celular. O título também passa a começar pela tecnologia.
 - Pendência: fotos reais de Matheus e Lucas para a seção "Quem conduz". Sem elas, a seção sai só com texto.
 
 ## Decisões que agentes não podem tomar sozinhos

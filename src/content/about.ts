@@ -4,14 +4,14 @@ export const about = {
   slug: "sobre",
   title: "Sobre",
   intro: {
-    headline: "Uma empresa de família que aprendeu a focar.",
-    text: "A AZ Work Center nasceu em abril de 2020, em Vitória da Conquista, quando uma família juntou o que cada um sabia fazer: tecnologia, design, marketing, vendas, comunicação e pesquisa. Hoje, nosso trabalho é criar tecnologia para outras empresas.",
+    headline: "Uma empresa de tecnologia que nasceu em família.",
+    text: "Desenvolvemos sites, sistemas e automações para empresas. A AZ Work Center começou em abril de 2020, em Vitória da Conquista, quando uma família juntou o que cada um sabia fazer: tecnologia, design, marketing, vendas, comunicação e pesquisa.",
   },
   heroArt: {
-    base: "/media/about/hero-base.webp",
-    piece: "/media/about/hero-top.webp",
-    width: 1406,
-    height: 1118,
+    base: "/media/about/dev-base.webp",
+    piece: "/media/about/dev-code.webp",
+    width: 1464,
+    height: 1166,
   },
   sections: [
     {
