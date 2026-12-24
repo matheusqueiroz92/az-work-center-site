@@ -65,6 +65,14 @@ Estado vigente do Épico 5 na Home:
 
 Não entram nesta entrega: Section Reveal (5.2), Case Preview (5.5), Metric Transition (5.6) e Page Transition (5.10).
 
+### 5.0 Montagem das aberturas internas
+
+Teste na abertura de Como trabalhamos. Os quatro degraus surgem um a um, cada um recebe o seu bloco e o bloco vermelho encaixa por último. Dura cerca de 2,8 s e toca uma vez.
+
+- As peças vêm da mesma cena 3D, reunidas em uma imagem WebP (`hero-parts.webp`). No fim, a ilustração completa assume o lugar delas.
+- Só `transform` e `opacity`, em CSS. `HeroBuild` apenas espera as peças carregarem e a arte entrar na tela.
+- Movimento reduzido, falha ou demora acima de 3 s mostram a ilustração parada. Sem JavaScript, ela aparece sozinha.
+
 ### 5.1 Hero Assembly
 
 Entregue no Épico 5 e corrigido depois: mídia 3D Full HD no fundo da Hero, câmera estática. O texto aprovado permanece HTML centralizado. Sem stagger de H1, sem fade de seções e sem Motion no First Load. Sem scale, rotação, translate ou parallax da mídia.

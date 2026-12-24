@@ -1090,6 +1090,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Decisão: "Como é a primeira conversa" reúne o que era expectativa, preparo e diagnóstico. "Tipos de desafio" sai, porque as mesmas opções já estão no formulário.
 - Decisão: o WhatsApp da empresa é `(77) 98125-7722`. Ele substitui o número anterior em todo o site.
 - Decisão: a pedido de Matheus, o breadcrumb fica só nas quatro páginas de solução. As outras páginas mostram o próprio nome no eyebrow.
+- Animação das aberturas: Matheus escolheu Como trabalhamos para o teste. Montagem peça por peça em avaliação; as outras aberturas só depois da aprovação.
 
 ## Decisões que agentes não podem tomar sozinhos
 

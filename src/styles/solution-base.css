@@ -59,6 +59,97 @@
   }
 }
 
+/* Montagem da abertura: os degraus surgem um a um, cada um recebe o seu bloco,
+   e a ilustração pronta assume o lugar das peças. */
+[data-hero-build-parts] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-build] {
+    --build-interval: 380ms;
+    --build-end: 1950ms;
+  }
+
+  /* Sem JavaScript, a ilustração pronta aparece sozinha depois da espera. */
+  [data-hero-build="idle"] > img {
+    animation: hero-build-reveal var(--duration-slow) linear 2.5s backwards;
+  }
+
+  [data-hero-build="waiting"] > img {
+    animation: none;
+    opacity: 0;
+  }
+
+  [data-hero-build="done"] > img {
+    animation: none;
+  }
+
+  [data-hero-build="play"] > [data-hero-build-parts] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    isolation: isolate;
+    animation: hero-build-clear 1ms linear calc(var(--build-end) + 400ms)
+      forwards;
+  }
+
+  [data-hero-build="play"] > img:not([data-solution-hero-piece]) {
+    animation: hero-build-reveal var(--duration-slow) linear var(--build-end)
+      backwards;
+  }
+
+  /* A opacidade fecha rápido para uma peça não aparecer através da outra. */
+  [data-hero-build="play"] > [data-solution-hero-piece],
+  [data-hero-build-part] {
+    animation:
+      hero-build-reveal var(--duration-fast) linear var(--part-delay) backwards,
+      hero-build-move var(--duration-deliberate) var(--ease-emphasized)
+        var(--part-delay) backwards;
+  }
+
+  [data-hero-build="play"] > [data-solution-hero-piece] {
+    --part-from: var(--hero-piece-from);
+    --part-delay: calc(var(--build-end) + 150ms);
+  }
+
+  [data-hero-build-part] {
+    position: absolute;
+    background-image: var(--hero-build-sheet);
+    background-repeat: no-repeat;
+  }
+
+  [data-hero-build-part="step"] {
+    --part-from: translate3d(0, 24%, 0);
+    --part-delay: calc(var(--step) * var(--build-interval));
+  }
+
+  /* O bloco fica à frente do degrau seguinte, como na cena. */
+  [data-hero-build-part="block"] {
+    z-index: 1;
+    --part-from: translate3d(0, -70%, 0);
+    --part-delay: calc(var(--step) * var(--build-interval) + 220ms);
+  }
+}
+
+@keyframes hero-build-move {
+  from {
+    transform: var(--part-from);
+  }
+}
+
+@keyframes hero-build-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-build-clear {
+  to {
+    opacity: 0;
+  }
+}
+
 [data-solution-intro] {
   display: grid;
   gap: 1.5rem;
