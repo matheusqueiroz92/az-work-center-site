@@ -53,18 +53,40 @@ export const about = {
       ],
     },
   },
-  sections: [
-    {
-      id: "regiao",
+  beliefs: {
+    id: "como-pensamos",
+    eyebrow: "Como pensamos",
+    title:
+      "Tecnologia não precisa vir de fora para melhorar as empresas daqui.",
+    text: "Ela precisa entender a rotina, conversar com as pessoas e resolver o que realmente atrapalha o trabalho.",
+    principles: [
+      {
+        title: "Clareza",
+        text: "Você sabe o que vai ser feito e o que ficou de fora.",
+      },
+      {
+        title: "Proximidade",
+        text: "Conversamos com quem usa a solução no dia a dia.",
+      },
+      {
+        title: "Praticidade",
+        text: "Começamos pelo que mais atrapalha o trabalho hoje.",
+      },
+      {
+        title: "Responsabilidade",
+        text: "Só prometemos o que conseguimos entregar. Quando a ideia não faz sentido, dizemos.",
+      },
+    ],
+    region: {
       title: "Vitória da Conquista e região",
-      text: "O foco inicial é Vitória da Conquista e região, onde conhecemos de perto a realidade das empresas. Também avaliamos projetos de outras localidades quando o trabalho pode ser conduzido à distância com clareza e proximidade.",
+      text: "Começamos por aqui, onde conhecemos de perto a realidade das empresas. Também atendemos outras cidades quando o projeto funciona bem à distância.",
+      image: {
+        src: "/media/about/regiao-mapa.webp",
+        width: 1390,
+        height: 896,
+      },
     },
-    {
-      id: "principios",
-      title: "Princípios de trabalho",
-      text: "Responsabilidade, clareza, proximidade, evolução, praticidade, qualidade e parceria orientam o que prometemos e o que recusamos. Tecnologia não precisa chegar de fora para transformar empresas daqui: precisa entender a rotina, conversar com as pessoas e resolver o que realmente limita o trabalho.",
-    },
-  ],
+  },
   founders,
   foundersSection: {
     eyebrow: "Quem conduz",
@@ -73,8 +95,6 @@ export const about = {
     areasLabel: "Áreas de atuação",
     image: { width: 934, height: 756 },
   },
-  manifesto:
-    "A AZ nasceu da união de experiências diferentes e evoluiu fazendo: ouvindo, testando, construindo e aprendendo. Criamos soluções digitais com engenharia, visão de negócio e responsabilidade — próximas o bastante para compreender o contexto e ambiciosas o bastante para preparar o próximo passo.",
   cta: {
     title: "Quer conversar sobre o próximo passo?",
     text: "Conte o contexto. O diagnóstico ajuda a organizar o problema com quem conduz o trabalho.",

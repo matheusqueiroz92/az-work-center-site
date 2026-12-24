@@ -1070,13 +1070,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Redesenho de Sobre
 
 - Data: 2026-12-24
-- Status: seções 1 e 2 aprovadas por Matheus; seção 3 (quem conduz) em avaliação
+- Status: seções 1 a 3 aprovadas por Matheus; seção 4 (como pensamos) em avaliação
 - Decisão: a página passará de 12 blocos para 5 seções: abertura, história, quem conduz, como pensamos e fechamento.
 - Decisão: a pedido de Matheus, Sobre tem linha editorial própria, por ser uma página informativa. A abertura não usa `SolutionHero` nem botões: título em largura total na fonte Newsreader, ilustração à esquerda e texto à direita. Os títulos principais das seções também usam Newsreader. O Header continua sobreposto. Matheus recusou a primeira ilustração, uma casa ao lado da empresa, porque não transmitia uma empresa de tecnologia. A nova mostra uma estação de desenvolvimento web: código no monitor e o site no celular. O título também passa a começar pela tecnologia.
 - Decisão: "A história" reúne origem, pandemia, mudança de foco, situação atual, Gildásio e AZ News. A linha do tempo só usa a data confirmada (abril de 2020). Na ilustração, vários cabos entram em um conector e sai um só; o cabo menor, à parte, é o AZ News.
 - Decisão: "Quem conduz" apresenta Matheus e Lucas lado a lado, com um objeto para cada papel: processador para engenharia e megafone para vendas. As imagens são decorativas e não representam as pessoas.
 - Decisão: Contato será refeita na mesma linha editorial depois de Sobre, com o formulário logo no começo.
-- Pendência: fotos reais de Matheus e Lucas, que podem ocupar o lugar dos objetos em "Quem conduz".
+- Decisão: "Como pensamos" reúne quatro princípios, a região de atuação e a ideia central do manifesto. O marcador no mapa é ilustrativo e não indica um endereço.
+- Pendência: Matheus pediu para trocar os objetos de "Quem conduz" por fotos reais dele e de Lucas. As fotos ainda serão enviadas.
 
 ## Decisões que agentes não podem tomar sozinhos
 

@@ -184,3 +184,57 @@ export function Founders({
     </Section>
   );
 }
+
+export function Beliefs({ content }: { content: About["beliefs"] }) {
+  const { principles, region } = content;
+
+  return (
+    <Section
+      id={content.id}
+      surface="light"
+      spacing="default"
+      aria-labelledby="como-pensamos-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-about-beliefs-intro="">
+          <SectionHeading
+            id="como-pensamos-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="none"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <div data-about-beliefs="">
+          <div data-about-region="">
+            <Image
+              {...region.image}
+              alt=""
+              sizes="(min-width: 54rem) 32rem, 92vw"
+            />
+            <h3 className="text-h3 text-foreground font-semibold">
+              {region.title}
+            </h3>
+            <p className="text-body text-muted-foreground">{region.text}</p>
+          </div>
+
+          <ul data-about-principles="">
+            {principles.map((principle) => (
+              <li key={principle.title}>
+                <h3 className="text-foreground">{principle.title}</h3>
+                <p className="text-body text-muted-foreground">
+                  {principle.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
+  );
+}

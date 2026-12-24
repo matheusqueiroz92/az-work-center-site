@@ -158,8 +158,23 @@ describe("institutional pages", () => {
     });
   });
 
-  it("não repete a mesma ilustração em Como trabalhamos", () => {
-    const { container } = render(<HowWeWorkPage />);
+  it("reúne princípios e região de atuação em Como pensamos", () => {
+    const { container } = render(<AboutPage />);
+    const beliefs = container.querySelector("#como-pensamos");
+
+    expect(beliefs?.textContent).toContain(about.beliefs.region.title);
+    expect(beliefs?.querySelectorAll("ul > li")).toHaveLength(
+      about.beliefs.principles.length,
+    );
+  });
+
+  it("não repete a mesma ilustração em Como trabalhamos e em Sobre", () => {
+    const { container } = render(
+      <>
+        <HowWeWorkPage />
+        <AboutPage />
+      </>,
+    );
     const sources = [...container.querySelectorAll("img")].map((image) =>
       image.getAttribute("src"),
     );
