@@ -40,26 +40,10 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
 
       <VisitJourney content={narrative.journey} />
       <WebFormats content={narrative.formats} />
+      <TrafficBase content={narrative.traffic} />
 
       <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="sintomas-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="sintomas-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Quando a presença digital ainda não conduz"
-          />
-          <EditorialList className="mt-12" items={solution.symptoms} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
+        surface="dark"
         spacing="narrative"
         aria-labelledby="metodo-titulo"
       >
@@ -192,6 +176,52 @@ function WebFormats({ content }: { content: WebNarrative["formats"] }) {
             </li>
           ))}
         </ul>
+      </Container>
+    </Section>
+  );
+}
+
+function TrafficBase({ content }: { content: WebNarrative["traffic"] }) {
+  return (
+    <Section
+      id="quando-anunciar"
+      surface="light"
+      spacing="default"
+      aria-labelledby="trafego-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="trafego-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <div data-traffic-stack="">
+          <Image
+            src="/media/solutions/web-growth/traffic-stack.webp"
+            alt=""
+            width={1200}
+            height={1740}
+            loading="lazy"
+            sizes="(min-width: 54rem) 30rem, 20rem"
+          />
+          <ul>
+            {content.layers.map((layer) => (
+              <li key={layer.title}>
+                <h3>{layer.title}</h3>
+                <p>{layer.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </Section>
   );

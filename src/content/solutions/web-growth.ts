@@ -65,6 +65,33 @@ export const webGrowth = {
           "Catálogo, carrinho e pagamento ligados ao estoque e aos pedidos que a sua equipe acompanha.",
       },
     },
+    traffic: {
+      eyebrow: "Quando anunciar",
+      title: "O anúncio entra quando a base está pronta.",
+      text: "Anúncio traz visitas, e visitas custam dinheiro. Por isso, conferimos três coisas antes de investir: a página, a medição e o atendimento.",
+      layers: [
+        {
+          title: "Anúncio",
+          description:
+            "Começa por último, com objetivo e verba combinados com você.",
+        },
+        {
+          title: "Atendimento",
+          description:
+            "Quando chega um contato ou pedido, alguém da equipe responde e sabe o que fazer em seguida.",
+        },
+        {
+          title: "Medição",
+          description:
+            "Contatos e pedidos são registrados, para você saber quais anúncios valem a verba.",
+        },
+        {
+          title: "Página",
+          description:
+            "Abre rápido, explica a oferta e deixa claro como comprar ou pedir contato.",
+        },
+      ],
+    },
   },
   symptoms: [
     {

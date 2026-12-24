@@ -1002,10 +1002,18 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — O que construímos em Web e vendas digitais
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24; o exemplo da marcenaria será revisto
 - Contexto: capacidades, resultados e exemplos repetiam as mesmas ideias em três listas.
 - Decisão: uma seção escura com três formatos (site, página de campanha e loja), demonstrados por telas da mesma marcenaria fictícia. O texto da seção informa que a empresa é fictícia; nomes de móveis e preços são ilustrativos.
 - Implementação: Server Component, sem movimento. As telas são HTML decorativo com `aria-hidden`, sem elementos interativos. As fotos dos móveis são renders 3D próprios em `public/media/solutions/web-growth/demo/`.
+
+### Registro — Quando anunciar em Web e vendas digitais
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: a ordem entre estrutura e tráfego pago aparecia espalhada em sintomas, método e FAQ.
+- Decisão: uma ilustração 3D em camadas. Página, medição e atendimento formam a base em grafite; o anúncio, em vermelho, fica por cima. A lista de sintomas sai da página.
+- Implementação: Server Component, sem movimento. No desktop, cada texto fica na altura da camada correspondente e se liga a ela por um filete; no celular, a lista vem abaixo da imagem.
 
 ## Decisões que agentes não podem tomar sozinhos
 

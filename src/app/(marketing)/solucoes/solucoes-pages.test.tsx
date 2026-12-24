@@ -424,6 +424,7 @@ describe("solutions routes", () => {
       expect(container.textContent).toContain(
         solution.automationFit?.band.automaticText ??
           solution.productNarrative?.situations.items[0]?.situation ??
+          solution.webNarrative?.traffic.layers[0].title ??
           solution.symptoms[0]!.title,
       );
       expect(container.textContent).toContain(solution.faqs[0]!.question);
@@ -804,6 +805,22 @@ describe("solutions routes", () => {
       expect(screen.getAttribute("aria-hidden")).toBe("true");
       expect(screen.querySelector("a, button, input")).toBeNull();
     }
+  });
+
+  it("explica que o anúncio vem depois da página, da medição e do atendimento", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#quando-anunciar");
+
+    expect(section?.getAttribute("data-surface")).toBe("light");
+    expect(
+      [...(section?.querySelectorAll("h3") ?? [])].map(
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Anúncio", "Atendimento", "Medição", "Página"]);
+    expect(container.querySelector("#sintomas-titulo")).toBeNull();
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {

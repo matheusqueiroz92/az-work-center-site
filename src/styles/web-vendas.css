@@ -376,3 +376,103 @@
     grid-row: 1;
   }
 }
+
+/* Quando anunciar: cada texto fica na altura da sua camada na ilustração. */
+
+[data-traffic-stack] {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+[data-traffic-stack] img {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+[data-traffic-stack] ul {
+  margin-top: 1.5rem;
+}
+
+[data-traffic-stack] li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+[data-traffic-stack] h3 {
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-traffic-stack] p {
+  max-width: 30rem;
+  margin-top: 0.6rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@container solution (min-width: 40rem) {
+  [data-traffic-stack] {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+
+  [data-traffic-stack] ul {
+    margin-top: 0;
+  }
+
+  [data-traffic-stack] li:first-child {
+    border-top: 0;
+  }
+}
+
+@container solution (min-width: 54rem) {
+  [data-traffic-stack] {
+    --stack-width: clamp(26rem, 42cqi, 31rem);
+    --stack-height: calc(var(--stack-width) * 1.45);
+    --stack-gap: 5rem;
+
+    grid-template-columns: var(--stack-width) minmax(0, 1fr);
+    column-gap: var(--stack-gap);
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  [data-traffic-stack] img {
+    width: 100%;
+  }
+
+  /* 3,8% e 22,7% vêm da cena: início da primeira camada e distância entre elas. */
+  [data-traffic-stack] ul {
+    margin-top: calc(var(--stack-height) * 0.038);
+  }
+
+  [data-traffic-stack] li {
+    position: relative;
+    display: flex;
+    height: calc(var(--stack-height) * 0.227);
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-traffic-stack] li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 1.5rem);
+    width: calc(var(--stack-width) * 0.13 + var(--stack-gap) - 1.5rem);
+    height: 1px;
+    background: var(--muted-foreground);
+  }
+
+  [data-traffic-stack] li:first-child::before {
+    background: var(--primary);
+  }
+}

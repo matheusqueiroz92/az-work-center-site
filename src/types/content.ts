@@ -206,6 +206,18 @@ export type WebNarrative = {
     campaign: EditorialItem;
     store: EditorialItem;
   };
+  traffic: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    /* De cima para baixo, na ordem das camadas da ilustração. */
+    layers: readonly [
+      EditorialItem,
+      EditorialItem,
+      EditorialItem,
+      EditorialItem,
+    ];
+  };
 };
 
 export type SolutionPage = {
