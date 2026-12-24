@@ -35,23 +35,7 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
 
       {narrative ? <FirstVersion content={narrative.firstVersion} /> : null}
       {narrative ? <ProductPhases content={narrative.phases} /> : null}
-
-      <Section
-        surface="dark"
-        spacing="default"
-        aria-labelledby="sintomas-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="sintomas-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Sinais de que a ideia ainda não tem recorte"
-          />
-          <EditorialList className="mt-12" items={solution.symptoms} />
-        </Container>
-      </Section>
+      {narrative ? <ProductSituations content={narrative.situations} /> : null}
 
       <Section
         surface="light"
@@ -67,23 +51,6 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
             title="Resultados esperados"
           />
           <EditorialList className="mt-12" items={solution.outcomes} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="dark"
-        spacing="default"
-        aria-labelledby="exemplos-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="exemplos-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Exemplos de aplicação"
-          />
-          <EditorialList className="mt-12" items={solution.examples} />
         </Container>
       </Section>
 
@@ -320,6 +287,63 @@ function ProductPhases({ content }: { content: ProductNarrative["phases"] }) {
         <p className="text-small text-muted-foreground mt-10">
           {content.caption}
         </p>
+      </Container>
+    </Section>
+  );
+}
+
+const phaseOrder = ["prototype", "mvp", "saas"] as const;
+
+function ProductSituations({
+  content,
+}: {
+  content: ProductNarrative["situations"];
+}) {
+  return (
+    <Section
+      id="quando-faz-sentido"
+      surface="light"
+      spacing="default"
+      aria-labelledby="situacoes-titulo"
+      data-product-situations=""
+    >
+      <Container data-produtos-frame="">
+        <div data-produtos-intro="">
+          <SectionHeading
+            id="situacoes-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ul data-situation-list="">
+          {content.items.map((item) => (
+            <li key={item.situation} data-situation="">
+              <h3>{item.situation}</h3>
+              <div data-situation-answer="">
+                {/* As três etapas da seção anterior, com o ponto de partida marcado. */}
+                <span data-situation-track="" aria-hidden="true">
+                  {phaseOrder.map((phase) => (
+                    <span
+                      key={phase}
+                      data-current={phase === item.phase ? "" : undefined}
+                    />
+                  ))}
+                </span>
+                <div>
+                  <p data-situation-start="">{item.start}</p>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

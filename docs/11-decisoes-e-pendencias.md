@@ -951,10 +951,18 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Do protótipo ao SaaS em Produtos digitais e SaaS
 
 - Data: 2026-12-23
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-23
 - Contexto: “Capacidades” listava seis itens de título e descrição, sem mostrar como um leva ao outro.
 - Decisão: três etapas (protótipo navegável, MVP e plataforma SaaS), cada uma com a pergunta que responde. A mesma tela de agendamento ganha acabamento e tamanho a cada etapa. O produto é fictício e a legenda diz isso.
 - Implementação: Server Component, sem movimento. As telas são HTML e CSS decorativos (`aria-hidden`) em `produtos-phase-screens.tsx`. A copy vive em `productNarrative.phases`.
+
+### Registro — Quando faz sentido em Produtos digitais e SaaS
+
+- Data: 2026-12-23
+- Status: em avaliação por Matheus
+- Contexto: “Sinais de que a ideia ainda não tem recorte” e “Exemplos de aplicação” diziam coisas parecidas em duas listas separadas.
+- Decisão: quatro situações escritas do ponto de vista do cliente, cada uma ligada à etapa por onde começar. O marcador de três blocos repete a ordem da seção “Do protótipo ao SaaS”. Seção tipográfica, sem ilustração, para alternar o ritmo.
+- Implementação: Server Component, sem movimento. A copy vive em `productNarrative.situations`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

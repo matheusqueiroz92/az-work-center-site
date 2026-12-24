@@ -423,6 +423,7 @@ describe("solutions routes", () => {
       ).toBeTruthy();
       expect(container.textContent).toContain(
         solution.automationFit?.band.automaticText ??
+          solution.productNarrative?.situations.items[0]?.situation ??
           solution.symptoms[0]!.title,
       );
       expect(container.textContent).toContain(solution.faqs[0]!.question);
@@ -689,6 +690,23 @@ describe("solutions routes", () => {
       screens.every((screen) => screen.getAttribute("aria-hidden") === "true"),
     ).toBe(true);
     expect(section?.textContent).toContain("produto fictício");
+  });
+
+  it("liga cada situação a uma única etapa de partida", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#quando-faz-sentido");
+    const items = [...(section?.querySelectorAll("[data-situation]") ?? [])];
+
+    expect(section?.getAttribute("data-surface")).toBe("light");
+    expect(items).toHaveLength(4);
+    expect(
+      items.every(
+        (item) => item.querySelectorAll("[data-current]").length === 1,
+      ),
+    ).toBe(true);
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {

@@ -503,3 +503,85 @@
     font-size: 1.6rem;
   }
 }
+
+/* Quando faz sentido: a situação em letra grande e o começo indicado ao lado. */
+
+[data-situation-list] {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-situation] {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--border);
+}
+
+[data-situation] h3 {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--type-h3-tracking);
+  text-wrap: balance;
+}
+
+[data-situation-answer] {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+[data-situation-answer] p {
+  max-width: 26rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+[data-situation-answer] [data-situation-start] {
+  margin-bottom: 0.35rem;
+  color: var(--foreground);
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+}
+
+[data-situation-track] {
+  display: flex;
+  height: 3.25rem;
+  gap: 0.3rem;
+  align-items: flex-end;
+}
+
+[data-situation-track] span {
+  flex: 1;
+  height: 100%;
+  border: 1.5px solid var(--muted-foreground);
+}
+
+[data-situation-track] span:nth-child(1) {
+  height: 40%;
+}
+
+[data-situation-track] span:nth-child(2) {
+  height: 68%;
+}
+
+[data-situation-track] [data-current] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+@container produtos (min-width: 54rem) {
+  [data-situation] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: 3rem 5rem;
+    align-items: center;
+  }
+
+  /* O marcador fica no vão, e o texto alinha com o apoio do título. */
+  [data-situation-answer] {
+    margin-left: -6rem;
+  }
+}

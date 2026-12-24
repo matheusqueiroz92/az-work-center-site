@@ -68,6 +68,41 @@ export const produtosDigitaisMvp = {
       },
       caption: "Telas de demonstração de um produto fictício de agendamento.",
     },
+    situations: {
+      eyebrow: "Quando faz sentido",
+      title: "Talvez você esteja em uma destas situações.",
+      text: "O ponto de partida muda, e nenhuma delas exige que o produto inteiro já esteja definido.",
+      items: [
+        {
+          situation: "A ideia é boa, mas tenta resolver tudo de uma vez.",
+          phase: "prototype",
+          start: "Comece pelo protótipo",
+          description:
+            "Escolhemos um problema e um público e mostramos o caminho em telas.",
+        },
+        {
+          situation: "Cada pessoa do time imagina um produto diferente.",
+          phase: "prototype",
+          start: "Comece pelo protótipo",
+          description:
+            "Todos percorrem as mesmas telas e decidem antes de investir no desenvolvimento.",
+        },
+        {
+          situation: "O plano é lançar só quando tudo estiver pronto.",
+          phase: "mvp",
+          start: "Comece pelo MVP",
+          description:
+            "Separamos o que já resolve o problema e colocamos essa parte em uso primeiro.",
+        },
+        {
+          situation: "O sistema que a empresa usa poderia atender outras.",
+          phase: "saas",
+          start: "Comece pela plataforma",
+          description:
+            "Avaliamos o que já existe e preparamos contas, acessos e estrutura para novos clientes.",
+        },
+      ],
+    },
   },
   symptoms: [
     {

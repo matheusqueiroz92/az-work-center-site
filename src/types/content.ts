@@ -144,6 +144,13 @@ export type ProductPhase = {
   description: string;
 };
 
+export type ProductSituation = {
+  situation: string;
+  phase: "prototype" | "mvp" | "saas";
+  start: string;
+  description: string;
+};
+
 export type ProductNarrative = {
   firstVersion: {
     eyebrow: string;
@@ -160,6 +167,12 @@ export type ProductNarrative = {
     mvp: ProductPhase;
     saas: ProductPhase;
     caption: string;
+  };
+  situations: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    items: readonly ProductSituation[];
   };
 };
 
