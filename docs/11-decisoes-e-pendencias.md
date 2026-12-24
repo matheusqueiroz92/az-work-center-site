@@ -1018,10 +1018,17 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Como conduzimos em Web e vendas digitais
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: o método era uma lista numerada genérica, com termos como "recorte" e "adquirir".
 - Decisão: seção tipográfica com quatro etapas (entender, desenhar, construir, melhorar), cada uma com a entrega que o cliente recebe. O filete vermelho avança 25% por etapa. A melhoria contínua depende do acompanhamento combinado na proposta.
 - Implementação: Server Component, sem mídia e sem movimento, para dar respiro depois de três seções com imagem.
+
+### Registro — Fechamento de Web e vendas digitais
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: relacionadas, FAQ e chamada ocupavam três seções, com termos internos e título de busca antigo ("Web e Growth").
+- Decisão: usar o mesmo fechamento de Produtos digitais e SaaS (`SolutionClose`), com quatro perguntas em linguagem direta e duas soluções relacionadas. O título de busca passa a "Web e vendas digitais". Não há garantia de posição no Google nem de vendas.
 
 ## Decisões que agentes não podem tomar sozinhos
 

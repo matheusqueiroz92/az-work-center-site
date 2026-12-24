@@ -225,6 +225,7 @@ export type WebNarrative = {
     deliveryLabel: string;
     steps: readonly (EditorialItem & { delivery: string })[];
   };
+  close: SolutionCloseContent;
 };
 
 export type SolutionPage = {

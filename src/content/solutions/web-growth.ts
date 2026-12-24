@@ -124,6 +124,15 @@ export const webGrowth = {
         },
       ],
     },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      ctaEyebrow: "Próximo passo",
+      relatedTitle: "Também pode fazer sentido",
+      related: [
+        { slug: "sistemas-sob-medida" },
+        { slug: "automacao-inteligencia-artificial" },
+      ],
+    },
   },
   symptoms: [
     {
@@ -249,45 +258,41 @@ export const webGrowth = {
       },
     ],
   },
-  relatedSlugs: [
-    "sistemas-sob-medida",
-    "produtos-digitais-mvp",
-    "automacao-inteligencia-artificial",
-  ],
+  relatedSlugs: ["sistemas-sob-medida", "automacao-inteligencia-artificial"],
   faqs: [
     {
-      question: "Vocês só fazem anúncio?",
+      question: "Já tenho um site. Preciso começar do zero?",
       answer:
-        "Não. O foco é a presença digital ligada ao negócio: página, medição e conversão. Tráfego pago entra quando essa estrutura existe ou é construída junto.",
+        "Nem sempre. No diagnóstico, vemos o que funciona, o que vale corrigir e o que pode ser aproveitado. Só recomendamos refazer quando manter sai mais caro.",
     },
     {
-      question: "O que vem antes do tráfego?",
+      question: "Vocês também cuidam dos anúncios?",
       answer:
-        "Uma página que conduz, um próximo passo claro e eventos que mostram o que aconteceu. Sem isso, aquisição vira gasto sem leitura.",
+        "Sim, quando a página, a medição e o atendimento estão prontos para receber as visitas. Se faltar uma dessas partes, começamos por ela.",
     },
     {
-      question: "Vocês prometem vendas?",
+      question: "Meu site vai aparecer em primeiro no Google?",
       answer:
-        "Não. Organizamos a presença para captar, medir e converter demanda. Venda depende de oferta, operação e contexto — não de uma garantia nossa.",
+        "Não dá para garantir posição. Entregamos páginas rápidas, bem estruturadas e fáceis de o Google entender. O resultado também depende do conteúdo, da concorrência e do tempo.",
     },
     {
-      question: "SEO técnico resolve posicionamento sozinho?",
+      question: "Vocês garantem aumento nas vendas?",
       answer:
-        "Não. Ele trata base, performance e estrutura. Conteúdo, autoridade e concorrência continuam no jogo — e não inventamos posição.",
+        "Não. O site facilita o caminho até o contato ou a compra e mostra o que está funcionando. A venda também depende da oferta, do preço e do atendimento.",
     },
   ],
   cta: {
-    title: "A presença digital já conduz alguém?",
-    text: "Conte o que o site ou a campanha faz hoje. No diagnóstico, separamos vitrine, medição e o que ainda não deveria receber tráfego.",
+    title: "O que o seu site deveria trazer para você?",
+    text: "Conte o que você tem hoje e o que espera do site, da campanha ou da loja. No diagnóstico, mostramos por onde começar.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
     },
   },
   seo: {
-    title: "Web e Growth",
+    title: "Web e vendas digitais",
     description:
-      "Sites, e-commerce, SEO técnico, analytics e conversão para uma presença digital ligada ao negócio, sem tráfego isolado.",
+      "Criação de sites, páginas de campanha e lojas virtuais com medição de contatos e pedidos, da primeira visita à venda.",
   },
   composition: "funnel",
 } as const satisfies SolutionPage;

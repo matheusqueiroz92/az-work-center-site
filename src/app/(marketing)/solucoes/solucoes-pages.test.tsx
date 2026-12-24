@@ -472,10 +472,7 @@ describe("solutions routes", () => {
           expect(close?.querySelector(`a[href="${item.href}"]`)).toBeTruthy();
           expect(close?.textContent).not.toContain(item.preview.indexLead);
         }
-      } else if (
-        solution.slug === "automacao-inteligencia-artificial" ||
-        solution.slug === "produtos-digitais-mvp"
-      ) {
+      } else {
         const close = container.querySelector(
           "[data-automation-close], [data-solution-close]",
         );
@@ -484,26 +481,6 @@ describe("solutions routes", () => {
           expect(close?.textContent).toContain(item.title);
           expect(close?.querySelector(`a[href="${item.href}"]`)).toBeTruthy();
           expect(close?.textContent).not.toContain(item.preview.homeSummary);
-        }
-      } else {
-        const relatedSection = container
-          .querySelector("#relacionadas-titulo")
-          ?.closest("section");
-
-        expect(relatedSection).toBeTruthy();
-        for (const item of related) {
-          expect(relatedSection?.textContent).toContain(item.title);
-          expect(relatedSection?.textContent).toContain(
-            item.preview.homeSummary,
-          );
-          expect(relatedSection?.textContent).not.toContain(
-            item.preview.indexLead,
-          );
-          if (item.preview.indexDetail) {
-            expect(relatedSection?.textContent).not.toContain(
-              item.preview.indexDetail,
-            );
-          }
         }
       }
 
@@ -839,6 +816,21 @@ describe("solutions routes", () => {
     for (const step of steps) {
       expect(step.textContent).toContain("Você recebe");
     }
+  });
+
+  it("fecha web com perguntas, chamada e soluções relacionadas", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container } = render(page);
+    const sections = [...container.querySelectorAll("main section[id]")].map(
+      (section) => section.id,
+    );
+    const close = container.querySelector("#fechamento");
+
+    expect(sections.at(-1)).toBe("fechamento");
+    expect(close?.querySelector('a[href="/contato"]')).toBeTruthy();
+    expect(container.querySelector("main")?.textContent).not.toContain("—");
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {

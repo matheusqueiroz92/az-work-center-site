@@ -1,14 +1,11 @@
 import Image from "next/image";
 
-import { ContextualCta } from "@/components/internal/contextual-cta";
-import { FaqBlock } from "@/components/internal/faq-block";
-import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { listRelatedSolutions } from "@/lib/solutions";
 import type { SolutionPage, WebNarrative } from "@/types/content";
 
+import { SolutionClose } from "./solution-close";
 import { SolutionHero } from "./solution-hero";
 import { CampaignScreen, SiteScreen, StoreScreen } from "./web-format-screens";
 
@@ -22,7 +19,6 @@ const heroLayers = {
 } as const;
 
 export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
-  const related = listRelatedSolutions(solution.relatedSlugs);
   const narrative = solution.webNarrative;
 
   if (!narrative) {
@@ -41,20 +37,7 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
       <WebFormats content={narrative.formats} />
       <TrafficBase content={narrative.traffic} />
       <WebMethod content={narrative.method} />
-
-      <RelatedSolutions solutions={related} titleId="relacionadas-titulo" />
-      <FaqBlock
-        title="Perguntas frequentes"
-        items={solution.faqs}
-        idPrefix={`faq-${solution.slug}`}
-        titleId="faq-solucao-titulo"
-      />
-      <ContextualCta
-        title={solution.cta.title}
-        text={solution.cta.text}
-        action={solution.cta.action}
-        titleId="cta-solucao-titulo"
-      />
+      <SolutionClose solution={solution} content={narrative.close} />
     </>
   );
 }
