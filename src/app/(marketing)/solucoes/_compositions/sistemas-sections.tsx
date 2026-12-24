@@ -3,11 +3,13 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { HeroArt } from "@/components/motion/hero-art";
 import { AccordionList } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { TextLink } from "@/components/ui/text-link";
+import { systemsHeroArt } from "@/content/solutions/hero-art";
 import { listRelatedSolutions } from "@/lib/solutions";
 import type {
   ProofCapture,
@@ -48,8 +50,6 @@ function HeroBlock({
   solution: SolutionPage;
   narrative: SolutionNarrative;
 }) {
-  const art = narrative.heroArt;
-
   return (
     <Section
       data-sistemas-block="hero"
@@ -89,29 +89,7 @@ function HeroBlock({
               </ButtonLink>
             </div>
           </div>
-          <div
-            data-solution-hero-art=""
-            style={{ aspectRatio: `${art.width} / ${art.height}` }}
-          >
-            <Image
-              src={art.base}
-              alt=""
-              width={art.width}
-              height={art.height}
-              sizes={heroArtSizes}
-              priority
-              fetchPriority="high"
-            />
-            <Image
-              data-solution-hero-piece=""
-              src={art.piece}
-              alt=""
-              width={art.width}
-              height={art.height}
-              sizes={heroArtSizes}
-              priority
-            />
-          </div>
+          <HeroArt layers={systemsHeroArt} sizes={heroArtSizes} />
         </div>
       </Container>
     </Section>

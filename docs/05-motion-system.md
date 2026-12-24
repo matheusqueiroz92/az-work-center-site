@@ -73,6 +73,7 @@ Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A pe�
 - Sobre: a estação se monta, o código aparece linha por linha e o site surge no celular.
 - Produtos digitais e SaaS: a barra e o menu deslizam para o painel, as próximas peças se afastam para o lado e a primeira versão, vermelha, encaixa.
 - Web e vendas digitais: as visitas chegam pela esquerda, as três janelas se abrem no sentido do caminho e o pedido, vermelho, sai da última.
+- Sistemas sob demanda: os quatro módulos chegam separados, um de cada lado, deslizam até se juntar sobre a base, e o núcleo vermelho desce e trava o conjunto.
 - Automação e IA aplicada: ciclo de 4,8 s, sem emenda. Blocos soltos chegam à esteira, um braço robótico passa cada um para a esteira de saída e o portal vermelho entrega o bloco pronto. O último quadro continua no primeiro.
 
 Regras comuns:

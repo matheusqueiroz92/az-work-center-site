@@ -174,12 +174,6 @@ export const sistemasSobMedida = {
       label: "Ver projeto em produção",
       href: "#projeto-oticas-queiroz",
     },
-    heroArt: {
-      base: "/media/solutions/sistemas-sob-medida/hero-base.webp",
-      piece: "/media/solutions/sistemas-sob-medida/hero-core.webp",
-      width: 1266,
-      height: 1006,
-    },
     operation: {
       eyebrow: "Da fragmentação ao controle",
       title: "Um sistema sob medida conecta o que hoje funciona separado.",

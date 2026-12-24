@@ -47,7 +47,6 @@ export type SolutionNarrative = {
     label: string;
     href: `#${string}`;
   };
-  heroArt: { base: string; piece: string; width: number; height: number };
   operation: {
     eyebrow: string;
     title: string;
