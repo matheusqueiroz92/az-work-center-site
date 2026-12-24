@@ -11,6 +11,7 @@ import { listRelatedSolutions } from "@/lib/solutions";
 import type { SolutionPage, WebNarrative } from "@/types/content";
 
 import { SolutionHero } from "./solution-hero";
+import { CampaignScreen, SiteScreen, StoreScreen } from "./web-format-screens";
 
 import "@/styles/web-vendas.css";
 
@@ -38,9 +39,10 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
       />
 
       <VisitJourney content={narrative.journey} />
+      <WebFormats content={narrative.formats} />
 
       <Section
-        surface="dark"
+        surface="light"
         spacing="default"
         aria-labelledby="sintomas-titulo"
       >
@@ -53,58 +55,6 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
             title="Quando a presença digital ainda não conduz"
           />
           <EditorialList className="mt-12" items={solution.symptoms} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="resultados-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="resultados-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Resultados esperados"
-            description="Sem promessa de vendas e sem tráfego vendido isolado."
-          />
-          <EditorialList className="mt-12" items={solution.outcomes} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="capacidades-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="capacidades-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Capacidades"
-          />
-          <EditorialList className="mt-12" items={solution.capabilities} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="dark"
-        spacing="default"
-        aria-labelledby="exemplos-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="exemplos-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Exemplos de aplicação"
-          />
-          <EditorialList className="mt-12" items={solution.examples} />
         </Container>
       </Section>
 
@@ -195,6 +145,53 @@ function VisitJourney({ content }: { content: WebNarrative["journey"] }) {
             </li>
           ))}
         </ol>
+      </Container>
+    </Section>
+  );
+}
+
+function WebFormats({ content }: { content: WebNarrative["formats"] }) {
+  const formats = [
+    { key: "site", screen: <SiteScreen />, ...content.site },
+    { key: "campaign", screen: <CampaignScreen />, ...content.campaign },
+    { key: "store", screen: <StoreScreen />, ...content.store },
+  ];
+
+  return (
+    <Section
+      id="o-que-construimos"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="formatos-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="formatos-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ul data-web-formats="">
+          {formats.map((format) => (
+            <li key={format.key} data-web-format={format.key}>
+              <div data-web-format-screen="" aria-hidden="true">
+                {format.screen}
+              </div>
+              <div data-web-format-text="">
+                <h3>{format.title}</h3>
+                <p>{format.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

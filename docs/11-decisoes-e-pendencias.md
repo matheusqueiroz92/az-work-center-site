@@ -994,10 +994,18 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Presença, medição e conversão em Web e vendas digitais
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: as três ideias ocupavam três faixas numeradas quase vazias.
 - Decisão: uma cena 3D com as mesmas doze visitas em três momentos. Os encaixes vazios mostram quem saiu, e os blocos vermelhos, quem comprou ou entrou em contato. A cena é ilustrativa e não traz números.
 - Implementação: Server Component, sem movimento. A cena foi cortada em três imagens iguais, contínuas no desktop e empilhadas no celular. A copy vive em `webNarrative.journey`.
+
+### Registro — O que construímos em Web e vendas digitais
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: capacidades, resultados e exemplos repetiam as mesmas ideias em três listas.
+- Decisão: uma seção escura com três formatos (site, página de campanha e loja), demonstrados por telas da mesma marcenaria fictícia. O texto da seção informa que a empresa é fictícia; nomes de móveis e preços são ilustrativos.
+- Implementação: Server Component, sem movimento. As telas são HTML decorativo com `aria-hidden`, sem elementos interativos. As fotos dos móveis são renders 3D próprios em `public/media/solutions/web-growth/demo/`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

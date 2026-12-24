@@ -45,6 +45,26 @@ export const webGrowth = {
         },
       ],
     },
+    formats: {
+      eyebrow: "O que construímos",
+      title: "Um formato para cada objetivo.",
+      text: "A mesma empresa pode precisar de um site, de uma página de campanha ou de uma loja. Nas telas abaixo, usamos uma marcenaria fictícia para mostrar a diferença.",
+      site: {
+        title: "Site da empresa",
+        description:
+          "Apresenta o que você faz, responde às dúvidas mais comuns e leva a pessoa até o contato certo. As páginas ficam prontas para o Google ler e indexar.",
+      },
+      campaign: {
+        title: "Página de campanha",
+        description:
+          "Uma oferta e um único pedido. Quem clica no anúncio encontra o que viu nele e deixa o contato ali mesmo.",
+      },
+      store: {
+        title: "Loja virtual",
+        description:
+          "Catálogo, carrinho e pagamento ligados ao estoque e aos pedidos que a sua equipe acompanha.",
+      },
+    },
   },
   symptoms: [
     {

@@ -198,6 +198,14 @@ export type WebNarrative = {
     text: string;
     stages: readonly [EditorialItem, EditorialItem, EditorialItem];
   };
+  formats: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    site: EditorialItem;
+    campaign: EditorialItem;
+    store: EditorialItem;
+  };
 };
 
 export type SolutionPage = {

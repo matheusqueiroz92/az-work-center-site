@@ -783,6 +783,29 @@ describe("solutions routes", () => {
     ).toEqual(["Presença", "Medição", "Conversão"]);
   });
 
+  it("mostra site, campanha e loja com telas de uma empresa fictícia", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#o-que-construimos");
+
+    expect(section?.getAttribute("data-surface")).toBe("dark");
+    expect(
+      [...(section?.querySelectorAll("h3") ?? [])].map(
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Site da empresa", "Página de campanha", "Loja virtual"]);
+    expect(section?.textContent).toContain("marcenaria fictícia");
+
+    const screens = section?.querySelectorAll("[data-web-format-screen]") ?? [];
+    expect(screens).toHaveLength(3);
+    for (const screen of screens) {
+      expect(screen.getAttribute("aria-hidden")).toBe("true");
+      expect(screen.querySelector("a, button, input")).toBeNull();
+    }
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({
