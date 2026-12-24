@@ -1,0 +1,6 @@
+/* Composição de /sobre. */
+
+/* O toldo e a porta vermelhos entram por último na fachada da empresa. */
+[data-solution-hero="sobre"] {
+  --hero-piece-from: translate3d(0, -6%, 0);
+}

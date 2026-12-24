@@ -82,7 +82,7 @@ describe("institutional pages", () => {
     );
     expect(text).not.toMatch(/não é cliente da AZ Work Center/i);
     expect(queryByText(/bacharel|certificado|linkedin/i)).toBeNull();
-    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelectorAll("img:not([alt=''])")).toHaveLength(0);
     expect(text).not.toMatch(/currículo|especialista número/i);
   });
 
@@ -110,13 +110,13 @@ describe("institutional pages", () => {
     expect(section?.querySelector("img")).toBeNull();
   });
 
-  it("usa o Header sobreposto em Como trabalhamos e mantém o padrão em Sobre", () => {
+  it("usa o Header sobreposto em Como trabalhamos e em Sobre", () => {
     const about = render(<AboutPage />);
     const howWeWorkPage = render(<HowWeWorkPage />);
     const aboutMain = about.container.querySelector("main");
     const howWeWorkMain = howWeWorkPage.container.querySelector("main");
 
-    expect(aboutMain?.hasAttribute("data-header-overlay")).toBe(false);
+    expect(aboutMain?.hasAttribute("data-header-overlay")).toBe(true);
     expect(howWeWorkMain?.hasAttribute("data-header-overlay")).toBe(true);
   });
 
@@ -132,6 +132,17 @@ describe("institutional pages", () => {
     expect(
       close?.querySelectorAll("[data-close='related'] a[href^='/solucoes/']"),
     ).toHaveLength(4);
+  });
+
+  it("abre Sobre com a origem da empresa e uma âncora válida", () => {
+    const { container, getByRole } = render(<AboutPage />);
+    const hero = container.querySelector("[data-solution-hero='sobre']");
+    const next = getByRole("link", { name: "Conhecer a história" });
+
+    expect(hero?.querySelector("h1")?.textContent).toBe(about.intro.headline);
+    expect(hero?.textContent).toContain("Vitória da Conquista");
+    expect(hero?.querySelectorAll("img[alt='']")).toHaveLength(2);
+    expect(container.querySelector(next.getAttribute("href")!)).toBeTruthy();
   });
 
   it("não repete a mesma ilustração em Como trabalhamos", () => {

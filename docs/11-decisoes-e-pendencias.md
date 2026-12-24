@@ -1058,7 +1058,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Redesenho de Como trabalhamos
 
 - Data: 2026-12-24
-- Status: textos e composição das seções 1 a 4 aprovados por Matheus; novas ilustrações das seções 2 a 4 e seção 5 (fechamento) em avaliação
+- Status: página aprovada por Matheus
 - Decisão: a página passa de 13 blocos para 5 seções. A abertura segue as páginas de solução, com `SolutionHero`. A ilustração mostra quatro degraus: peças soltas, base definida, construção e bloco completo.
 - Decisão: "O caminho do projeto" reúne diagnóstico, descoberta, construção e evolução, uma linha por etapa, com o que o cliente recebe. A descoberta continua descrita como etapa paga e opcional.
 - Decisão: "O que fica combinado" destaca o escopo, com ilustração do que entra, do que fica de fora e do que depende de terceiros. Comunicação, qualidade, documentação e propriedade ficam em uma lista curta.
@@ -1066,6 +1066,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Decisão: Matheus achou as ilustrações parecidas demais entre as seções. Só a abertura mantém as pilhas de blocos. Cada etapa e cada formato passa a ter um objeto próprio: balões de conversa, lupa, tela, painel de ajustes, planta, percurso com bandeiras e mesa com pessoas.
 - Decisão: o fechamento usa `SolutionClose` em superfície escura, com links para as quatro soluções.
 - Pendência: a discussão sobre animar as ilustrações 3D fica para depois de todas as páginas.
+
+### Registro — Redesenho de Sobre
+
+- Data: 2026-12-24
+- Status: seção 1 (abertura) em avaliação
+- Decisão: a página passará de 12 blocos para 5 seções: abertura, história, quem conduz, como pensamos e fechamento.
+- Decisão: a abertura usa `SolutionHero` e o Header sobreposto. A ilustração mostra a casa da família ao lado da empresa. É um desenho simbólico e não representa a sede.
+- Pendência: fotos reais de Matheus e Lucas para a seção "Quem conduz". Sem elas, a seção sai só com texto.
 
 ## Decisões que agentes não podem tomar sozinhos
 

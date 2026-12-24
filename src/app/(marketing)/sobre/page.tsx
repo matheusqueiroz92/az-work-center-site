@@ -1,11 +1,13 @@
 import { AboutNarrative } from "@/app/(marketing)/sobre/_components/about-narrative";
+import { SolutionHero } from "@/app/(marketing)/solucoes/_compositions/solution-hero";
 import { ContextualCta } from "@/components/internal/contextual-cta";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { about } from "@/content/about";
 import { createPageMetadata } from "@/lib/metadata";
+
+import "@/styles/sobre.css";
 
 const ancestors = [{ label: "Início", href: "/" }] as const;
 
@@ -16,14 +18,13 @@ export const metadata = createPageMetadata(
 
 export default function AboutPage() {
   return (
-    <main id="conteudo" tabIndex={-1}>
-      <InternalPageIntro
-        eyebrow={about.eyebrow}
-        title={about.title}
-        description={about.text}
-        current="Sobre"
+    <main id="conteudo" tabIndex={-1} data-header-overlay="">
+      <SolutionHero
+        solution={about}
+        layers={about.heroArt}
+        nextHref="#origem"
+        nextLabel="Conhecer a história"
         ancestors={ancestors}
-        titleId="sobre-titulo"
       />
 
       <AboutNarrative />

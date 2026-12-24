@@ -30,11 +30,13 @@ export function SolutionHero({
   solution,
   layers,
   nextHref,
+  nextLabel = "Ver como funciona",
   ancestors = solutionAncestors,
 }: {
   solution: Pick<SolutionPage, "title" | "intro"> & { slug: string };
   layers: SolutionHeroLayers;
   nextHref: `#${string}`;
+  nextLabel?: string;
   ancestors?: ComponentProps<typeof Breadcrumb>["items"];
 }) {
   const { base, piece, ...size } = layers;
@@ -69,7 +71,7 @@ export function SolutionHero({
                 Solicitar diagnóstico
               </ButtonLink>
               <ButtonLink href={nextHref} variant="secondary" size="lg">
-                Ver como funciona
+                {nextLabel}
               </ButtonLink>
             </div>
           </div>

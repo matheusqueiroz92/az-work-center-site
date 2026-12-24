@@ -9,6 +9,7 @@ export function AboutNarrative() {
       {about.sections.map((section, index) => (
         <Section
           key={section.id}
+          id={section.id}
           surface={index % 2 === 0 ? "light" : "dark"}
           spacing="narrative"
           aria-labelledby={`${section.id}-titulo`}
