@@ -12,6 +12,12 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { listRelatedSolutions } from "@/lib/solutions";
 import type { ProductNarrative, SolutionPage } from "@/types/content";
 
+import {
+  MvpScreen,
+  PrototypeScreen,
+  SaasScreen,
+} from "./produtos-phase-screens";
+
 import "@/styles/produtos-digitais.css";
 
 const ancestors = [
@@ -28,6 +34,7 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
       <ProdutosHero solution={solution} />
 
       {narrative ? <FirstVersion content={narrative.firstVersion} /> : null}
+      {narrative ? <ProductPhases content={narrative.phases} /> : null}
 
       <Section
         surface="dark"
@@ -60,23 +67,6 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
             title="Resultados esperados"
           />
           <EditorialList className="mt-12" items={solution.outcomes} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="capacidades-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="capacidades-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Capacidades"
-          />
-          <EditorialList className="mt-12" items={solution.capabilities} />
         </Container>
       </Section>
 
@@ -277,6 +267,59 @@ function FirstVersion({
             </div>
           ))}
         </div>
+      </Container>
+    </Section>
+  );
+}
+
+function ProductPhases({ content }: { content: ProductNarrative["phases"] }) {
+  const phases = [
+    { key: "prototype", ...content.prototype, screen: <PrototypeScreen /> },
+    { key: "mvp", ...content.mvp, screen: <MvpScreen /> },
+    { key: "saas", ...content.saas, screen: <SaasScreen /> },
+  ];
+
+  return (
+    <Section
+      id="do-prototipo-ao-saas"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="etapas-produto-titulo"
+      data-product-phases=""
+    >
+      <Container data-produtos-frame="">
+        <div data-produtos-intro="">
+          <SectionHeading
+            id="etapas-produto-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ol data-product-phase-list="">
+          {phases.map((phase) => (
+            <li key={phase.key} data-product-phase={phase.key}>
+              <div data-product-phase-screen="" aria-hidden="true">
+                {phase.screen}
+              </div>
+              <div data-product-phase-text="">
+                <h3>{phase.title}</h3>
+                <p data-product-phase-question="">{phase.question}</p>
+                <p>{phase.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p className="text-small text-muted-foreground mt-10">
+          {content.caption}
+        </p>
       </Container>
     </Section>
   );

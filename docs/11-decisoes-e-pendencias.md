@@ -934,7 +934,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Abertura de Produtos digitais e SaaS
 
 - Data: 2026-12-23
-- Status: aprovada por Matheus em 2026-12-24
+- Status: aprovada por Matheus em 2026-12-23
 - Contexto: a abertura usava o componente genérico das páginas internas, sem ilustração, sem botões e com um título difícil de entender.
 - Decisão: seguir a abertura de Sistemas sob medida e Automação e IA aplicada, com cabeçalho sobreposto, texto à esquerda e ilustração 3D à direita. O painel é o produto. A peça vermelha é a primeira versão, e as peças soltas são os recursos que entram depois.
 - Movimento: a peça vermelha encaixa uma única vez ao carregar, só com `transform` e `opacity`, usando os tokens existentes. Com redução de movimento, ela já aparece encaixada.
@@ -942,11 +942,19 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 
 ### Registro — A primeira versão em Produtos digitais e SaaS
 
-- Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Data: 2026-12-23
+- Status: aprovada por Matheus em 2026-12-23
 - Contexto: a seção “O primeiro release tem borda” tinha dois parágrafos em colunas e usava termos internos, como “recorte” e “release”.
 - Decisão: uma única cena 3D mostra o painel da abertura já em uso e as peças que entram depois. O filete sob a cena é cheio em “Entra agora” e tracejado em “Fica para depois”.
 - Implementação: Server Component, sem movimento. A cena foi cortada em duas imagens WebP que se encontram no desktop e ficam acima da própria lista no celular. A copy vive em `productNarrative.firstVersion`.
+
+### Registro — Do protótipo ao SaaS em Produtos digitais e SaaS
+
+- Data: 2026-12-23
+- Status: em avaliação por Matheus
+- Contexto: “Capacidades” listava seis itens de título e descrição, sem mostrar como um leva ao outro.
+- Decisão: três etapas (protótipo navegável, MVP e plataforma SaaS), cada uma com a pergunta que responde. A mesma tela de agendamento ganha acabamento e tamanho a cada etapa. O produto é fictício e a legenda diz isso.
+- Implementação: Server Component, sem movimento. As telas são HTML e CSS decorativos (`aria-hidden`) em `produtos-phase-screens.tsx`. A copy vive em `productNarrative.phases`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

@@ -669,6 +669,28 @@ describe("solutions routes", () => {
     ).toBe(true);
   });
 
+  it("mostra as três etapas do protótipo ao SaaS", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#do-prototipo-ao-saas");
+    const screens = [
+      ...(section?.querySelectorAll("[data-product-phase-screen]") ?? []),
+    ];
+
+    expect(section?.getAttribute("data-surface")).toBe("dark");
+    expect(
+      [...(section?.querySelectorAll("ol h3") ?? [])].map(
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Protótipo navegável", "MVP", "Plataforma SaaS"]);
+    expect(
+      screens.every((screen) => screen.getAttribute("aria-hidden") === "true"),
+    ).toBe(true);
+    expect(section?.textContent).toContain("produto fictício");
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({

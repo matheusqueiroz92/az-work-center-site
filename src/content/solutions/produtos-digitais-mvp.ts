@@ -44,6 +44,30 @@ export const produtosDigitaisMvp = {
         ],
       },
     },
+    phases: {
+      eyebrow: "Do protótipo ao SaaS",
+      title: "O produto cresce quando o uso pede.",
+      text: "Nem toda ideia precisa passar pelas três etapas. Começamos pela que responde à sua dúvida de agora.",
+      prototype: {
+        question: "A ideia faz sentido?",
+        title: "Protótipo navegável",
+        description:
+          "Definimos o problema e o público e desenhamos as telas. Você percorre o caminho e ajusta o que for preciso antes de desenvolver.",
+      },
+      mvp: {
+        question: "As pessoas usam?",
+        title: "MVP",
+        description:
+          "A primeira versão funciona de verdade, com poucas funções. A arquitetura já considera o que pode vir depois.",
+      },
+      saas: {
+        question: "O produto está pronto para crescer?",
+        title: "Plataforma SaaS",
+        description:
+          "Com o uso confirmado, entram contas, níveis de acesso e operação contínua. Correções, melhorias e novas funções seguem depois do lançamento.",
+      },
+      caption: "Telas de demonstração de um produto fictício de agendamento.",
+    },
   },
   symptoms: [
     {

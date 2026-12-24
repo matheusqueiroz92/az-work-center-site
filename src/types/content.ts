@@ -138,6 +138,12 @@ export type ProductStage = {
   items: readonly [string, string, string];
 };
 
+export type ProductPhase = {
+  question: string;
+  title: string;
+  description: string;
+};
+
 export type ProductNarrative = {
   firstVersion: {
     eyebrow: string;
@@ -145,6 +151,15 @@ export type ProductNarrative = {
     text: string;
     now: ProductStage;
     later: ProductStage;
+  };
+  phases: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    prototype: ProductPhase;
+    mvp: ProductPhase;
+    saas: ProductPhase;
+    caption: string;
   };
 };
 
