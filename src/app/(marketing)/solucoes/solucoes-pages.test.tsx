@@ -875,7 +875,7 @@ describe("solutions routes", () => {
       [...(visual?.querySelectorAll("img") ?? [])].map((image) =>
         image.getAttribute("alt"),
       ),
-    ).toEqual(["", ""]);
+    ).toEqual([""]);
     expect(
       getByRole("link", { name: "Ver como funciona" }).getAttribute("href"),
     ).toBe("#fluxo-automacao");
