@@ -985,11 +985,19 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Abertura de Web e vendas digitais
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: a abertura era genérica, listava nove serviços em uma frase e começava pelo que a empresa não faz.
 - Decisão: título sobre o que o site pode trazer e ilustração 3D com três janelas de navegador em sequência. Os blocos são as visitas, e o bloco vermelho é o contato, pedido ou venda que sai do caminho.
 - Movimento: o bloco vermelho sai da última janela uma única vez ao carregar. Com redução de movimento, ele já aparece no lugar.
 - Implementação: a abertura virou `solution-hero.tsx`, compartilhada com Produtos digitais e SaaS, com as regras comuns em `solution-base.css`.
+
+### Registro — Presença, medição e conversão em Web e vendas digitais
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: as três ideias ocupavam três faixas numeradas quase vazias.
+- Decisão: uma cena 3D com as mesmas doze visitas em três momentos. Os encaixes vazios mostram quem saiu, e os blocos vermelhos, quem comprou ou entrou em contato. A cena é ilustrativa e não traz números.
+- Implementação: Server Component, sem movimento. A cena foi cortada em três imagens iguais, contínuas no desktop e empilhadas no celular. A copy vive em `webNarrative.journey`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

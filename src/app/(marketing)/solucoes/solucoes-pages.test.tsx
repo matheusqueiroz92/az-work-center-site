@@ -768,6 +768,21 @@ describe("solutions routes", () => {
     );
   });
 
+  it("mostra presença, medição e conversão em uma única seção", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#da-visita-ao-pedido");
+
+    expect(section?.getAttribute("data-surface")).toBe("light");
+    expect(
+      [...(section?.querySelectorAll("ol h3") ?? [])].map(
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Presença", "Medição", "Conversão"]);
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({

@@ -22,6 +22,30 @@ export const webGrowth = {
     headline: "Seu site pode trazer contatos, pedidos e vendas.",
     text: "Criamos sites, páginas de campanha e lojas virtuais com um caminho claro para quem visita, e medimos o que acontece em cada etapa.",
   },
+  webNarrative: {
+    journey: {
+      eyebrow: "Da visita ao pedido",
+      title: "Veja quantos chegam, quantos seguem e quantos compram.",
+      text: "Nem toda visita vira cliente. Com o caminho organizado e medido, você sabe onde as pessoas param e o que vale melhorar.",
+      stages: [
+        {
+          title: "Presença",
+          description:
+            "A pessoa encontra uma página rápida, entende o que você oferece e vê qual é o próximo passo.",
+        },
+        {
+          title: "Medição",
+          description:
+            "Com o consentimento de quem visita, registramos ações como cliques no WhatsApp e envios de formulário.",
+        },
+        {
+          title: "Conversão",
+          description:
+            "A visita vira contato, pedido ou compra. Os dados mostram qual etapa ajustar primeiro.",
+        },
+      ],
+    },
+  },
   symptoms: [
     {
       title: "Site vitrine",

@@ -191,6 +191,15 @@ export type ProductNarrative = {
   close: SolutionCloseContent;
 };
 
+export type WebNarrative = {
+  journey: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    stages: readonly [EditorialItem, EditorialItem, EditorialItem];
+  };
+};
+
 export type SolutionPage = {
   slug: SolutionSlug;
   title: string;
@@ -221,6 +230,7 @@ export type SolutionPage = {
   };
   automationNarrative?: AutomationNarrative;
   productNarrative?: ProductNarrative;
+  webNarrative?: WebNarrative;
   outcomes: readonly EditorialItem[];
   capabilities: readonly EditorialItem[];
   examples: readonly EditorialItem[];

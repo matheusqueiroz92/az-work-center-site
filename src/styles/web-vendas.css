@@ -4,3 +4,78 @@
 [data-solution-hero="web-growth"] {
   --hero-piece-from: translate3d(-7%, -5%, 0);
 }
+
+/* Da visita ao pedido: uma cena contínua no desktop, uma etapa por vez no celular. */
+
+[data-visit-stages] {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+[data-visit-stages] li {
+  min-width: 0;
+}
+
+[data-visit-stages] img {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  /* A trilha que liga as etapas some nas bordas quando elas ficam empilhadas. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+}
+
+[data-visit-stage-text] {
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+[data-visit-stage-text] h3 {
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-visit-stage-text] p {
+  max-width: 26rem;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+@container solution (min-width: 42rem) {
+  [data-visit-stages] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  [data-visit-stages] li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  [data-visit-stages] img {
+    max-width: none;
+    mask-image: none;
+  }
+
+  [data-visit-stage-text] {
+    margin-top: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  [data-visit-stages] li + li [data-visit-stage-text] {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+  }
+}

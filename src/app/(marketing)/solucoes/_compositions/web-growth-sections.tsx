@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
@@ -6,7 +8,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { listRelatedSolutions } from "@/lib/solutions";
-import type { SolutionPage } from "@/types/content";
+import type { SolutionPage, WebNarrative } from "@/types/content";
 
 import { SolutionHero } from "./solution-hero";
 
@@ -19,63 +21,23 @@ const heroLayers = {
   height: 960,
 } as const;
 
-const bands = [
-  {
-    title: "Presença",
-    text: "Site, landing ou loja com um caminho que o visitante consegue seguir.",
-    surface: "light" as const,
-  },
-  {
-    title: "Medição",
-    text: "Eventos e analytics que mostram o que aconteceu depois do clique.",
-    surface: "dark" as const,
-  },
-  {
-    title: "Conversão",
-    text: "O próximo passo fica explícito. Tráfego só entra quando as duas faixas anteriores existem.",
-    surface: "light" as const,
-  },
-] as const;
-
 export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
   const related = listRelatedSolutions(solution.relatedSlugs);
+  const narrative = solution.webNarrative;
+
+  if (!narrative) {
+    return null;
+  }
 
   return (
     <>
       <SolutionHero
         solution={solution}
         layers={heroLayers}
-        nextHref="#caminho-da-visita"
+        nextHref="#da-visita-ao-pedido"
       />
 
-      {bands.map((band, index) => (
-        <Section
-          key={band.title}
-          id={index === 0 ? "caminho-da-visita" : undefined}
-          surface={band.surface}
-          spacing="compact"
-          aria-labelledby={`faixa-${index}-titulo`}
-        >
-          <Container>
-            <div className="grid items-end gap-8 py-8 lg:grid-cols-12">
-              <p className="text-label text-muted-foreground font-semibold lg:col-span-3">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div className="lg:col-span-9">
-                <h2
-                  id={`faixa-${index}-titulo`}
-                  className="text-h2 text-foreground font-semibold"
-                >
-                  {band.title}
-                </h2>
-                <p className="text-lead text-muted-foreground max-w-text mt-4">
-                  {band.text}
-                </p>
-              </div>
-            </div>
-          </Container>
-        </Section>
-      ))}
+      <VisitJourney content={narrative.journey} />
 
       <Section
         surface="dark"
@@ -181,5 +143,59 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
         titleId="cta-solucao-titulo"
       />
     </>
+  );
+}
+
+/* As três imagens são partes iguais da mesma cena. */
+const journeyArt = [
+  "/media/solutions/web-growth/journey-presence.webp",
+  "/media/solutions/web-growth/journey-measure.webp",
+  "/media/solutions/web-growth/journey-conversion.webp",
+] as const;
+
+function VisitJourney({ content }: { content: WebNarrative["journey"] }) {
+  return (
+    <Section
+      id="da-visita-ao-pedido"
+      surface="light"
+      spacing="default"
+      aria-labelledby="jornada-titulo"
+      data-visit-journey=""
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="jornada-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ol data-visit-stages="">
+          {content.stages.map((stage, index) => (
+            <li key={stage.title}>
+              <Image
+                src={journeyArt[index]!}
+                alt=""
+                width={800}
+                height={500}
+                loading="lazy"
+                sizes="(min-width: 80rem) 25rem, (min-width: 48rem) 33vw, 92vw"
+              />
+              <div data-visit-stage-text="">
+                <h3>{stage.title}</h3>
+                <p>{stage.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </Section>
   );
 }
