@@ -1083,7 +1083,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Redesenho de Contato
 
 - Data: 2026-12-24
-- Status: seção 1 (abertura com formulário) aprovada por Matheus; seção 2 (primeira conversa) em avaliação
+- Status: seção 1 (abertura com formulário) aprovada por Matheus; seção 2 (primeira conversa) e página completa aprovadas em 24 de dezembro de 2026
 - Decisão: Contato segue a linha editorial de Sobre, com títulos em Newsreader (`editorial-page.css`) e Header sobreposto.
 - Decisão: o formulário sobe para a abertura, ao lado do título. WhatsApp e e-mail ficam na coluna do título; no celular, vêm depois do formulário.
 - Decisão: campos, validação e envio não mudam. O aviso repetido sobre os outros canais sai do formulário.
