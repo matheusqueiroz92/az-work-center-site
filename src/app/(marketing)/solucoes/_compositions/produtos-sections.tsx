@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { productHeroArt } from "@/content/solutions/hero-art";
 import type { ProductNarrative, SolutionPage } from "@/types/content";
 
 import {
@@ -26,7 +27,7 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
     <>
       <SolutionHero
         solution={solution}
-        layers={heroLayers}
+        layers={productHeroArt}
         nextHref="#primeira-versao"
       />
       <FirstVersion content={narrative.firstVersion} />
@@ -37,13 +38,6 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
     </>
   );
 }
-
-const heroLayers = {
-  base: "/media/solutions/produtos-digitais-mvp/product-base.webp",
-  piece: "/media/solutions/produtos-digitais-mvp/product-first-version.webp",
-  width: 1680,
-  height: 1344,
-} as const;
 
 function FirstVersion({
   content,

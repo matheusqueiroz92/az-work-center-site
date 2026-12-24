@@ -7,6 +7,7 @@ import { HeroBuild } from "@/components/motion/hero-build";
 import { heroBuildLoadLimit } from "@/components/motion/hero-build-runtime";
 import { about } from "@/content/about";
 import { howWeWork } from "@/content/how-we-work";
+import { productHeroArt } from "@/content/solutions/hero-art";
 
 const sheet = howWeWork.heroArt.build;
 let enterViewport: () => void;
@@ -52,6 +53,7 @@ describe("montagem da abertura", () => {
   it.each([
     ["Como trabalhamos", howWeWork.heroArt.build],
     ["Sobre", about.heroArt.build],
+    ["Produtos digitais", productHeroArt.build],
   ])("termina a montagem de %s antes da ilustração completa", (_, build) => {
     expect(build.parts.length).toBeGreaterThan(1);
     for (const part of build.parts) {
