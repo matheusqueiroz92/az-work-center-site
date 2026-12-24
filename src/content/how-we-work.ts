@@ -11,6 +11,43 @@ export const howWeWork = {
     width: 1390,
     height: 1238,
   },
+  path: {
+    eyebrow: "O caminho do projeto",
+    title: "Em cada etapa, você sabe o que vai receber.",
+    text: "O projeto passa por até quatro etapas. A descoberta só entra quando ainda falta definição para começar a construir.",
+    deliveryLabel: "O que você recebe",
+    image: { width: 702, height: 534 },
+    stages: [
+      {
+        title: "Diagnóstico",
+        text: "Em uma conversa de 30 a 45 minutos, entendemos o que está travando, qual é a urgência e quem decide.",
+        delivery:
+          "O problema organizado e a indicação do próximo passo. A proposta e o preço vêm depois.",
+        image: "/media/process/stage-brief.webp",
+      },
+      {
+        title: "Descoberta",
+        text: "É uma imersão paga para problemas mais complexos, feita antes de começar a construir.",
+        delivery:
+          "O que entra no projeto, o que fica de fora e o que depende de terceiros.",
+        image: "/media/process/stage-plan.webp",
+      },
+      {
+        title: "Construção",
+        text: "Construímos em ciclos curtos e testamos com quem vai usar. O que aprendemos em um ciclo orienta o seguinte.",
+        delivery:
+          "Partes prontas para testar, avaliadas pelos critérios combinados com você.",
+        image: "/media/process/stage-build.webp",
+      },
+      {
+        title: "Evolução",
+        text: "Depois da entrega, podemos continuar com suporte, acompanhamento dos dados de uso e melhorias.",
+        delivery:
+          "Um formato de acompanhamento definido na proposta, de acordo com o que foi construído.",
+        image: "/media/process/stage-grow.webp",
+      },
+    ],
+  },
   principles: {
     title: "Princípios de parceria",
     items: [
@@ -46,14 +83,6 @@ export const howWeWork = {
       },
     ],
   },
-  diagnosis: {
-    title: "Diagnóstico inicial",
-    text: "Conversa de 30 a 45 minutos para entender contexto, gargalo, urgência, impacto, decisores e restrições. O objetivo é organizar o problema — não entregar proposta pronta nem preço na hora.",
-  },
-  discovery: {
-    title: "Descoberta paga",
-    text: "Quando o problema é complexo ou ainda não há escopo suficiente, a próxima etapa é uma imersão paga. Ela existe para tornar o recorte decidível antes da construção — sem antecipar valor de projeto.",
-  },
   contracting: {
     title: "Modelos de contratação",
     text: "A construção pode ser um projeto por escopo e marcos ou um time dedicado, conforme previsibilidade e maturidade. Não há tabela pública de preço nem pacote único.",
@@ -77,10 +106,6 @@ export const howWeWork = {
   delivery: {
     title: "Entrega e propriedade intelectual",
     text: "O cliente precisa entender o que recebe e o que pode usar. As cláusulas de propriedade intelectual ficam no contrato, não neste texto.",
-  },
-  support: {
-    title: "Suporte e evolução",
-    text: "Depois da entrega, podemos acompanhar suporte, analytics, melhorias e crescimento. O formato depende do que foi construído e é definido na proposta — sem prazo de resposta inventado aqui.",
   },
   faqs: [
     {

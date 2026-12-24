@@ -4,3 +4,64 @@
 [data-solution-hero="como-trabalhamos"] {
   --hero-piece-from: translate3d(0, -9%, 0);
 }
+
+/* O caminho do projeto: uma linha por etapa, com o que sai dela à direita. */
+[data-project-path] {
+  display: grid;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-project-path] > li {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+[data-project-path] > li:last-child {
+  padding-bottom: 0;
+}
+
+[data-project-path] img {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+}
+
+[data-project-path-text],
+[data-project-path-delivery] {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+[data-project-path-delivery] {
+  gap: 0.5rem;
+  border-left: 2px solid var(--primary);
+  padding-left: 1.25rem;
+}
+
+@container solution (min-width: 38rem) {
+  [data-project-path] > li {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  [data-project-path] img {
+    grid-row: span 2;
+  }
+}
+
+@container solution (min-width: 54rem) {
+  [data-project-path] > li {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5cqi, 4.5rem);
+  }
+
+  [data-project-path] img {
+    grid-row: auto;
+  }
+}

@@ -36,8 +36,13 @@ describe("institutional pages", () => {
 
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.querySelector("main")?.id).toBe("conteudo");
-    expect(text).toContain(howWeWork.diagnosis.text);
-    expect(text).toContain(howWeWork.discovery.title);
+    for (const stage of howWeWork.path.stages) {
+      expect(text).toContain(stage.text);
+      expect(text).toContain(stage.delivery);
+    }
+    expect(
+      container.querySelectorAll("#caminho-do-projeto ol > li"),
+    ).toHaveLength(4);
     expect(text).not.toMatch(/tabela de preço|em breve/i);
     expect(text).not.toMatch(/\d+\s*dias úteis/i);
   });
