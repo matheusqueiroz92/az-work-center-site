@@ -253,10 +253,10 @@ describe("HomePage", () => {
         ?.getAttribute("data-service-story-diagram"),
     ).toBe("sistemas-sob-medida");
     expect(container.querySelector("[data-service-story-frame]")).toBeTruthy();
-    expect(container.textContent).toContain("Operação");
+    expect(container.textContent).toContain("Painel da operação");
     expect(container.textContent).toContain("Estoque");
     expect(container.textContent).toContain("Atividade recente");
-    expect(container.textContent).toContain("Permissões");
+    expect(container.textContent).toContain("Ambiente de demonstração");
   });
 
   it("renderiza problemas, método e formas de trabalhar sem vazio", () => {

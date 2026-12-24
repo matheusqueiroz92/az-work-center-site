@@ -45,16 +45,20 @@ describe("Service Story diagrams", () => {
 
     for (const slug of solutionSlugs) {
       const { container } = render(<ServiceStoryDiagram slug={slug} />);
-      const svg = container.querySelector("[data-service-story-diagram]");
+      const diagram = container.querySelector("[data-service-story-diagram]");
       const text = container.textContent ?? "";
 
-      expect(svg?.getAttribute("data-service-story-diagram")).toBe(slug);
-      expect(svg?.getAttribute("aria-hidden")).toBe("true");
-      expect(svg?.getAttribute("focusable")).toBe("false");
+      expect(diagram?.getAttribute("data-service-story-diagram")).toBe(slug);
+      expect(diagram?.getAttribute("aria-hidden")).toBe("true");
+      expect(
+        [...container.querySelectorAll("svg")].every(
+          (icon) => icon.getAttribute("focusable") === "false",
+        ),
+      ).toBe(true);
       expect(container.querySelectorAll("a, button, [tabindex]").length).toBe(
         0,
       );
-      expect(svg?.hasAttribute("data-service-diagram-active")).toBe(false);
+      expect(diagram?.hasAttribute("data-service-diagram-active")).toBe(false);
       expect(text).not.toMatch(/\bMVP\b/);
       expect(text).not.toMatch(/Growth/);
 
@@ -99,32 +103,22 @@ describe("Service Story diagrams", () => {
   });
 
   it("usa hierarquia de superfícies e bordas em vez de um único contorno", () => {
-    const diagrams = readSource("components/motion/service-story-diagrams.tsx");
     const globals = readSource("styles/globals.css");
+    const rule = (name: string) =>
+      globals.match(new RegExp(`^\\[${name}\\] \\{[^}]*\\}`, "m"))?.[0] ?? "";
 
-    expect(diagrams).toMatch(/data-diagram-pane=\{level\}/);
-    expect(diagrams).toMatch(/level="shell"/);
-    expect(diagrams).toMatch(/\? "emphasis"/);
-    expect(diagrams).toMatch(/data-diagram-line/);
-    expect(diagrams).toMatch(/data-diagram-mark/);
-    expect(globals).toMatch(/--diagram-stroke-shell: 0\.52/);
-    expect(globals).toMatch(/--diagram-stroke-surface: 0\.22/);
-    expect(globals).toMatch(/--diagram-stroke-guide: 0\.18/);
-    expect(globals).toMatch(/\[data-diagram-pane="shell"\]/);
-    expect(globals).toMatch(/\[data-diagram-pane="surface"\]/);
+    expect(rule("data-service-app-shell")).toMatch(/border:/);
+    expect(rule("data-service-app-shell")).toMatch(/background:/);
+    expect(rule("data-service-app-nav")).toMatch(/border-right:/);
 
     for (const slug of solutionSlugs) {
       const { container } = render(<ServiceStoryDiagram slug={slug} />);
+      const shell = container.querySelector("[data-service-app-shell]");
+      const main = shell?.querySelector("[data-service-app-main]");
 
-      expect(
-        container.querySelectorAll('[data-diagram-pane="shell"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        container.querySelectorAll("[data-diagram-pane]").length,
-      ).toBeGreaterThan(3);
-      expect(
-        container.querySelectorAll('[data-diagram-line="guide"]').length,
-      ).toBeGreaterThan(0);
+      expect(shell?.querySelector("[data-service-app-chrome]")).toBeTruthy();
+      expect(shell?.querySelectorAll("[data-service-app-nav]")).toHaveLength(1);
+      expect(main?.children.length).toBeGreaterThan(1);
     }
   });
 });
