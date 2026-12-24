@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { ProjectEntry } from "@/components/portfolio/project-entry";
 import { TextLink } from "@/components/ui/text-link";
 import { listWebPortfolio } from "@/lib/portfolio";
+import { webGrowthHeroArt } from "@/content/solutions/hero-art";
 import type { SolutionPage, WebNarrative } from "@/types/content";
 
 import { SolutionClose } from "./solution-close";
@@ -13,13 +14,6 @@ import { SolutionHero } from "./solution-hero";
 import { CampaignScreen, SiteScreen, StoreScreen } from "./web-format-screens";
 
 import "@/styles/web-vendas.css";
-
-const heroLayers = {
-  base: "/media/solutions/web-growth/hero-base.webp",
-  piece: "/media/solutions/web-growth/hero-conversion.webp",
-  width: 1532,
-  height: 960,
-} as const;
 
 export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
   const narrative = solution.webNarrative;
@@ -32,7 +26,7 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
     <>
       <SolutionHero
         solution={solution}
-        layers={heroLayers}
+        layers={webGrowthHeroArt}
         nextHref="#da-visita-ao-pedido"
       />
 

@@ -72,6 +72,7 @@ Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A pe�
 - Como trabalhamos: os quatro degraus surgem um a um e cada um recebe o seu bloco.
 - Sobre: a estação se monta, o código aparece linha por linha e o site surge no celular.
 - Produtos digitais e SaaS: a barra e o menu deslizam para o painel, as próximas peças se afastam para o lado e a primeira versão, vermelha, encaixa.
+- Web e vendas digitais: as visitas chegam pela esquerda, as três janelas se abrem no sentido do caminho e o pedido, vermelho, sai da última.
 
 Regras comuns:
 
