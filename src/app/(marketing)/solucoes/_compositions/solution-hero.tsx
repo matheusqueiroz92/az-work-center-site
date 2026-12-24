@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ComponentProps } from "react";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -30,12 +29,12 @@ export function SolutionHero({
   solution,
   layers,
   nextHref,
-  ancestors = solutionAncestors,
+  showBreadcrumb = true,
 }: {
   solution: Pick<SolutionPage, "title" | "intro"> & { slug: string };
   layers: SolutionHeroLayers;
   nextHref: `#${string}`;
-  ancestors?: ComponentProps<typeof Breadcrumb>["items"];
+  showBreadcrumb?: boolean;
 }) {
   const { base, piece, ...size } = layers;
 
@@ -50,11 +49,13 @@ export function SolutionHero({
       <Container data-solution-frame="">
         <div data-solution-hero-layout="">
           <div data-solution-hero-copy="">
-            <Breadcrumb
-              items={ancestors}
-              current={solution.title}
-              className="max-w-full"
-            />
+            {showBreadcrumb ? (
+              <Breadcrumb
+                items={solutionAncestors}
+                current={solution.title}
+                className="max-w-full"
+              />
+            ) : null}
             <SectionHeading
               id="solucao-titulo"
               as="h1"

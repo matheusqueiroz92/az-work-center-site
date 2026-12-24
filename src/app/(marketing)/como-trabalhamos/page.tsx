@@ -10,8 +10,6 @@ import { createPageMetadata } from "@/lib/metadata";
 
 import "@/styles/como-trabalhamos.css";
 
-const ancestors = [{ label: "Início", href: "/" }] as const;
-
 export const metadata = createPageMetadata(
   howWeWork.seo.title,
   howWeWork.seo.description,
@@ -24,7 +22,7 @@ export default function HowWeWorkPage() {
         solution={howWeWork}
         layers={howWeWork.heroArt}
         nextHref="#caminho-do-projeto"
-        ancestors={ancestors}
+        showBreadcrumb={false}
       />
       <ProjectPath content={howWeWork.path} />
       <Agreements content={howWeWork.agreements} />

@@ -179,6 +179,21 @@ describe("institutional pages", () => {
     );
   });
 
+  it("identifica a página pelo eyebrow, sem breadcrumb", () => {
+    for (const [page, name] of [
+      [<HowWeWorkPage key="como" />, howWeWork.title],
+      [<AboutPage key="sobre" />, about.title],
+    ] as const) {
+      const { container, unmount } = render(page);
+
+      expect(
+        container.querySelector('nav[aria-label="Navegação estrutural"]'),
+      ).toBeNull();
+      expect(container.querySelector("main p")?.textContent).toBe(name);
+      unmount();
+    }
+  });
+
   it("não repete a mesma ilustração em Como trabalhamos e em Sobre", () => {
     const { container } = render(
       <>

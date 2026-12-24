@@ -68,8 +68,8 @@ describe("contato, legal e 404", () => {
     expect(whatsapp).toMatchObject({
       type: "whatsapp",
       actionLabel: "Conversar pelo WhatsApp",
-      displayValue: "(77) 98833-4370",
-      href: "https://wa.me/5577988334370",
+      displayValue: "(77) 98125-7722",
+      href: "https://wa.me/5577981257722",
       openInNewTab: true,
     });
     expect(email).toMatchObject({
@@ -150,12 +150,12 @@ describe("contato, legal e 404", () => {
       /name:|company:|email:|phone:|message:/,
     );
 
-    expect(whatsapp.getAttribute("href")).toBe("https://wa.me/5577988334370");
+    expect(whatsapp.getAttribute("href")).toBe("https://wa.me/5577981257722");
     expect(whatsapp.getAttribute("target")).toBe("_blank");
     expect(whatsapp.getAttribute("rel")?.split(/\s+/)).toEqual(
       expect.arrayContaining(["noopener", "noreferrer"]),
     );
-    expect(text).toContain("(77) 98833-4370");
+    expect(text).toContain("(77) 98125-7722");
 
     expect(email.getAttribute("href")).toBe(
       "mailto:contato@azworkcenter.com.br",
@@ -165,10 +165,10 @@ describe("contato, legal e 404", () => {
 
     expect(text).toContain(contact.form.title);
     expect(text).toContain(contact.channels.title);
-    expect(text).toContain(contact.expectation.title);
-    expect(text).toContain(contact.prepare.title);
-    expect(text).toContain(contact.challenges.title);
-    expect(text).toContain(contact.diagnosis.title);
+    expect(text).toContain(contact.firstCall.title);
+    for (const item of contact.firstCall.prepare.items) {
+      expect(text).toContain(item.title);
+    }
     expect(text).toContain("30 a 45 minutos");
     expect(text).not.toMatch(implementationLeak);
     expect(text).not.toMatch(inventedPendingInfo);

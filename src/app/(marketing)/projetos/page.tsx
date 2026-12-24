@@ -4,7 +4,6 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ProjectEntry } from "@/components/portfolio/project-entry";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import { projectsPage } from "@/content/portfolio";
 import { createPageMetadata } from "@/lib/metadata";
@@ -33,10 +32,6 @@ export default function ProjectsPage() {
         data-projects-hero=""
       >
         <Container data-portfolio-frame="">
-          <Breadcrumb
-            items={[{ label: "Início", href: "/" }]}
-            current={hero.eyebrow}
-          />
           <div data-projects-intro="">
             <SectionHeading
               id="projetos-titulo"

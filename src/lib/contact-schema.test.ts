@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  contact,
-  contactNeedKinds,
-  contactNeedOptions,
-} from "@/content/contact";
+import { contactNeedKinds, contactNeedOptions } from "@/content/contact";
 import {
   contactAttemptField,
   contactFieldLimits,
@@ -26,7 +22,7 @@ function candidate(overrides: Record<string, string> = {}) {
     name: "João da Conceição",
     company: "Açaí Bahia",
     email: "  Contato@Empresa.com.br  ",
-    phone: "(77) 98833-4370",
+    phone: "(77) 98125-7722",
     need: "organizar-integrar-processos",
     message: longContext,
     companyWebsite: "",
@@ -57,10 +53,11 @@ function formDataFrom(
 }
 
 describe("contact need enum", () => {
-  it("reusa somente os desafios já publicados", () => {
-    expect(contactNeedOptions.map((option) => option.label)).toEqual(
-      contact.challenges.items.map((item) => item.title),
-    );
+  it("mantém um rótulo próprio para cada opção", () => {
+    const labels = contactNeedOptions.map((option) => option.label);
+
+    expect(labels.every((label) => label.length > 0)).toBe(true);
+    expect(new Set(labels).size).toBe(labels.length);
     expect(contactNeedKinds).toEqual(
       contactNeedOptions.map((option) => option.kind),
     );
@@ -74,8 +71,8 @@ describe("normalizePhoneInput", () => {
   });
 
   it("remove formatação conservadora e preserva +", () => {
-    expect(normalizePhoneInput("(77) 98833-4370")).toBe("77988334370");
-    expect(normalizePhoneInput("+55 77 98833-4370")).toBe("+5577988334370");
+    expect(normalizePhoneInput("(77) 98125-7722")).toBe("77981257722");
+    expect(normalizePhoneInput("+55 77 98125-7722")).toBe("+5577981257722");
   });
 });
 
@@ -139,7 +136,7 @@ describe("parseContactLead", () => {
       expect(parsed.lead.name).toBe("João da Conceição");
       expect(parsed.lead.company).toBe("Açaí Bahia");
       expect(parsed.lead.email).toBe("contato@empresa.com.br");
-      expect(parsed.lead.phone).toBe("77988334370");
+      expect(parsed.lead.phone).toBe("77981257722");
       expect(parsed.lead.need).toBe("organizar-integrar-processos");
     }
   });

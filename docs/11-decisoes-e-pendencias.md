@@ -131,7 +131,7 @@ Implementação na branch `feat/home-structure`, sem commit nesta passagem.
 
 ## Registro — Épico 4, planejamento e implementação estrutural
 
-Implementação na branch `feat/internal-pages`. D-013 a D-016 foram aceitas por Matheus em 12 de setembro de 2026. WhatsApp `(77) 98833-4370` / `https://wa.me/5577988334370` e e-mail `contato@azworkcenter.com.br` / `mailto:contato@azworkcenter.com.br` foram confirmados. Endereço oficial, CNPJ, prazo de resposta e formulário/CRM continuam pendentes.
+Implementação na branch `feat/internal-pages`. D-013 a D-016 foram aceitas por Matheus em 12 de setembro de 2026. WhatsApp `(77) 98125-7722` / `https://wa.me/5577981257722` e e-mail `contato@azworkcenter.com.br` / `mailto:contato@azworkcenter.com.br` foram confirmados. Endereço oficial, CNPJ, prazo de resposta e formulário/CRM continuam pendentes.
 
 ### D-013 — Remover “Projetos” da navegação até o Épico 9
 
@@ -1083,10 +1083,13 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Redesenho de Contato
 
 - Data: 2026-12-24
-- Status: seção 1 (abertura com formulário) em avaliação
+- Status: seção 1 (abertura com formulário) aprovada por Matheus; seção 2 (primeira conversa) em avaliação
 - Decisão: Contato segue a linha editorial de Sobre, com títulos em Newsreader (`editorial-page.css`) e Header sobreposto.
 - Decisão: o formulário sobe para a abertura, ao lado do título. WhatsApp e e-mail ficam na coluna do título; no celular, vêm depois do formulário.
 - Decisão: campos, validação e envio não mudam. O aviso repetido sobre os outros canais sai do formulário.
+- Decisão: "Como é a primeira conversa" reúne o que era expectativa, preparo e diagnóstico. "Tipos de desafio" sai, porque as mesmas opções já estão no formulário.
+- Decisão: o WhatsApp da empresa é `(77) 98125-7722`. Ele substitui o número anterior em todo o site.
+- Decisão: a pedido de Matheus, o breadcrumb fica só nas quatro páginas de solução. As outras páginas mostram o próprio nome no eyebrow.
 
 ## Decisões que agentes não podem tomar sozinhos
 

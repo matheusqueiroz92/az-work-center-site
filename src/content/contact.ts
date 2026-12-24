@@ -14,8 +14,8 @@ export const contactChannels = [
   {
     type: "whatsapp",
     actionLabel: "Conversar pelo WhatsApp",
-    displayValue: "(77) 98833-4370",
-    href: "https://wa.me/5577988334370",
+    displayValue: "(77) 98125-7722",
+    href: "https://wa.me/5577981257722",
     openInNewTab: true,
   },
   {
@@ -66,6 +66,7 @@ export const contactNeedKinds = [
 export type ContactNeedKind = (typeof contactNeedKinds)[number];
 
 export const contact = {
+  eyebrow: "Contato",
   title: "Vamos conversar sobre a sua empresa.",
   text: "Escreva pelo formulário, chame no WhatsApp ou mande um e‑mail. Você não precisa chegar com a solução pronta.",
   form: {
@@ -101,7 +102,7 @@ export const contact = {
       },
       phone: {
         label: "WhatsApp (opcional)",
-        placeholder: "(77) 98833-4370",
+        placeholder: "(77) 90000-0000",
       },
       need: {
         label: "Tipo de necessidade",
@@ -119,74 +120,42 @@ export const contact = {
     title: "Prefere falar direto?",
     items: contactChannels,
   },
-  expectation: {
-    title: "O que esperar do diagnóstico",
-    text: "A conversa inicial ajuda a entender contexto, gargalo, urgência, impacto, decisores e restrições. Ela não representa proposta pronta, preço imediato ou garantia de prazo.",
-  },
-  prepare: {
-    title: "O que vale preparar",
-    items: [
-      {
-        title: "O que hoje é manual",
-        description:
-          "Planilha, mensagem, retrabalho ou conferência que se repete.",
-      },
-      {
-        title: "Ferramentas em uso",
-        description:
-          "Onde a informação entra e por onde ela precisa passar depois.",
-      },
-      {
-        title: "Quem decide",
-        description:
-          "Quem participa da conversa e quem autoriza o próximo passo.",
-      },
-      {
-        title: "Urgência e restrição",
-        description:
-          "O que pressiona o prazo e o que já está fora de discussão.",
-      },
-    ],
-  },
-  challenges: {
-    title: "Tipos de desafio",
-    description: "Estes tipos ajudam a nomear o problema antes da conversa.",
-    items: [
-      {
-        title: contactNeedOptions[0].label,
-        description:
-          "A operação cresceu e a informação não acompanha no mesmo fluxo.",
-      },
-      {
-        title: contactNeedOptions[1].label,
-        description:
-          "Há um controle que já não cabe em planilha ou no sistema atual.",
-      },
-      {
-        title: contactNeedOptions[2].label,
-        description:
-          "Há rotina repetitiva — e pontos em que gente ainda precisa validar.",
-      },
-      {
-        title: contactNeedOptions[3].label,
-        description:
-          "A ideia precisa de um recorte, não do produto inteiro no primeiro ciclo.",
-      },
-      {
-        title: contactNeedOptions[4].label,
-        description:
-          "A presença existe, mas ainda não conduz, mede ou sustenta demanda.",
-      },
-      {
-        title: contactNeedOptions[5].label,
-        description:
-          "O diagnóstico também serve para nomear o problema antes de escolher a oferta.",
-      },
-    ],
-  },
-  diagnosis: {
-    title: "O que é o diagnóstico",
-    text: "Uma conversa inicial de 30 a 45 minutos para entender contexto, gargalo, urgência, impacto, decisores e restrições.",
+  firstCall: {
+    title: "Como é a primeira conversa",
+    text: "Uma conversa para entender o problema e ver por onde começar. Ela não é uma proposta pronta, e preço e prazo não são definidos na hora.",
+    duration: {
+      title: "De 30 a 45 minutos",
+      text: "Chamamos essa conversa de diagnóstico.",
+    },
+    image: {
+      src: "/media/contact/primeira-conversa.webp",
+      width: 778,
+      height: 960,
+    },
+    prepare: {
+      title: "O que vale ter em mãos",
+      items: [
+        {
+          title: "O que é feito à mão hoje",
+          description:
+            "Planilhas, mensagens e conferências que se repetem na rotina.",
+        },
+        {
+          title: "As ferramentas que você usa",
+          description: "Sistemas, aplicativos e planilhas da empresa.",
+        },
+        {
+          title: "Quem decide",
+          description:
+            "Quem precisa participar da conversa e aprovar o próximo passo.",
+        },
+        {
+          title: "O que tem urgência",
+          description: "Datas importantes e limites que já estão definidos.",
+        },
+      ],
+      note: "Não tem tudo isso? Pode chamar mesmo assim.",
+    },
   },
   seo: {
     title: "Contato",

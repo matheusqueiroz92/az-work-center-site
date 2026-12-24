@@ -3,13 +3,12 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import type { about } from "@/content/about";
 
 type About = typeof about;
 
-const ancestors = [{ label: "Início", href: "/" }] as const;
 const artSizes = "(min-width: 80rem) 42rem, (min-width: 54rem) 54vw, 92vw";
 
 /* Abertura informativa, sem botões: a chamada fica no fim da página. */
@@ -33,7 +32,7 @@ export function Opening({
       aria-labelledby="sobre-titulo"
     >
       <Container data-solution-frame="">
-        <Breadcrumb items={ancestors} current={title} className="max-w-full" />
+        <Eyebrow>{title}</Eyebrow>
         <h1 id="sobre-titulo" className="text-foreground">
           {intro.headline}
         </h1>
