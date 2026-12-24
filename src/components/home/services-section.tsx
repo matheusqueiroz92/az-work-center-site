@@ -2,7 +2,7 @@ import { ServiceOffer } from "@/components/home/service-offer";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { ServiceStoryDiagram } from "@/components/motion/service-story-diagrams";
+import { ServiceStoryArt } from "@/components/motion/service-story-art";
 import { ServiceStoryLoader } from "@/components/motion/service-story-loader";
 import { homeServices } from "@/content/home";
 import { servicePreviews } from "@/content/services";
@@ -41,12 +41,12 @@ export function ServicesSection() {
               ))}
             </div>
             <div
-              className="border-border relative hidden min-w-0 overflow-hidden border @min-[58rem]:sticky @min-[58rem]:top-[calc(var(--header-height)+2rem)] @min-[58rem]:col-span-7 @min-[58rem]:block [@media(max-height:40rem)]:static"
+              className="relative hidden min-w-0 overflow-hidden @min-[58rem]:sticky @min-[58rem]:top-[calc(var(--header-height)+2rem)] @min-[58rem]:col-span-7 @min-[58rem]:block [@media(max-height:40rem)]:static"
               aria-hidden="true"
               data-service-story-frame=""
             >
-              <div data-service-story-fallback="">
-                <ServiceStoryDiagram slug="sistemas-sob-medida" />
+              <div data-service-story-fallback="" className="h-full">
+                <ServiceStoryArt slug="sistemas-sob-medida" />
               </div>
               <ServiceStoryLoader />
             </div>

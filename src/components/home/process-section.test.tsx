@@ -8,11 +8,7 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ProcessSection } from "@/components/home/process-section";
-import {
-  processNarrativeHeight,
-  processNarrativeSrc,
-  processNarrativeWidth,
-} from "@/components/home/process-narrative";
+import { processMarks } from "@/components/home/process-narrative";
 import { homeMethod } from "@/content/home";
 
 afterEach(() => {
@@ -126,12 +122,12 @@ describe("ProcessSection", () => {
     });
   });
 
-  it("usa a arte oficial como narrativa desktop e recortes mobile", () => {
+  it("mostra uma ilustração por etapa, em linha no desktop e na etapa no mobile", () => {
     const { container, getByRole } = render(<ProcessSection />);
     const cta = getByRole("link", { name: homeMethod.cta.label });
     const narrative = container.querySelector("[data-process-narrative]");
-    const desktopImage = narrative?.querySelector("img");
-    const crops = [...container.querySelectorAll("[data-process-crop]")];
+    const desktopImages = [...(narrative?.querySelectorAll("img") ?? [])];
+    const marks = [...container.querySelectorAll("[data-process-mark]")];
     const hiddenCopy = container.querySelectorAll(
       "[data-process-copy][hidden], [data-process-result][hidden]",
     );
@@ -143,30 +139,24 @@ describe("ProcessSection", () => {
     );
     expect(narrative?.getAttribute("aria-hidden")).toBe("true");
     expect(narrative?.querySelector("svg")).toBeNull();
-    expect(desktopImage?.getAttribute("src")).toBe(processNarrativeSrc);
-    expect(desktopImage?.getAttribute("width")).toBe(
-      String(processNarrativeWidth),
-    );
-    expect(desktopImage?.getAttribute("height")).toBe(
-      String(processNarrativeHeight),
-    );
-    expect(desktopImage?.getAttribute("alt")).toBe("");
-    expect(desktopImage?.getAttribute("aria-hidden")).toBe("true");
-    expect(crops).toHaveLength(4);
-    expect(crops.map((crop) => crop.getAttribute("data-process-crop"))).toEqual(
-      ["1", "2", "3", "4"],
-    );
+    expect(desktopImages.map((image) => image.getAttribute("src"))).toEqual([
+      ...processMarks,
+    ]);
     expect(
-      crops.every((crop) => crop.getAttribute("aria-hidden") === "true"),
+      desktopImages.every(
+        (image) =>
+          image.getAttribute("alt") === "" &&
+          image.getAttribute("aria-hidden") === "true",
+      ),
     ).toBe(true);
-    expect(crops.every((crop) => crop.getAttribute("tabindex") === null)).toBe(
-      true,
-    );
     expect(
-      crops.every(
-        (crop) =>
-          crop.querySelector("img")?.getAttribute("src") ===
-          processNarrativeSrc,
+      marks.map((mark) => mark.querySelector("img")?.getAttribute("src")),
+    ).toEqual([...processMarks]);
+    expect(
+      marks.every(
+        (mark) =>
+          mark.getAttribute("aria-hidden") === "true" &&
+          mark.getAttribute("tabindex") === null,
       ),
     ).toBe(true);
     expect(container.querySelectorAll("[data-process-scene]")).toHaveLength(0);
@@ -259,9 +249,6 @@ describe("ProcessSection", () => {
       /@media \(scripting: none\) \{[\s\S]*\[data-process-narrative\]/,
     );
     expect(globalsCss).toMatch(/\[data-process-cta\]:focus-visible/);
-    expect(globalsCss).toMatch(
-      /prefers-reduced-motion: reduce[\s\S]*\[data-process-crop="1"\] img/,
-    );
   });
 
   it("revela o trilho mobile com uma única máscara vertical", () => {
@@ -330,12 +317,6 @@ describe("ProcessSection", () => {
     );
     expect(globalsCss).toMatch(
       /@media \(scripting: none\) \{[\s\S]*\[data-process-mobile-fill\]/,
-    );
-    expect(globalsCss).toMatch(
-      /\[data-process-crop="1"\] img \{[\s\S]*translate3d\(0, -50%, 0\)/,
-    );
-    expect(globalsCss).toMatch(
-      /\[data-process-crop="4"\] img \{[\s\S]*translate3d\(-75%, -50%, 0\)/,
     );
     expect(processSource).not.toMatch(/addEventListener/);
     expect(lineSource).not.toMatch(/addEventListener/);

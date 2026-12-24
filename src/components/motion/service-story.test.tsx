@@ -98,7 +98,7 @@ describe("Service Story diagrams", () => {
       /cycle:presenca>aquisicao>conversao>analise\+retorno/,
     );
     expect(section).not.toMatch(/M124 64 H156/);
-    expect(section).toMatch(/ServiceStoryDiagram/);
+    expect(section).toMatch(/ServiceStoryArt/);
     expect(section).toMatch(/sistemas-sob-medida/);
   });
 
@@ -333,7 +333,7 @@ describe("Service Story architecture", () => {
     expect(panel).toMatch(/import\("\.\/dom-animation"\)/);
     expect(panel).toMatch(/strict/);
     expect(panel).toMatch(/initial=\{false\}/);
-    expect(panel).toMatch(/active=\{slug === activeSlug\}/);
+    expect(panel).toMatch(/opacity: slug === activeSlug \? 1 : 0/);
     expect(panel).toMatch(/MutationObserver/);
     expect(panel).not.toMatch(/observeServiceStoryItems/);
     expect(panel).not.toMatch(/addEventListener\(["']scroll/);

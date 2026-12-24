@@ -247,16 +247,18 @@ describe("HomePage", () => {
     ).toBeTruthy();
     expect(
       container
-        .querySelector(
-          "[data-service-story-fallback] [data-service-story-diagram]",
-        )
-        ?.getAttribute("data-service-story-diagram"),
+        .querySelector("[data-service-story-fallback] [data-service-story-art]")
+        ?.getAttribute("data-service-story-art"),
     ).toBe("sistemas-sob-medida");
     expect(container.querySelector("[data-service-story-frame]")).toBeTruthy();
-    expect(container.textContent).toContain("Painel da operação");
-    expect(container.textContent).toContain("Estoque");
-    expect(container.textContent).toContain("Atividade recente");
-    expect(container.textContent).toContain("Ambiente de demonstração");
+    // No celular, cada solução mostra a própria cena dentro do item.
+    expect(
+      [
+        ...container.querySelectorAll(
+          "[data-service-story-item] [data-service-story-art]",
+        ),
+      ].map((art) => art.getAttribute("data-service-story-art")),
+    ).toEqual(servicePreviews.map((service) => service.slug));
   });
 
   it("renderiza problemas, método e formas de trabalhar sem vazio", () => {

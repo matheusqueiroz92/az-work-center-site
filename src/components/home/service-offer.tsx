@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ServiceStoryArt } from "@/components/motion/service-story-art";
 import { homeServices } from "@/content/home";
 import type { ServicePreview } from "@/types/content";
 
@@ -81,6 +82,12 @@ export function ServiceOffer({
           {service.homeSummary}
         </p>
         <div data-service-body="">
+          <div className="mt-6 max-w-sm lg:hidden">
+            <ServiceStoryArt
+              slug={service.slug}
+              sizes="(min-width: 64rem) 1px, 92vw"
+            />
+          </div>
           <Link
             href={service.href}
             data-service-cta=""

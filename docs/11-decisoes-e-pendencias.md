@@ -1121,3 +1121,13 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Consequências:
 - Responsável:
 ```
+
+### Registro — Mídias da Home e fotos dos fundadores
+
+- Data: 24/12/2026
+- Status: em avaliação por Matheus
+- Contexto: Matheus pediu para avaliar as mídias de Atuação e Como trabalhamos na Home. O vídeo da abertura não muda.
+- Problema: as quatro telas de Atuação eram quase iguais, com letra pequena demais para ler, e não apareciam no celular. Os ícones de Como trabalhamos tinham outro material e saíam cortados no celular.
+- Decisão proposta: Atuação usa a cena 3D da abertura de cada solução, também no celular. Como trabalhamos usa um objeto por etapa: lupa, planta, painel e controles.
+- Implementação: `ServiceStoryArt` substitui `ServiceStoryDiagram` na Home. O componente antigo e o CSS dele saem depois da aprovação.
+- Fotos: a seção "Quem conduz" usa fotos provisórias de Matheus e Lucas. Elas serão trocadas pelas fotos com a farda da empresa.

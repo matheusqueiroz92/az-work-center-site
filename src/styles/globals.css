@@ -459,14 +459,6 @@ html {
   display: none;
 }
 
-[data-process-narrative] img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-}
-
 [data-process-rail] {
   position: relative;
   display: contents;
@@ -582,35 +574,14 @@ html {
 }
 
 [data-process-mark] {
-  position: relative;
-  width: 7.5rem;
-  height: 6.75rem;
-  overflow: hidden;
+  width: min(100%, 15rem);
 }
 
-[data-process-mark] img {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 400%;
-  max-width: none;
+[data-process-mark] img,
+[data-process-narrative] img {
+  display: block;
+  width: 100%;
   height: auto;
-}
-
-[data-process-crop="1"] img {
-  transform: translate3d(0, -50%, 0);
-}
-
-[data-process-crop="2"] img {
-  transform: translate3d(-25%, -50%, 0);
-}
-
-[data-process-crop="3"] img {
-  transform: translate3d(-50%, -50%, 0);
-}
-
-[data-process-crop="4"] img {
-  transform: translate3d(-75%, -50%, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -622,22 +593,6 @@ html {
   [data-process-mobile-fill] {
     clip-path: inset(0 0 0 0);
     animation: none;
-  }
-
-  [data-process-crop="1"] img {
-    transform: translate3d(0, -50%, 0);
-  }
-
-  [data-process-crop="2"] img {
-    transform: translate3d(-25%, -50%, 0);
-  }
-
-  [data-process-crop="3"] img {
-    transform: translate3d(-50%, -50%, 0);
-  }
-
-  [data-process-crop="4"] img {
-    transform: translate3d(-75%, -50%, 0);
   }
 }
 
@@ -718,11 +673,10 @@ html {
   }
 
   [data-process-narrative] {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: clamp(11.25rem, 16vw, 15rem);
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    column-gap: 1.5rem;
   }
 }
 
@@ -817,7 +771,19 @@ html {
 
 [data-service-story-frame] {
   height: clamp(29rem, 44vw, 36rem);
-  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+/* As quatro cenas são as mesmas da abertura de cada solução. */
+[data-service-story-art] {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+[data-service-story-art] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 [data-service-story-diagram] {
