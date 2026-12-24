@@ -90,7 +90,86 @@
   }
 }
 
+[data-produtos-intro] {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+[data-first-version-stages] {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+[data-first-version-stage] {
+  min-width: 0;
+}
+
+[data-first-version-stage] > img {
+  width: 100%;
+  height: auto;
+}
+
+[data-first-version-text] {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--primary);
+}
+
+[data-first-version-stage="later"] [data-first-version-text] {
+  border-top: 2px dashed var(--muted-foreground);
+}
+
+[data-first-version-text] h3 {
+  color: var(--foreground);
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-first-version-text] ul {
+  display: grid;
+  max-width: 30rem;
+  margin-top: 1rem;
+}
+
+[data-first-version-text] li {
+  padding-block: 0.8rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+[data-first-version-text] li + li {
+  border-top: 1px solid var(--border);
+}
+
 @container produtos (min-width: 54rem) {
+  [data-produtos-intro] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: 3rem 5rem;
+  }
+
+  /* 44/56 é a posição do corte na cena: sem espaço entre as colunas, as
+     metades se encontram e o filete muda de cheio para tracejado ali. */
+  [data-first-version-stages] {
+    grid-template-columns: 44fr 56fr;
+    gap: 0;
+  }
+
+  [data-first-version-stage] {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  [data-first-version-text] {
+    margin-top: 0;
+    padding-right: 2.5rem;
+  }
+
   [data-produtos-hero-layout] {
     grid-template-columns: minmax(0, 1fr) minmax(27rem, 1fr);
   }

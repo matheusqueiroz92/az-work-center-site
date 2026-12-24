@@ -133,6 +133,21 @@ export type AutomationNarrative = {
   };
 };
 
+export type ProductStage = {
+  title: string;
+  items: readonly [string, string, string];
+};
+
+export type ProductNarrative = {
+  firstVersion: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    now: ProductStage;
+    later: ProductStage;
+  };
+};
+
 export type SolutionPage = {
   slug: SolutionSlug;
   title: string;
@@ -162,6 +177,7 @@ export type SolutionPage = {
     };
   };
   automationNarrative?: AutomationNarrative;
+  productNarrative?: ProductNarrative;
   outcomes: readonly EditorialItem[];
   capabilities: readonly EditorialItem[];
   examples: readonly EditorialItem[];

@@ -22,6 +22,29 @@ export const produtosDigitaisMvp = {
     headline: "Tire seu produto do papel sem construir tudo de uma vez.",
     text: "Criamos MVPs e plataformas SaaS a partir de uma primeira versão enxuta, pronta para uso real e preparada para crescer.",
   },
+  productNarrative: {
+    firstVersion: {
+      eyebrow: "A primeira versão",
+      title: "Comece pelo que alguém já consegue usar.",
+      text: "A primeira versão resolve um problema por inteiro, para um público definido. O restante fica planejado e entra quando o uso mostrar que faz falta.",
+      now: {
+        title: "Entra agora",
+        items: [
+          "O caminho principal, do primeiro acesso ao resultado",
+          "Os dados e os acessos que esse caminho exige",
+          "Uma base técnica preparada para receber o que vem depois",
+        ],
+      },
+      later: {
+        title: "Fica para depois",
+        items: [
+          "Funções que ainda não têm quem use",
+          "Relatórios, perfis e integrações que não impedem o primeiro uso",
+          "Versões para outros públicos e plataformas",
+        ],
+      },
+    },
+  },
   symptoms: [
     {
       title: "Ideia ampla demais",

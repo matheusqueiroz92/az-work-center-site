@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import { listRelatedSolutions } from "@/lib/solutions";
-import type { SolutionPage } from "@/types/content";
+import type { ProductNarrative, SolutionPage } from "@/types/content";
 
 import "@/styles/produtos-digitais.css";
 
@@ -21,48 +21,13 @@ const ancestors = [
 
 export function ProdutosSections({ solution }: { solution: SolutionPage }) {
   const related = listRelatedSolutions(solution.relatedSlugs);
+  const narrative = solution.productNarrative;
 
   return (
     <>
       <ProdutosHero solution={solution} />
 
-      <Section
-        id="primeira-versao"
-        surface="light"
-        spacing="default"
-        aria-labelledby="recorte-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="recorte-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="O primeiro release tem borda"
-            description="MVP não é o produto inteiro nem um rascunho sem critério. O recorte deixa visível o que entra e o que espera."
-          />
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            <div className="border-border border-l pl-6">
-              <h3 className="text-h3 text-foreground font-semibold">
-                Entra no primeiro recorte
-              </h3>
-              <p className="text-body text-muted-foreground mt-4">
-                O caminho que alguém percorre, o aprendizado que se quer obter e
-                a base técnica que aguenta o próximo ciclo.
-              </p>
-            </div>
-            <div className="border-border border-l pl-6">
-              <h3 className="text-h3 text-foreground font-semibold">
-                Fica de fora de propósito
-              </h3>
-              <p className="text-body text-muted-foreground mt-4">
-                O aplicativo inteiro, a garantia de validação comercial e a
-                lista de ideias que ainda não têm usuário.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      {narrative ? <FirstVersion content={narrative.firstVersion} /> : null}
 
       <Section
         surface="dark"
@@ -233,6 +198,84 @@ function ProdutosHero({ solution }: { solution: SolutionPage }) {
               <span data-legend="next">Recursos que entram depois</span>
             </figcaption>
           </figure>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function FirstVersion({
+  content,
+}: {
+  content: ProductNarrative["firstVersion"];
+}) {
+  const stages = [
+    {
+      key: "now",
+      ...content.now,
+      image: {
+        src: "/media/solutions/produtos-digitais-mvp/first-version-now.webp",
+        width: 968,
+        height: 600,
+      },
+    },
+    {
+      key: "later",
+      ...content.later,
+      image: {
+        src: "/media/solutions/produtos-digitais-mvp/first-version-later.webp",
+        width: 1232,
+        height: 600,
+      },
+    },
+  ] as const;
+
+  return (
+    <Section
+      id="primeira-versao"
+      surface="light"
+      spacing="default"
+      aria-labelledby="primeira-versao-titulo"
+      data-first-version=""
+    >
+      <Container data-produtos-frame="">
+        <div data-produtos-intro="">
+          <SectionHeading
+            id="primeira-versao-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        {/* As duas imagens são metades da mesma cena: lado a lado no desktop,
+            cada uma acima da própria lista no celular. */}
+        <div data-first-version-stages="">
+          {stages.map((stage) => (
+            <div key={stage.key} data-first-version-stage={stage.key}>
+              <Image
+                {...stage.image}
+                alt=""
+                loading="lazy"
+                sizes="(min-width: 80rem) 45rem, (min-width: 54rem) 56vw, 92vw"
+              />
+              <div data-first-version-text="">
+                <h3 data-legend={stage.key === "now" ? "now" : "next"}>
+                  {stage.title}
+                </h3>
+                <ul>
+                  {stage.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
         </div>
       </Container>
     </Section>

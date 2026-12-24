@@ -650,6 +650,25 @@ describe("solutions routes", () => {
     );
   });
 
+  it("separa o que entra na primeira versão do que fica para depois", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#primeira-versao");
+    const stages = [
+      ...(section?.querySelectorAll("[data-first-version-stage]") ?? []),
+    ];
+
+    expect(section?.getAttribute("data-surface")).toBe("light");
+    expect(
+      stages.map((stage) => stage.querySelector("h3")?.textContent),
+    ).toEqual(["Entra agora", "Fica para depois"]);
+    expect(
+      stages.every((stage) => stage.querySelectorAll("li").length === 3),
+    ).toBe(true);
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({
