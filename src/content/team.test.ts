@@ -10,14 +10,14 @@ describe("founders", () => {
     ]);
   });
 
-  it("não inclui foto, Gildásio ou cargo societário", () => {
+  it("não inclui Gildásio ou cargo societário", () => {
     const serialized = JSON.stringify(founders);
 
     expect(serialized).not.toMatch(/gildásio|gildasio/i);
     expect(serialized).not.toMatch(/sócio|ceo|cto|cmo/i);
 
     for (const member of founders) {
-      expect("photo" in member).toBe(false);
+      expect(member.photo).toMatch(/^\/media\/about\//);
     }
   });
 });

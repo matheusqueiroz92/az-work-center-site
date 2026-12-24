@@ -11,7 +11,7 @@ export const founders = [
       "Produto digital",
       "IA aplicada",
     ],
-    art: "/media/about/fundador-engenharia.webp",
+    photo: "/media/about/matheus-queiroz.webp",
   },
   {
     name: "Lucas Queiroz",
@@ -23,6 +23,6 @@ export const founders = [
       "Tráfego",
       "Growth",
     ],
-    art: "/media/about/fundador-vendas.webp",
+    photo: "/media/about/lucas-queiroz.webp",
   },
 ] as const satisfies readonly TeamMember[];

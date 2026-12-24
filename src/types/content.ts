@@ -303,7 +303,7 @@ export type Service = {
 };
 
 export type ServicePreview = {
-  slug: string;
+  slug: SolutionSlug;
   href: string;
   title: string;
   homeSummary: string;
@@ -351,7 +351,6 @@ export type TeamMember = {
   role: string;
   bio?: string;
   areas?: readonly string[];
-  art?: string;
   photo?: string;
 };
 

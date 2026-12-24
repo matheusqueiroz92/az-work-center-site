@@ -138,8 +138,8 @@ export function Founders({
           {people.map((person) => (
             <article key={person.name}>
               <Image
-                src={person.art}
-                alt=""
+                src={person.photo}
+                alt={`Foto de ${person.name}`}
                 {...content.image}
                 sizes="(min-width: 54rem) 24rem, 70vw"
               />

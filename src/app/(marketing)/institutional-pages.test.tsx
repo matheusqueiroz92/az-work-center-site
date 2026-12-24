@@ -62,7 +62,7 @@ describe("institutional pages", () => {
     expect(text).not.toMatch(/\d+\s*dias úteis/i);
   });
 
-  it("conta a história familiar sem foto, currículo ou credencial inventada", () => {
+  it("conta a história familiar sem currículo ou credencial inventada", () => {
     const { getAllByRole, getByText, container, queryByText } = render(
       <AboutPage />,
     );
@@ -82,7 +82,9 @@ describe("institutional pages", () => {
     );
     expect(text).not.toMatch(/não é cliente da AZ Work Center/i);
     expect(queryByText(/bacharel|certificado|linkedin/i)).toBeNull();
-    expect(container.querySelectorAll("img:not([alt=''])")).toHaveLength(0);
+    expect(
+      container.querySelectorAll("img:not([alt='']):not([alt^='Foto de '])"),
+    ).toHaveLength(0);
     expect(text).not.toMatch(/currículo|especialista número/i);
   });
 
@@ -107,8 +109,11 @@ describe("institutional pages", () => {
       }
     }
 
-    // Sem fotos aprovadas, a seção só tem ilustrações decorativas.
-    expect(section?.querySelectorAll("img:not([alt=''])")).toHaveLength(0);
+    expect(
+      [...(section?.querySelectorAll("img") ?? [])].map((image) =>
+        image.getAttribute("alt"),
+      ),
+    ).toEqual(about.founders.map((founder) => `Foto de ${founder.name}`));
   });
 
   it("usa o Header sobreposto em Como trabalhamos e em Sobre", () => {

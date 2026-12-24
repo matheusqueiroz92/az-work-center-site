@@ -351,7 +351,7 @@ export const about = {
     title: "Você fala direto com quem faz.",
     text: "Matheus e Lucas atendem os clientes e conduzem os projetos. Cada um cuida de uma parte do trabalho.",
     areasLabel: "Áreas de atuação",
-    image: { width: 934, height: 756 },
+    image: { width: 660, height: 825 },
   },
   cta: {
     eyebrow: "Vamos conversar",
