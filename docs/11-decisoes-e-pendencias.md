@@ -959,10 +959,19 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Quando faz sentido em Produtos digitais e SaaS
 
 - Data: 2026-12-23
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: “Sinais de que a ideia ainda não tem recorte” e “Exemplos de aplicação” diziam coisas parecidas em duas listas separadas.
 - Decisão: quatro situações escritas do ponto de vista do cliente, cada uma ligada à etapa por onde começar. O marcador de três blocos repete a ordem da seção “Do protótipo ao SaaS”. Seção tipográfica, sem ilustração, para alternar o ritmo.
 - Implementação: Server Component, sem movimento. A copy vive em `productNarrative.situations`.
+
+### Registro — Depois do lançamento em Produtos digitais e SaaS
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: “Resultados esperados” e o método em quatro passos repetiam ideias já ditas nas seções anteriores.
+- Decisão: um ciclo de três passos (observar, corrigir, acrescentar) ao lado do mesmo painel 3D, agora com os encaixes ocupados e uma nova peça vermelha chegando. A linha à esquerda dos passos volta do último ao primeiro.
+- Movimento: a peça desce até o encaixe conforme a ilustração entra na tela, só com `transform` e `opacity`, em `animation-timeline: view()`. Sem suporte ou com redução de movimento, ela já aparece no lugar.
+- Implementação: Server Component, sem JavaScript no cliente. A copy vive em `productNarrative.afterLaunch`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

@@ -174,6 +174,13 @@ export type ProductNarrative = {
     text: string;
     items: readonly ProductSituation[];
   };
+  afterLaunch: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    steps: readonly [EditorialItem, EditorialItem, EditorialItem];
+    note: string;
+  };
 };
 
 export type SolutionPage = {

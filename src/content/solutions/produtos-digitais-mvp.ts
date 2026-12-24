@@ -103,6 +103,29 @@ export const produtosDigitaisMvp = {
         },
       ],
     },
+    afterLaunch: {
+      eyebrow: "Depois do lançamento",
+      title: "O lançamento mostra o que fazer em seguida.",
+      text: "Podemos continuar com você depois da estreia. Cada ciclo parte do uso real do produto e termina com uma versão melhor.",
+      steps: [
+        {
+          title: "Observar o uso",
+          description:
+            "Vemos por onde as pessoas passam, onde param e o que pedem.",
+        },
+        {
+          title: "Corrigir e ajustar",
+          description:
+            "Falhas e pontos de dúvida são resolvidos antes de entrar algo novo.",
+        },
+        {
+          title: "Acrescentar a próxima função",
+          description:
+            "Ela entra na mesma base, sem refazer o que já funciona. E o ciclo recomeça.",
+        },
+      ],
+      note: "O formato do acompanhamento é combinado na proposta.",
+    },
   },
   symptoms: [
     {

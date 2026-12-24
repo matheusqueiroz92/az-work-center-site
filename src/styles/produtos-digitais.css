@@ -585,3 +585,141 @@
     margin-left: -6rem;
   }
 }
+
+/* Depois do lançamento: o painel em uso recebe a próxima peça. */
+
+[data-after-launch-layout] {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: center;
+}
+
+[data-after-launch-art] {
+  position: relative;
+  width: min(100%, 42rem);
+  min-width: 0;
+}
+
+[data-after-launch-art] > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-after-launch-art] > [data-after-launch-piece] {
+  position: absolute;
+  inset: 0;
+}
+
+[data-after-launch-copy] {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+}
+
+/* O colchete à esquerda sai do último passo e volta ao primeiro. */
+[data-after-launch-steps] {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin-block: 0.75rem 0.5rem;
+  padding-left: 3.25rem;
+}
+
+[data-after-launch-steps] li {
+  position: relative;
+}
+
+[data-after-launch-steps] li::before {
+  position: absolute;
+  top: 0.45rem;
+  left: -1.5rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--muted-foreground);
+  content: "";
+}
+
+[data-after-launch-steps] li:last-child::before {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+/* Trecho da linha de cada passo; juntos formam o caminho de volta. */
+[data-after-launch-steps] li::after {
+  position: absolute;
+  top: 0;
+  bottom: -1.75rem;
+  left: -3.25rem;
+  width: 1.25rem;
+  border-left: 1px solid var(--muted-foreground);
+  content: "";
+}
+
+[data-after-launch-steps] li:first-child::after {
+  top: 0.75rem;
+  border-top: 1px solid var(--muted-foreground);
+}
+
+[data-after-launch-steps] li:last-child::after {
+  bottom: auto;
+  height: 0.75rem;
+  border-bottom: 1px solid var(--muted-foreground);
+}
+
+/* Ponta da seta, no primeiro passo. */
+[data-after-launch-steps]::before {
+  position: absolute;
+  top: calc(0.75rem - 0.21rem);
+  left: 0.8rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 1px solid var(--muted-foreground);
+  border-right: 1px solid var(--muted-foreground);
+  content: "";
+  transform: rotate(45deg);
+}
+
+[data-after-launch-steps] h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-after-launch-steps] p {
+  max-width: 28rem;
+  text-wrap: pretty;
+  margin-top: 0.4rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+/* A peça desce até o encaixe conforme a ilustração entra na tela. Sem suporte
+   a view() ou com menos movimento, ela já aparece no lugar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-after-launch-piece] {
+      animation: after-launch-piece linear both;
+      animation-timeline: view();
+      animation-range: entry 55% cover 48%;
+    }
+  }
+}
+
+@keyframes after-launch-piece {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14%, 0);
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+@container produtos (min-width: 54rem) {
+  [data-after-launch-layout] {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(3rem, 5cqi, 5rem);
+  }
+}

@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { ContextualCta } from "@/components/internal/contextual-cta";
-import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
 import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
@@ -36,44 +35,7 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
       {narrative ? <FirstVersion content={narrative.firstVersion} /> : null}
       {narrative ? <ProductPhases content={narrative.phases} /> : null}
       {narrative ? <ProductSituations content={narrative.situations} /> : null}
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="resultados-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="resultados-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Resultados esperados"
-          />
-          <EditorialList className="mt-12" items={solution.outcomes} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="narrative"
-        aria-labelledby="metodo-titulo"
-      >
-        <Container width="editorial">
-          <SectionHeading
-            id="metodo-titulo"
-            as="h2"
-            size="h2"
-            title={solution.process.title}
-            description={solution.process.text}
-          />
-          <EditorialList
-            className="mt-12"
-            items={solution.process.steps}
-            numbered
-          />
-        </Container>
-      </Section>
+      {narrative ? <AfterLaunch content={narrative.afterLaunch} /> : null}
 
       <RelatedSolutions solutions={related} titleId="relacionadas-titulo" />
       <FaqBlock
@@ -344,6 +306,71 @@ function ProductSituations({
             </li>
           ))}
         </ul>
+      </Container>
+    </Section>
+  );
+}
+
+const launchArt = { width: 1448, height: 952 } as const;
+const launchArtSizes =
+  "(min-width: 80rem) 40rem, (min-width: 54rem) 52vw, 92vw";
+
+function AfterLaunch({
+  content,
+}: {
+  content: ProductNarrative["afterLaunch"];
+}) {
+  return (
+    <Section
+      id="depois-do-lancamento"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="depois-lancamento-titulo"
+      data-after-launch=""
+    >
+      <Container data-produtos-frame="">
+        <div data-after-launch-layout="">
+          <div data-after-launch-art="">
+            <Image
+              src="/media/solutions/produtos-digitais-mvp/after-launch-base.webp"
+              alt=""
+              {...launchArt}
+              loading="lazy"
+              sizes={launchArtSizes}
+            />
+            <Image
+              data-after-launch-piece=""
+              src="/media/solutions/produtos-digitais-mvp/after-launch-piece.webp"
+              alt=""
+              {...launchArt}
+              loading="lazy"
+              sizes={launchArtSizes}
+            />
+          </div>
+
+          <div data-after-launch-copy="">
+            <SectionHeading
+              id="depois-lancamento-titulo"
+              as="h2"
+              size="h2"
+              maxWidth="editorial"
+              eyebrow={content.eyebrow}
+              title={content.title}
+            />
+            <p className="text-body-lg text-muted-foreground max-w-content">
+              {content.text}
+            </p>
+            <ol data-after-launch-steps="">
+              {content.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="text-small text-muted-foreground">{content.note}</p>
+          </div>
+        </div>
       </Container>
     </Section>
   );

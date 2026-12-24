@@ -709,6 +709,23 @@ describe("solutions routes", () => {
     ).toBe(true);
   });
 
+  it("explica o ciclo depois do lançamento em três passos", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container } = render(page);
+    const section = container.querySelector("#depois-do-lancamento");
+
+    expect(section?.getAttribute("data-surface")).toBe("dark");
+    expect(section?.querySelectorAll("ol > li")).toHaveLength(3);
+    expect(
+      [...(section?.querySelectorAll("img") ?? [])].map((image) =>
+        image.getAttribute("alt"),
+      ),
+    ).toEqual(["", ""]);
+    expect(container.textContent).not.toContain("Resultados esperados");
+  });
+
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {
     const page = await SolutionPage({
       params: Promise.resolve({
