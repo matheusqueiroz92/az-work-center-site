@@ -8,6 +8,7 @@ import {
 import { about } from "@/content/about";
 import { createPageMetadata } from "@/lib/metadata";
 
+import "@/styles/editorial-page.css";
 import "@/styles/solution-base.css";
 import "@/styles/sobre.css";
 
@@ -18,7 +19,12 @@ export const metadata = createPageMetadata(
 
 export default function AboutPage() {
   return (
-    <main id="conteudo" tabIndex={-1} data-about="" data-header-overlay="">
+    <main
+      id="conteudo"
+      tabIndex={-1}
+      data-editorial-page=""
+      data-header-overlay=""
+    >
       <Opening title={about.title} intro={about.intro} art={about.heroArt} />
 
       <History content={about.history} />

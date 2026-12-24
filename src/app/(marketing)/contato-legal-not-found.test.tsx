@@ -98,7 +98,7 @@ describe("contato, legal e 404", () => {
     expect(getByRole("heading", { level: 1 }).textContent).toBe(contact.title);
     expect(
       container.querySelector("main")?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
+    ).toBe(true);
     expect(form).not.toBeNull();
     expect(form?.hasAttribute("method")).toBe(false);
     expect(form?.getAttribute("action") ?? "").not.toMatch(

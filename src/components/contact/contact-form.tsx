@@ -435,17 +435,9 @@ export function ContactForm(props: ContactFormProps) {
         aria-labelledby={labelledBy}
         className={cn(
           "flex flex-col",
-          isCompact
-            ? "gap-5 [@media(scripting:none)]:hidden"
-            : "border-border mt-12 gap-8 border-y py-10",
+          isCompact ? "gap-5 [@media(scripting:none)]:hidden" : "gap-6",
         )}
       >
-        {isCompact ? null : (
-          <p className="text-body text-muted-foreground max-w-text">
-            {contact.form.notice}
-          </p>
-        )}
-
         {state.status === "validation" ? (
           <div
             ref={errorSummaryRef}
@@ -578,21 +570,24 @@ export function ContactForm(props: ContactFormProps) {
           </>
         ) : (
           <>
-            {nameField}
-            {companyField}
-            {emailField}
-            <ContactTextField
-              field="phone"
-              type="tel"
-              autoComplete="tel"
-              required={false}
-              errors={fieldErrors.phone}
-              placeholder={contact.form.fields.phone.placeholder}
-              hint={contact.form.fields.phone.hint}
-              maxLength={20}
-              value={values.phone}
-              onValueChange={(value) => updateField("phone", value)}
-            />
+            <div className="grid gap-6 @min-[28rem]:grid-cols-2">
+              {nameField}
+              {companyField}
+            </div>
+            <div className="grid gap-6 @min-[28rem]:grid-cols-2">
+              {emailField}
+              <ContactTextField
+                field="phone"
+                type="tel"
+                autoComplete="tel"
+                required={false}
+                errors={fieldErrors.phone}
+                placeholder={contact.form.fields.phone.placeholder}
+                maxLength={20}
+                value={values.phone}
+                onValueChange={(value) => updateField("phone", value)}
+              />
+            </div>
             {needField}
           </>
         )}
@@ -623,7 +618,7 @@ export function ContactForm(props: ContactFormProps) {
             required
             minLength={contactFieldLimits.message.min}
             maxLength={contactFieldLimits.message.max}
-            rows={isCompact ? 3 : 6}
+            rows={isCompact ? 3 : 4}
             placeholder={contact.form.fields.message.placeholder}
             value={values.message}
             onChange={(event) => updateField("message", event.target.value)}

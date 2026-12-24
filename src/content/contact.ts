@@ -66,14 +66,11 @@ export const contactNeedKinds = [
 export type ContactNeedKind = (typeof contactNeedKinds)[number];
 
 export const contact = {
-  eyebrow: "Contato",
-  title: "Vamos organizar o próximo passo.",
-  text: "Envie o contexto por este formulário, pelo WhatsApp ou por e-mail. Antes da conversa, algumas informações ajudam a tornar o diagnóstico mais objetivo.",
+  title: "Vamos conversar sobre a sua empresa.",
+  text: "Escreva pelo formulário, chame no WhatsApp ou mande um e‑mail. Você não precisa chegar com a solução pronta.",
   form: {
-    title: "Envie o contexto",
-    text: "Descreva a operação e o gargalo. WhatsApp e e-mail continuam disponíveis se preferir outro canal.",
-    notice:
-      "WhatsApp e e-mail continuam disponíveis se preferir outro canal ou se o envio pelo formulário não concluir.",
+    title: "Conte o que você precisa",
+    text: "Matheus e Lucas leem a sua mensagem e respondem por e-mail.",
     dataUse:
       "Os dados deste pedido servem apenas para responder ao diagnóstico. Não há cadastro de newsletter.",
     submitLabel: "Enviar mensagem",
@@ -103,8 +100,7 @@ export const contact = {
         placeholder: "nome@empresa.com.br",
       },
       phone: {
-        label: "Telefone ou WhatsApp",
-        hint: "Opcional.",
+        label: "WhatsApp (opcional)",
         placeholder: "(77) 98833-4370",
       },
       need: {
@@ -113,15 +109,14 @@ export const contact = {
       },
       message: {
         label: "Contexto",
-        hint: "Em poucas frases: o que hoje é manual, ferramentas em uso e o que pressiona o prazo.",
+        hint: "Em poucas frases: como o trabalho é feito hoje, quais ferramentas você usa e se há urgência.",
         placeholder:
           "Controlamos pedidos em planilha e o estoque em outro sistema.",
       },
     },
   },
   channels: {
-    title: "WhatsApp e e-mail continuam disponíveis.",
-    text: "Se o formulário não enviar, ou se preferir outro canal, fale por aqui. Não é necessário chegar com a solução definida.",
+    title: "Prefere falar direto?",
     items: contactChannels,
   },
   expectation: {

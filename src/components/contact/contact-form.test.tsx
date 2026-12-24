@@ -673,12 +673,11 @@ const compactProps = {
 };
 
 describe("ContactForm compact", () => {
-  it("omite telefone e notice, e só cria tokens depois da hidratação", async () => {
+  it("omite telefone e só cria tokens depois da hidratação", async () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const html = renderToStaticMarkup(<ContactForm {...compactProps} />);
 
     expect(html).not.toContain("Telefone ou WhatsApp");
-    expect(html).not.toContain(contact.form.notice);
     expect(html).not.toContain(contact.form.dataUse);
     expect(html).toContain("sr-only");
     expect(html).toContain('name="attemptId" value=""');
@@ -701,7 +700,6 @@ describe("ContactForm compact", () => {
     expect(container.querySelector("#contato-campo-need")?.className).toContain(
       "bg-foreground/[0.06]",
     );
-    expect(container.textContent).not.toContain(contact.form.notice);
     expect(container.textContent).not.toContain(contact.form.dataUse);
     expect(
       container.querySelector("#contato-dica-message")?.className,

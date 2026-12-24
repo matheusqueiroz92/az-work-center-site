@@ -1,13 +1,5 @@
 /* Composição de /sobre. */
 
-/* Página informativa: títulos na fonte editorial da marca. */
-[data-about] :is(h1, h2) {
-  font-family: var(--font-editorial);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
 [data-about-opening] {
   /* O símbolo de código vermelho sobe até a frente do monitor. */
   --hero-piece-from: translate3d(0, 7%, 0);

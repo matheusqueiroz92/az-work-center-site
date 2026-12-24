@@ -1,9 +1,8 @@
 import { connection } from "next/server";
 
-import { ContactChannels } from "@/app/(marketing)/contato/_components/contact-channels";
+import { ContactOpening } from "@/app/(marketing)/contato/contact-sections";
 import { ContactForm } from "@/components/contact/contact-form";
 import { EditorialList } from "@/components/internal/editorial-list";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -11,7 +10,9 @@ import { contact } from "@/content/contact";
 import { createContactAttemptId } from "@/lib/contact-fields";
 import { createPageMetadata } from "@/lib/metadata";
 
-const ancestors = [{ label: "Início", href: "/" }] as const;
+import "@/styles/contato.css";
+import "@/styles/editorial-page.css";
+import "@/styles/solution-base.css";
 
 export const metadata = createPageMetadata(
   contact.seo.title,
@@ -30,50 +31,15 @@ export default async function ContactPage() {
   const { startedAt, attemptId } = await readContactFormTokens();
 
   return (
-    <main id="conteudo" tabIndex={-1}>
-      <InternalPageIntro
-        eyebrow={contact.eyebrow}
-        title={contact.title}
-        description={contact.text}
-        current="Contato"
-        ancestors={ancestors}
-        titleId="contato-titulo"
+    <main
+      id="conteudo"
+      tabIndex={-1}
+      data-editorial-page=""
+      data-header-overlay=""
+    >
+      <ContactOpening
+        form={<ContactForm startedAt={startedAt} attemptId={attemptId} />}
       />
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="formulario-titulo"
-      >
-        <Container width="editorial">
-          <SectionHeading
-            id="formulario-titulo"
-            as="h2"
-            size="h2"
-            title={contact.form.title}
-            description={contact.form.text}
-          />
-          <ContactForm startedAt={startedAt} attemptId={attemptId} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="canais-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="canais-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title={contact.channels.title}
-            description={contact.channels.text}
-          />
-          <ContactChannels />
-        </Container>
-      </Section>
 
       <Section
         surface="dark"
