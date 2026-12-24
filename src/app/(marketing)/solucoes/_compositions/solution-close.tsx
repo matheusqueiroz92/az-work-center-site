@@ -1,5 +1,5 @@
 import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
+import { Section, type SectionSurface } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { AccordionList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -13,16 +13,18 @@ import "@/styles/solution-close.css";
 export function SolutionClose({
   solution,
   content,
+  surface = "light",
 }: {
-  solution: SolutionPage;
+  solution: Pick<SolutionPage, "faqs" | "cta"> & { slug: string };
   content: SolutionCloseContent;
+  surface?: SectionSurface;
 }) {
   const related = listRelatedSolutions(content.related.map(({ slug }) => slug));
 
   return (
     <Section
       id="fechamento"
-      surface="light"
+      surface={surface}
       spacing="compact"
       aria-labelledby="perguntas-solucao-titulo"
       data-solution-close=""

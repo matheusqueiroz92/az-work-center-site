@@ -106,7 +106,7 @@ export type SolutionCloseContent = {
   faqTitle: string;
   ctaEyebrow: string;
   relatedTitle: string;
-  related: readonly [{ slug: SolutionSlug }, { slug: SolutionSlug }];
+  related: readonly { slug: SolutionSlug }[];
 };
 
 export type AutomationNarrative = {

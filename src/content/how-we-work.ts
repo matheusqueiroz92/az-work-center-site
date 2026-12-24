@@ -16,35 +16,35 @@ export const howWeWork = {
     title: "Em cada etapa, você sabe o que vai receber.",
     text: "O projeto passa por até quatro etapas. A descoberta só entra quando ainda falta definição para começar a construir.",
     deliveryLabel: "O que você recebe",
-    image: { width: 702, height: 534 },
+    image: { width: 720, height: 560 },
     stages: [
       {
         title: "Diagnóstico",
         text: "Em uma conversa de 30 a 45 minutos, entendemos o que está travando, qual é a urgência e quem decide.",
         delivery:
           "O problema organizado e a indicação do próximo passo. A proposta e o preço vêm depois.",
-        image: "/media/process/stage-brief.webp",
+        image: "/media/process/etapa-diagnostico.webp",
       },
       {
         title: "Descoberta",
         text: "É uma imersão paga para problemas mais complexos, feita antes de começar a construir.",
         delivery:
           "O que entra no projeto, o que fica de fora e o que depende de terceiros.",
-        image: "/media/process/stage-plan.webp",
+        image: "/media/process/etapa-descoberta.webp",
       },
       {
         title: "Construção",
         text: "Construímos em ciclos curtos e testamos com quem vai usar. O que aprendemos em um ciclo orienta o seguinte.",
         delivery:
           "Partes prontas para testar, avaliadas pelos critérios combinados com você.",
-        image: "/media/process/stage-build.webp",
+        image: "/media/process/etapa-construcao.webp",
       },
       {
         title: "Evolução",
         text: "Depois da entrega, podemos continuar com suporte, acompanhamento dos dados de uso e melhorias.",
         delivery:
           "Um formato de acompanhamento definido na proposta, de acordo com o que foi construído.",
-        image: "/media/process/stage-grow.webp",
+        image: "/media/process/etapa-evolucao.webp",
       },
     ],
   },
@@ -55,7 +55,11 @@ export const howWeWork = {
     scope: {
       title: "Escopo",
       text: "Se o rumo mudar, conversamos e combinamos de novo antes de seguir.",
-      image: { src: "/media/process/scope.webp", width: 1458, height: 884 },
+      image: {
+        src: "/media/process/escopo-planta.webp",
+        width: 1500,
+        height: 964,
+      },
       items: [
         {
           title: "O que entra",
@@ -100,19 +104,19 @@ export const howWeWork = {
     text: "O valor sai de uma proposta feita para o seu caso. Não trabalhamos com pacote pronto.",
     fitLabel: "Quando faz sentido",
     flowLabel: "Como avança",
-    image: { width: 1146, height: 744 },
+    image: { width: 1100, height: 720 },
     options: [
       {
         title: "Projeto por escopo",
         fit: "Você já sabe o que precisa ser feito, e dá para definir a entrega antes de começar.",
         flow: "Seguimos marcos combinados até a entrega final.",
-        image: "/media/process/contract-fixed.webp",
+        image: "/media/process/formato-escopo.webp",
       },
       {
         title: "Time dedicado",
         fit: "O produto muda com frequência, e as prioridades precisam ser revistas ao longo do trabalho.",
         flow: "Definimos com você o que vem primeiro e revisamos essa ordem durante o trabalho.",
-        image: "/media/process/contract-team.webp",
+        image: "/media/process/formato-time.webp",
       },
     ],
     principles: {
@@ -134,7 +138,7 @@ export const howWeWork = {
     {
       question: "O que define o valor do trabalho?",
       answer:
-        "O problema, o recorte, as integrações, o número de pessoas envolvidas e o que já existe. Sem esse contexto, não há estimativa responsável.",
+        "O problema a resolver, o tamanho do projeto, as integrações, o número de pessoas envolvidas e o que já existe. Por isso só passamos um valor depois de entender o contexto.",
     },
     {
       question: "Trabalham com projetos já iniciados?",
@@ -144,16 +148,27 @@ export const howWeWork = {
     {
       question: "Há suporte depois da entrega?",
       answer:
-        "Sim. Podemos acompanhar suporte, analytics, melhorias e evolução. O formato depende do que foi construído e entra na proposta.",
+        "Sim. Podemos continuar com suporte, acompanhamento dos dados de uso e melhorias. O formato depende do que foi construído e entra na proposta.",
     },
   ],
   cta: {
-    title: "O próximo passo é organizar o problema.",
-    text: "Conte o contexto. No diagnóstico, alinhamos se o caminho é conversar, descobrir ou construir.",
+    title: "Conte o que está travando.",
+    text: "No diagnóstico, entendemos o problema e indicamos se o melhor caminho é aprofundar o assunto ou já começar a construir.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
     },
+  },
+  close: {
+    faqTitle: "Perguntas frequentes",
+    ctaEyebrow: "Próximo passo",
+    relatedTitle: "Veja o que podemos construir",
+    related: [
+      { slug: "sistemas-sob-medida" },
+      { slug: "automacao-inteligencia-artificial" },
+      { slug: "produtos-digitais-mvp" },
+      { slug: "web-growth" },
+    ],
   },
   seo: {
     title: "Como trabalhamos",

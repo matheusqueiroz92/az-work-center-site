@@ -120,6 +120,29 @@ describe("institutional pages", () => {
     expect(howWeWorkMain?.hasAttribute("data-header-overlay")).toBe(true);
   });
 
+  it("fecha Como trabalhamos com perguntas, chamada e as quatro soluções", () => {
+    const { container } = render(<HowWeWorkPage />);
+    const close = container.querySelector("#fechamento");
+
+    expect(close?.getAttribute("data-surface")).toBe("dark");
+    expect(close?.textContent).toContain(howWeWork.cta.title);
+    for (const faq of howWeWork.faqs) {
+      expect(close?.textContent).toContain(faq.question);
+    }
+    expect(
+      close?.querySelectorAll("[data-close='related'] a[href^='/solucoes/']"),
+    ).toHaveLength(4);
+  });
+
+  it("não repete a mesma ilustração em Como trabalhamos", () => {
+    const { container } = render(<HowWeWorkPage />);
+    const sources = [...container.querySelectorAll("img")].map((image) =>
+      image.getAttribute("src"),
+    );
+
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+
   it("abre Como trabalhamos com o percurso ilustrado e uma âncora válida", () => {
     const { container, getByRole } = render(<HowWeWorkPage />);
     const hero = container.querySelector(
