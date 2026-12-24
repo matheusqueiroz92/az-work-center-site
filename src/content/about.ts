@@ -1,11 +1,11 @@
 import { founders, foundersNote } from "@/content/team";
 
 export const about = {
-  slug: "sobre",
   title: "Sobre",
   intro: {
     headline: "Uma empresa de tecnologia que nasceu em família.",
-    text: "Desenvolvemos sites, sistemas e automações para empresas. A AZ Work Center começou em abril de 2020, em Vitória da Conquista, quando uma família juntou o que cada um sabia fazer: tecnologia, design, marketing, vendas, comunicação e pesquisa.",
+    lead: "Desenvolvemos sites, sistemas e automações para empresas.",
+    text: "A AZ Work Center começou em abril de 2020, em Vitória da Conquista, quando uma família juntou o que cada um sabia fazer: tecnologia, design, marketing, vendas, comunicação e pesquisa.",
   },
   heroArt: {
     base: "/media/about/dev-base.webp",

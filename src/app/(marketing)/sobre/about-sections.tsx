@@ -3,9 +3,70 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import type { about } from "@/content/about";
 
 type About = typeof about;
+
+const ancestors = [{ label: "Início", href: "/" }] as const;
+const artSizes = "(min-width: 80rem) 42rem, (min-width: 54rem) 54vw, 92vw";
+
+/* Abertura informativa, sem botões: a chamada fica no fim da página. */
+export function Opening({
+  title,
+  intro,
+  art,
+}: {
+  title: string;
+  intro: About["intro"];
+  art: About["heroArt"];
+}) {
+  const { base, piece, ...size } = art;
+
+  return (
+    <Section
+      as="header"
+      data-about-opening=""
+      surface="dark"
+      spacing="default"
+      aria-labelledby="sobre-titulo"
+    >
+      <Container data-solution-frame="">
+        <Breadcrumb items={ancestors} current={title} className="max-w-full" />
+        <h1 id="sobre-titulo" className="text-foreground">
+          {intro.headline}
+        </h1>
+        <div data-about-opening-body="">
+          <div
+            data-solution-hero-art=""
+            style={{ aspectRatio: `${size.width} / ${size.height}` }}
+          >
+            <Image
+              src={base}
+              alt=""
+              {...size}
+              priority
+              fetchPriority="high"
+              sizes={artSizes}
+            />
+            <Image
+              data-solution-hero-piece=""
+              src={piece}
+              alt=""
+              {...size}
+              priority
+              sizes={artSizes}
+            />
+          </div>
+          <div data-about-opening-text="">
+            <p className="text-foreground">{intro.lead}</p>
+            <p className="text-body-lg text-muted-foreground">{intro.text}</p>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
 
 export function History({ content }: { content: About["history"] }) {
   const { azNews, image } = content;

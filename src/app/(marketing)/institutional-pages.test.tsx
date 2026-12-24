@@ -134,15 +134,16 @@ describe("institutional pages", () => {
     ).toHaveLength(4);
   });
 
-  it("abre Sobre com a origem da empresa e uma âncora válida", () => {
-    const { container, getByRole } = render(<AboutPage />);
-    const hero = container.querySelector("[data-solution-hero='sobre']");
-    const next = getByRole("link", { name: "Conhecer a história" });
+  it("abre Sobre como página informativa, sem botões", () => {
+    const { container } = render(<AboutPage />);
+    const opening = container.querySelector("[data-about-opening]");
 
-    expect(hero?.querySelector("h1")?.textContent).toBe(about.intro.headline);
-    expect(hero?.textContent).toContain("Vitória da Conquista");
-    expect(hero?.querySelectorAll("img[alt='']")).toHaveLength(2);
-    expect(container.querySelector(next.getAttribute("href")!)).toBeTruthy();
+    expect(opening?.querySelector("h1")?.textContent).toBe(
+      about.intro.headline,
+    );
+    expect(opening?.textContent).toContain("Vitória da Conquista");
+    expect(opening?.querySelectorAll("img[alt='']")).toHaveLength(2);
+    expect(opening?.querySelector("a[href='/contato'], button")).toBeNull();
   });
 
   it("conta a história em ordem, da origem até hoje", () => {
