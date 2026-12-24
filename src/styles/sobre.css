@@ -216,7 +216,8 @@
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-[data-about-beliefs-intro] h2 {
+[data-about-beliefs-intro] h2,
+[data-about-closing] h2 {
   max-width: 20ch;
   font-size: clamp(2.5rem, 5.6cqi, 4.25rem);
   line-height: 1.02;
@@ -269,5 +270,29 @@
 @container solution (min-width: 54rem) {
   [data-about-beliefs] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[data-about-closing] {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+[data-about-closing-copy] {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+  justify-items: start;
+  min-width: 0;
+}
+
+[data-about-closing] img {
+  width: min(100%, 34rem);
+  height: auto;
+}
+
+@container solution (min-width: 54rem) {
+  [data-about-closing] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   }
 }

@@ -1,10 +1,10 @@
 import {
   Beliefs,
+  Closing,
   Founders,
   History,
   Opening,
 } from "@/app/(marketing)/sobre/about-sections";
-import { ContextualCta } from "@/components/internal/contextual-cta";
 import { about } from "@/content/about";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -24,13 +24,7 @@ export default function AboutPage() {
       <History content={about.history} />
       <Founders content={about.foundersSection} people={about.founders} />
       <Beliefs content={about.beliefs} />
-
-      <ContextualCta
-        title={about.cta.title}
-        text={about.cta.text}
-        action={about.cta.action}
-        titleId="cta-sobre-titulo"
-      />
+      <Closing content={about.cta} />
     </main>
   );
 }

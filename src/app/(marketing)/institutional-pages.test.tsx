@@ -168,6 +168,17 @@ describe("institutional pages", () => {
     );
   });
 
+  it("deixa uma única chamada para contato no fim de Sobre", () => {
+    const { container } = render(<AboutPage />);
+    const calls = [...container.querySelectorAll("a[href='/contato']")];
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.closest("#conversa")).toBeTruthy();
+    expect(container.querySelector("main")?.lastElementChild?.id).toBe(
+      "conversa",
+    );
+  });
+
   it("não repete a mesma ilustração em Como trabalhamos e em Sobre", () => {
     const { container } = render(
       <>

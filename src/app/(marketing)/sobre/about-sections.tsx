@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ButtonLink } from "@/components/ui/button-link";
 import type { about } from "@/content/about";
 
 type About = typeof about;
@@ -233,6 +234,44 @@ export function Beliefs({ content }: { content: About["beliefs"] }) {
               </li>
             ))}
           </ul>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* Única chamada da página. */
+export function Closing({ content }: { content: About["cta"] }) {
+  return (
+    <Section
+      id="conversa"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="conversa-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-about-closing="">
+          <div data-about-closing-copy="">
+            <SectionHeading
+              id="conversa-titulo"
+              as="h2"
+              size="h2"
+              maxWidth="none"
+              eyebrow={content.eyebrow}
+              title={content.title}
+            />
+            <p className="text-body-lg text-muted-foreground max-w-content">
+              {content.text}
+            </p>
+            <ButtonLink href={content.action.href} size="lg">
+              {content.action.label}
+            </ButtonLink>
+          </div>
+          <Image
+            {...content.image}
+            alt=""
+            sizes="(min-width: 54rem) 34rem, 92vw"
+          />
         </div>
       </Container>
     </Section>

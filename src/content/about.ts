@@ -96,8 +96,14 @@ export const about = {
     image: { width: 934, height: 756 },
   },
   cta: {
-    title: "Quer conversar sobre o próximo passo?",
-    text: "Conte o contexto. O diagnóstico ajuda a organizar o problema com quem conduz o trabalho.",
+    eyebrow: "Vamos conversar",
+    title: "Conte o que você quer melhorar na sua empresa.",
+    text: "A primeira conversa é com Matheus e Lucas. Ela serve para entender o problema e definir por onde começar.",
+    image: {
+      src: "/media/about/conversa-cafe.webp",
+      width: 1290,
+      height: 752,
+    },
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
