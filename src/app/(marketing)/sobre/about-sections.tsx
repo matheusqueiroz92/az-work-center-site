@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { HeroArt } from "@/components/motion/hero-art";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import type { about } from "@/content/about";
@@ -21,8 +22,6 @@ export function Opening({
   intro: About["intro"];
   art: About["heroArt"];
 }) {
-  const { base, piece, ...size } = art;
-
   return (
     <Section
       as="header"
@@ -37,27 +36,7 @@ export function Opening({
           {intro.headline}
         </h1>
         <div data-about-opening-body="">
-          <div
-            data-solution-hero-art=""
-            style={{ aspectRatio: `${size.width} / ${size.height}` }}
-          >
-            <Image
-              src={base}
-              alt=""
-              {...size}
-              priority
-              fetchPriority="high"
-              sizes={artSizes}
-            />
-            <Image
-              data-solution-hero-piece=""
-              src={piece}
-              alt=""
-              {...size}
-              priority
-              sizes={artSizes}
-            />
-          </div>
+          <HeroArt layers={art} sizes={artSizes} />
           <div data-about-opening-text="">
             <p className="text-foreground">{intro.lead}</p>
             <p className="text-body-lg text-muted-foreground">{intro.text}</p>

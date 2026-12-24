@@ -1,10 +1,8 @@
-import Image from "next/image";
-
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { HeroBuild } from "@/components/motion/hero-build";
-import type { HeroBuildSheet } from "@/components/motion/hero-build";
+import { HeroArt } from "@/components/motion/hero-art";
+import type { HeroArtLayers } from "@/components/motion/hero-art";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import type { SolutionPage } from "@/types/content";
@@ -18,17 +16,6 @@ const solutionAncestors = [
 
 const artSizes = "(min-width: 80rem) 38rem, (min-width: 54rem) 46vw, 92vw";
 
-/* A ilustração tem duas camadas do mesmo tamanho: a base e a peça vermelha,
-   que entra uma vez quando a página abre. Com `build`, a base também é montada
-   peça por peça antes disso. */
-export type SolutionHeroLayers = {
-  base: string;
-  piece: string;
-  build?: HeroBuildSheet;
-  width: number;
-  height: number;
-};
-
 export function SolutionHero({
   solution,
   layers,
@@ -36,12 +23,10 @@ export function SolutionHero({
   showBreadcrumb = true,
 }: {
   solution: Pick<SolutionPage, "title" | "intro"> & { slug: string };
-  layers: SolutionHeroLayers;
+  layers: HeroArtLayers;
   nextHref: `#${string}`;
   showBreadcrumb?: boolean;
 }) {
-  const { base, piece, build, ...size } = layers;
-
   return (
     <Section
       as="header"
@@ -79,29 +64,7 @@ export function SolutionHero({
             </div>
           </div>
 
-          <div
-            data-solution-hero-art=""
-            data-hero-build={build ? "idle" : undefined}
-            style={{ aspectRatio: `${size.width} / ${size.height}` }}
-          >
-            {build ? <HeroBuild sheet={build} /> : null}
-            <Image
-              src={base}
-              alt=""
-              {...size}
-              priority
-              fetchPriority="high"
-              sizes={artSizes}
-            />
-            <Image
-              data-solution-hero-piece=""
-              src={piece}
-              alt=""
-              {...size}
-              priority
-              sizes={artSizes}
-            />
-          </div>
+          <HeroArt layers={layers} sizes={artSizes} />
         </div>
       </Container>
     </Section>

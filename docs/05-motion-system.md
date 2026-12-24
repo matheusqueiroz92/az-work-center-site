@@ -67,7 +67,12 @@ Não entram nesta entrega: Section Reveal (5.2), Case Preview (5.5), Metric Tran
 
 ### 5.0 Montagem das aberturas internas
 
-Teste na abertura de Como trabalhamos. Os quatro degraus surgem um a um, cada um recebe o seu bloco e o bloco vermelho encaixa por último. Dura cerca de 2,8 s e toca uma vez.
+Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A peça vermelha entra sempre por último.
+
+- Como trabalhamos: os quatro degraus surgem um a um e cada um recebe o seu bloco.
+- Sobre: a estação se monta, o código aparece linha por linha e o site surge no celular.
+
+Regras comuns:
 
 - As peças vêm da mesma cena 3D, reunidas em uma imagem WebP (`hero-parts.webp`). No fim, a ilustração completa assume o lugar delas.
 - Só `transform` e `opacity`, em CSS. `HeroBuild` apenas espera as peças carregarem e a arte entrar na tela.

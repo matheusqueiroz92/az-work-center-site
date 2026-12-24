@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HeroBuild } from "@/components/motion/hero-build";
 import { heroBuildLoadLimit } from "@/components/motion/hero-build-runtime";
+import { about } from "@/content/about";
 import { howWeWork } from "@/content/how-we-work";
 
 const sheet = howWeWork.heroArt.build;
@@ -48,12 +49,15 @@ afterEach(() => {
 });
 
 describe("montagem da abertura", () => {
-  it("descreve quatro degraus e um bloco para cada um", () => {
-    for (const kind of ["step", "block"] as const) {
-      const steps = sheet.parts.filter((part) => part.kind === kind);
-
-      expect(steps.map((part) => part.step)).toEqual([0, 1, 2, 3]);
+  it.each([
+    ["Como trabalhamos", howWeWork.heroArt.build],
+    ["Sobre", about.heroArt.build],
+  ])("termina a montagem de %s antes da ilustração completa", (_, build) => {
+    expect(build.parts.length).toBeGreaterThan(1);
+    for (const part of build.parts) {
+      expect(part.delay).toBeLessThan(build.end);
     }
+    expect(build.end).toBeLessThanOrEqual(2500);
   });
 
   it("toca só quando as peças carregaram e a arte está na tela", async () => {

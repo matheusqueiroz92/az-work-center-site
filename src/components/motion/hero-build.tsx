@@ -5,10 +5,13 @@ import type { CSSProperties } from "react";
 
 import { bindHeroBuild } from "@/components/motion/hero-build-runtime";
 
-/* Posição de cada peça na cena e na imagem que reúne todas, em porcentagem. */
+/* A peça entra depois de `delay` milissegundos, a `from` por cento da própria
+   altura: positivo sobe, negativo desce, zero só aparece. As posições,
+   na cena e na imagem que reúne todas as peças, são em porcentagem. Uma peça
+   cobre as que vêm antes dela na lista. */
 export type HeroBuildPart = {
-  kind: "step" | "block";
-  step: number;
+  from: number;
+  delay: number;
   left: number;
   top: number;
   width: number;
@@ -21,6 +24,8 @@ export type HeroBuildPart = {
 
 export type HeroBuildSheet = {
   src: string;
+  /* Quando a ilustração completa assume o lugar das peças, em milissegundos. */
+  end: number;
   parts: readonly HeroBuildPart[];
 };
 
@@ -39,11 +44,12 @@ export function HeroBuild({ sheet }: { sheet: HeroBuildSheet }) {
     <div ref={ref} data-hero-build-parts="" aria-hidden="true">
       {sheet.parts.map((part) => (
         <span
-          key={`${part.kind}-${part.step}`}
-          data-hero-build-part={part.kind}
+          key={`${part.left}-${part.top}`}
+          data-hero-build-part=""
           style={
             {
-              "--step": part.step,
+              "--part-from": `translate3d(0, ${part.from}%, 0)`,
+              "--part-delay": `${part.delay}ms`,
               left: `${part.left}%`,
               top: `${part.top}%`,
               width: `${part.width}%`,

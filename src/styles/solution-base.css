@@ -59,18 +59,13 @@
   }
 }
 
-/* Montagem da abertura: os degraus surgem um a um, cada um recebe o seu bloco,
-   e a ilustração pronta assume o lugar das peças. */
+/* Montagem da abertura: as peças entram uma a uma e, em --build-end, a
+   ilustração pronta assume o lugar delas. */
 [data-hero-build-parts] {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-hero-build] {
-    --build-interval: 380ms;
-    --build-end: 1950ms;
-  }
-
   /* Sem JavaScript, a ilustração pronta aparece sozinha depois da espera. */
   [data-hero-build="idle"] > img {
     animation: hero-build-reveal var(--duration-slow) linear 2.5s backwards;
@@ -117,18 +112,6 @@
     position: absolute;
     background-image: var(--hero-build-sheet);
     background-repeat: no-repeat;
-  }
-
-  [data-hero-build-part="step"] {
-    --part-from: translate3d(0, 24%, 0);
-    --part-delay: calc(var(--step) * var(--build-interval));
-  }
-
-  /* O bloco fica à frente do degrau seguinte, como na cena. */
-  [data-hero-build-part="block"] {
-    z-index: 1;
-    --part-from: translate3d(0, -70%, 0);
-    --part-delay: calc(var(--step) * var(--build-interval) + 220ms);
   }
 }
 
