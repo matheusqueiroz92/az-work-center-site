@@ -262,7 +262,7 @@ function WebProjects({ content }: { content: WebNarrative["projects"] }) {
             <li key={project.slug}>
               <ProjectEntry
                 project={project}
-                sizes="(min-width: 64rem) 40rem, 92vw"
+                sizes="(min-width: 64rem) 46rem, 92vw"
               />
             </li>
           ))}

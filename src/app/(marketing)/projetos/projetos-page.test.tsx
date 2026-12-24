@@ -16,8 +16,15 @@ describe("página de projetos", () => {
     const { container } = render(<ProjectsPage />);
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelectorAll("article")).toHaveLength(1);
-    expect(container.textContent).toContain("Óticas Queiroz");
+    expect(container.querySelectorAll("article")).toHaveLength(4);
+    for (const name of [
+      "Óticas Queiroz",
+      "Déborah Queiroz Advocacia",
+      "Rebouças & Bulhões",
+      "Flowra Care",
+    ]) {
+      expect(container.textContent).toContain(name);
+    }
     expect(container.textContent).not.toContain("Espaço reservado");
     expect(container.querySelector('a[href="/contato"]')).toBeTruthy();
   });
