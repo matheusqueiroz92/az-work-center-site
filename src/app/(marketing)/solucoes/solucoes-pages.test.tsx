@@ -470,8 +470,13 @@ describe("solutions routes", () => {
           expect(close?.querySelector(`a[href="${item.href}"]`)).toBeTruthy();
           expect(close?.textContent).not.toContain(item.preview.indexLead);
         }
-      } else if (solution.slug === "automacao-inteligencia-artificial") {
-        const close = container.querySelector("[data-automation-close]");
+      } else if (
+        solution.slug === "automacao-inteligencia-artificial" ||
+        solution.slug === "produtos-digitais-mvp"
+      ) {
+        const close = container.querySelector(
+          "[data-automation-close], [data-solution-close]",
+        );
         expect(close).toBeTruthy();
         for (const item of related) {
           expect(close?.textContent).toContain(item.title);
@@ -724,6 +729,25 @@ describe("solutions routes", () => {
       ),
     ).toEqual(["", ""]);
     expect(container.textContent).not.toContain("Resultados esperados");
+  });
+
+  it("fecha produtos digitais em uma única seção", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
+    });
+    const { container } = render(page);
+    const close = container.querySelector("#fechamento");
+
+    expect(close?.querySelector("[data-close='faq']")).not.toBeNull();
+    expect(
+      close?.querySelector("[data-close='cta'] a")?.getAttribute("href"),
+    ).toBe("/contato");
+    expect(close?.querySelectorAll("[data-close='related'] li")).toHaveLength(
+      2,
+    );
+    expect(
+      container.querySelectorAll("section[data-surface], header[data-surface]"),
+    ).toHaveLength(6);
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {

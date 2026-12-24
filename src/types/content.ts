@@ -104,6 +104,13 @@ export type AutomationApplication = {
   description: string;
 };
 
+export type SolutionCloseContent = {
+  faqTitle: string;
+  ctaEyebrow: string;
+  relatedTitle: string;
+  related: readonly [{ slug: SolutionSlug }, { slug: SolutionSlug }];
+};
+
 export type AutomationNarrative = {
   applications: {
     eyebrow: string;
@@ -181,6 +188,7 @@ export type ProductNarrative = {
     steps: readonly [EditorialItem, EditorialItem, EditorialItem];
     note: string;
   };
+  close: SolutionCloseContent;
 };
 
 export type SolutionPage = {

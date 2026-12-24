@@ -126,6 +126,12 @@ export const produtosDigitaisMvp = {
       ],
       note: "O formato do acompanhamento é combinado na proposta.",
     },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      ctaEyebrow: "Próximo passo",
+      relatedTitle: "Também pode fazer sentido",
+      related: [{ slug: "sistemas-sob-medida" }, { slug: "web-growth" }],
+    },
   },
   symptoms: [
     {
@@ -251,36 +257,32 @@ export const produtosDigitaisMvp = {
       },
     ],
   },
-  relatedSlugs: [
-    "sistemas-sob-medida",
-    "web-growth",
-    "automacao-inteligencia-artificial",
-  ],
+  relatedSlugs: ["sistemas-sob-medida", "web-growth"],
   faqs: [
     {
       question: "MVP é um produto inacabado?",
       answer:
-        "Não. É um recorte com critério: o suficiente para alguém usar e o time aprender. Incompleto sem critério não é MVP — é só falta de definição.",
+        "Não. É uma versão pequena, mas completa: resolve um problema do começo ao fim para um público definido. O que fica de fora é decidido com você antes de começar.",
     },
     {
-      question: "Vocês entregam o aplicativo inteiro no primeiro ciclo?",
+      question: "Vocês entregam o produto inteiro na primeira etapa?",
       answer:
-        "Não. O objetivo do primeiro ciclo é o recorte validável. O produto maior entra em evolução, quando o uso real mostrar o que importa.",
+        "Não. A primeira etapa coloca em uso a parte que já resolve o problema. O restante entra depois, conforme o uso mostrar o que faz falta.",
     },
     {
-      question: "O MVP garante que a ideia vai funcionar no mercado?",
+      question: "O MVP garante que a ideia vai dar certo?",
       answer:
-        "Não. Ele organiza o aprendizado. Validação comercial depende de uso, contexto e decisões de vocês — não de uma promessa nossa.",
+        "Não. Ele mostra cedo como as pessoas reagem ao produto, antes de um investimento maior. O resultado comercial também depende do mercado, da divulgação e das decisões de vocês.",
     },
     {
       question: "E depois do lançamento?",
       answer:
-        "Podemos acompanhar manutenção e evolução. O formato depende do que foi construído e entra na proposta.",
+        "Podemos acompanhar a manutenção e a evolução do produto. O formato depende do que foi construído e é combinado na proposta.",
     },
   ],
   cta: {
-    title: "A ideia já tem um primeiro recorte?",
-    text: "Conte o problema e o que vocês querem aprender primeiro. No diagnóstico, separamos o recorte do produto inteiro.",
+    title: "Qual problema seu produto vai resolver primeiro?",
+    text: "Conte a ideia e para quem ela é. No diagnóstico, ajudamos a separar a primeira versão do que pode esperar.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
@@ -289,7 +291,7 @@ export const produtosDigitaisMvp = {
   seo: {
     title: "Produtos digitais e SaaS",
     description:
-      "Descoberta, MVP e evolução de produtos digitais e SaaS, com recorte validável e base técnica para lançar e crescer.",
+      "Criação de MVPs, produtos digitais e plataformas SaaS a partir de uma primeira versão enxuta, pronta para uso real e preparada para crescer.",
   },
   composition: "scope",
 } as const satisfies SolutionPage;

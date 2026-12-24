@@ -967,11 +967,19 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Depois do lançamento em Produtos digitais e SaaS
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: “Resultados esperados” e o método em quatro passos repetiam ideias já ditas nas seções anteriores.
 - Decisão: um ciclo de três passos (observar, corrigir, acrescentar) ao lado do mesmo painel 3D, agora com os encaixes ocupados e uma nova peça vermelha chegando. A linha à esquerda dos passos volta do último ao primeiro.
 - Movimento: a peça desce até o encaixe conforme a ilustração entra na tela, só com `transform` e `opacity`, em `animation-timeline: view()`. Sem suporte ou com redução de movimento, ela já aparece no lugar.
 - Implementação: Server Component, sem JavaScript no cliente. A copy vive em `productNarrative.afterLaunch`.
+
+### Registro — Fechamento de Produtos digitais e SaaS
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: soluções relacionadas, perguntas e chamada ocupavam três blocos separados, com termos como “recorte”.
+- Decisão: um fechamento único, igual ao de Automação e IA aplicada. As respostas e a chamada foram reescritas em linguagem direta.
+- Implementação: `solution-close.tsx` e `solution-close.css` servem também para a próxima página. A página de produtos passa de 10 blocos para 6 seções.
 
 ## Decisões que agentes não podem tomar sozinhos
 

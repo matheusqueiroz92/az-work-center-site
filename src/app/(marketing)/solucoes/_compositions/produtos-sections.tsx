@@ -1,14 +1,10 @@
 import Image from "next/image";
 
-import { ContextualCta } from "@/components/internal/contextual-cta";
-import { FaqBlock } from "@/components/internal/faq-block";
-import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
-import { listRelatedSolutions } from "@/lib/solutions";
 import type { ProductNarrative, SolutionPage } from "@/types/content";
 
 import {
@@ -16,6 +12,7 @@ import {
   PrototypeScreen,
   SaasScreen,
 } from "./produtos-phase-screens";
+import { SolutionClose } from "./solution-close";
 
 import "@/styles/produtos-digitais.css";
 
@@ -25,31 +22,20 @@ const ancestors = [
 ] as const;
 
 export function ProdutosSections({ solution }: { solution: SolutionPage }) {
-  const related = listRelatedSolutions(solution.relatedSlugs);
   const narrative = solution.productNarrative;
+
+  if (!narrative) {
+    return null;
+  }
 
   return (
     <>
       <ProdutosHero solution={solution} />
-
-      {narrative ? <FirstVersion content={narrative.firstVersion} /> : null}
-      {narrative ? <ProductPhases content={narrative.phases} /> : null}
-      {narrative ? <ProductSituations content={narrative.situations} /> : null}
-      {narrative ? <AfterLaunch content={narrative.afterLaunch} /> : null}
-
-      <RelatedSolutions solutions={related} titleId="relacionadas-titulo" />
-      <FaqBlock
-        title="Perguntas frequentes"
-        items={solution.faqs}
-        idPrefix={`faq-${solution.slug}`}
-        titleId="faq-solucao-titulo"
-      />
-      <ContextualCta
-        title={solution.cta.title}
-        text={solution.cta.text}
-        action={solution.cta.action}
-        titleId="cta-solucao-titulo"
-      />
+      <FirstVersion content={narrative.firstVersion} />
+      <ProductPhases content={narrative.phases} />
+      <ProductSituations content={narrative.situations} />
+      <AfterLaunch content={narrative.afterLaunch} />
+      <SolutionClose solution={solution} content={narrative.close} />
     </>
   );
 }
