@@ -1,4 +1,5 @@
 import { AboutNarrative } from "@/app/(marketing)/sobre/_components/about-narrative";
+import { History } from "@/app/(marketing)/sobre/about-sections";
 import { SolutionHero } from "@/app/(marketing)/solucoes/_compositions/solution-hero";
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { Container } from "@/components/layout/container";
@@ -22,11 +23,12 @@ export default function AboutPage() {
       <SolutionHero
         solution={about}
         layers={about.heroArt}
-        nextHref="#origem"
+        nextHref="#historia"
         nextLabel="Conhecer a história"
         ancestors={ancestors}
       />
 
+      <History content={about.history} />
       <AboutNarrative />
 
       <Section

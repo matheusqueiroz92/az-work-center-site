@@ -69,7 +69,7 @@ describe("institutional pages", () => {
     const text = container.textContent ?? "";
 
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(getByText(about.sections[0]!.title)).toBeTruthy();
+    expect(getByText(about.history.title)).toBeTruthy();
     expect(text).toContain("abril de 2020");
     expect(text).toContain("Gildásio");
     expect(text).toContain("AZ News");
@@ -143,6 +143,17 @@ describe("institutional pages", () => {
     expect(hero?.textContent).toContain("Vitória da Conquista");
     expect(hero?.querySelectorAll("img[alt='']")).toHaveLength(2);
     expect(container.querySelector(next.getAttribute("href")!)).toBeTruthy();
+  });
+
+  it("conta a história em ordem, da origem até hoje", () => {
+    const { container } = render(<AboutPage />);
+    const items = [...container.querySelectorAll("#historia ol > li")];
+
+    expect(items).toHaveLength(about.history.moments.length);
+    about.history.moments.forEach((moment, index) => {
+      expect(items[index]?.textContent).toContain(moment.when);
+      expect(items[index]?.querySelector("h3")?.textContent).toBe(moment.title);
+    });
   });
 
   it("não repete a mesma ilustração em Como trabalhamos", () => {

@@ -13,41 +13,51 @@ export const about = {
     width: 1464,
     height: 1166,
   },
+  history: {
+    id: "historia",
+    eyebrow: "A história",
+    title: "De muitas frentes para um foco.",
+    text: "No começo, a empresa oferecia tudo o que a família sabia fazer. A prática mostrou que era melhor escolher.",
+    image: {
+      src: "/media/about/historia-cabos.webp",
+      width: 2172,
+      height: 614,
+    },
+    moments: [
+      {
+        when: "Abril de 2020",
+        title: "A família se junta",
+        text: "Cada um trouxe a própria experiência. A AZ Work Center abriu com muitos serviços ao mesmo tempo.",
+      },
+      {
+        when: "Pandemia",
+        title: "Os anos mais difíceis",
+        text: "Com pouco dinheiro e serviços demais, ficou difícil manter o foco, organizar o trabalho e explicar o que a empresa fazia.",
+      },
+      {
+        when: "Mudança",
+        title: "A escolha pela tecnologia",
+        text: "O trabalho passou a se concentrar em tecnologia e crescimento digital. Comunicação visual e pesquisas continuam de forma ocasional, sob consulta.",
+      },
+      {
+        when: "Hoje",
+        title: "Matheus e Lucas na condução",
+        text: "Os dois cuidam da empresa e dos projetos, do primeiro contato à entrega.",
+      },
+    ],
+    azNews: {
+      title: "Gildásio e o AZ News",
+      paragraphs: [
+        "Gildásio faz parte da origem e da formação da empresa. Hoje conduz o AZ News e não atua na operação tecnológica do dia a dia.",
+        "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria. Ele faz parte da história da empresa, mas não integra o portfólio de soluções tecnológicas apresentado neste site.",
+      ],
+    },
+  },
   sections: [
-    {
-      id: "origem",
-      title: "Origem familiar em abril de 2020",
-      text: "A AZ surgiu da união de competências de uma família empreendedora. Tecnologia e design, marketing e vendas, comunicação, pesquisa e experiência empresarial entraram no mesmo teto — com a ideia de progresso construído com proximidade.",
-    },
-    {
-      id: "pandemia",
-      title: "Pandemia, dificuldades e o aprendizado de foco",
-      text: "A pandemia, as limitações financeiras e a experiência prática mostraram que um portfólio amplo demais dificultava foco, operação e comunicação. Fazer de tudo ao mesmo tempo diluía o que a empresa sabia entregar bem.",
-    },
-    {
-      id: "evolucao",
-      title: "Evolução para tecnologia e crescimento",
-      text: "A nova fase concentra o trabalho público em tecnologia aplicada e crescimento digital. O restante da história continua existindo, mas deixa de competir com a oferta principal.",
-    },
-    {
-      id: "gildasio",
-      title: "Participação histórica de Gildásio",
-      text: "Gildásio faz parte da origem e da formação da empresa. Hoje conduz o AZ News e não atua na operação tecnológica do dia a dia.",
-    },
     {
       id: "regiao",
       title: "Vitória da Conquista e região",
       text: "O foco inicial é Vitória da Conquista e região, onde conhecemos de perto a realidade das empresas. Também avaliamos projetos de outras localidades quando o trabalho pode ser conduzido à distância com clareza e proximidade.",
-    },
-    {
-      id: "az-news",
-      title: "AZ News",
-      text: "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria. Ele faz parte da história da empresa, mas não integra o portfólio de soluções tecnológicas apresentado neste site.",
-    },
-    {
-      id: "outras-frentes",
-      title: "Comunicação visual e pesquisas",
-      text: "Comunicação visual e pesquisas continuam possíveis, porém de forma ocasional e sob consulta. Não entram na navegação principal nem no mesmo nível das soluções de tecnologia.",
     },
     {
       id: "principios",
