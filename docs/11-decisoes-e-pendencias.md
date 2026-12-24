@@ -1002,7 +1002,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — O que construímos em Web e vendas digitais
 
 - Data: 2026-12-24
-- Status: aprovada por Matheus em 2026-12-24; o exemplo da marcenaria será revisto
+- Status: aprovada por Matheus em 2026-12-24. O exemplo da marcenaria foi mantido por decisão dele
 - Contexto: capacidades, resultados e exemplos repetiam as mesmas ideias em três listas.
 - Decisão: uma seção escura com três formatos (site, página de campanha e loja), demonstrados por telas da mesma marcenaria fictícia. O texto da seção informa que a empresa é fictícia; nomes de móveis e preços são ilustrativos.
 - Implementação: Server Component, sem movimento. As telas são HTML decorativo com `aria-hidden`, sem elementos interativos. As fotos dos móveis são renders 3D próprios em `public/media/solutions/web-growth/demo/`.
