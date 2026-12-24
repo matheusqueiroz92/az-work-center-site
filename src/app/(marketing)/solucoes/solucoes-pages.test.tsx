@@ -840,8 +840,10 @@ describe("solutions routes", () => {
       }),
     });
     const { container, getByRole } = render(page);
-    const hero = container.querySelector("[data-automacao-hero]");
-    const visual = hero?.querySelector("[data-automacao-visual]");
+    const hero = container.querySelector(
+      '[data-solution-hero="automacao-inteligencia-artificial"]',
+    );
+    const visual = hero?.querySelector("[data-solution-hero-art]");
     const humanFlow = container.querySelector("#fluxo-automacao");
     const automationFit = container.querySelector("[data-automation-fit]");
     const applications = container.querySelector(
@@ -856,14 +858,6 @@ describe("solutions routes", () => {
       ),
       "utf8",
     );
-    const dialSource = readFileSync(
-      join(process.cwd(), "src/components/motion/automation-decision-dial.tsx"),
-      "utf8",
-    );
-    const globals = readFileSync(
-      join(process.cwd(), "src/styles/globals.css"),
-      "utf8",
-    );
 
     expect(hero?.getAttribute("data-surface")).toBe("dark");
     expect(
@@ -876,14 +870,12 @@ describe("solutions routes", () => {
       }),
     ).toBeTruthy();
     expect(hero?.textContent).not.toContain("—");
-    expect(visual?.getAttribute("aria-hidden")).toBe("true");
-    expect(visual?.querySelectorAll("[data-automacao-pulse]")).toHaveLength(4);
-    expect(visual?.querySelector("[data-automacao-node]")).toBeNull();
-    expect(visual?.querySelector("[data-automacao-sequence]")).toBeNull();
     expect(visual?.textContent?.trim()).toBe("");
-    expect(visual?.querySelector("img")?.getAttribute("src")).toContain(
-      "automation-flow-hero.png",
-    );
+    expect(
+      [...(visual?.querySelectorAll("img") ?? [])].map((image) =>
+        image.getAttribute("alt"),
+      ),
+    ).toEqual(["", ""]);
     expect(
       getByRole("link", { name: "Ver como funciona" }).getAttribute("href"),
     ).toBe("#fluxo-automacao");
@@ -898,17 +890,9 @@ describe("solutions routes", () => {
       humanFlow?.querySelectorAll("[data-human-flow-concepts] > div"),
     ).toHaveLength(3);
     expect(humanFlow?.querySelector("[data-human-flow-layout]")).toBeTruthy();
-    expect(
-      humanFlow?.querySelectorAll("[data-human-flow-click-icon]"),
-    ).toHaveLength(1);
-    expect(
-      humanFlow
-        ?.querySelector("[data-human-flow-click-icon]")
-        ?.getAttribute("aria-hidden"),
-    ).toBe("true");
     expect(humanFlow?.querySelector("ol")).toBeNull();
     expect(humanFlow?.querySelector("img")?.getAttribute("src")).toContain(
-      "human-validation-control-v2.png",
+      "validation.webp",
     );
     expect(humanFlow?.textContent).toContain("Uma pessoa valida");
     expect(humanFlow?.textContent).not.toContain("Aplicação real");
@@ -943,11 +927,8 @@ describe("solutions routes", () => {
       automationFit?.querySelector("[data-automation-fit-principle]"),
     ).toBeTruthy();
     expect(
-      automationFit?.querySelector("[data-automation-fit-dial] svg"),
-    ).toBeTruthy();
-    expect(
       automationFit
-        ?.querySelector("[data-automation-fit-dial]")
+        ?.querySelector("[data-automation-fit-art]")
         ?.getAttribute("aria-hidden"),
     ).toBe("true");
     expect(
@@ -957,25 +938,6 @@ describe("solutions routes", () => {
     expect(automationFit?.querySelector("[class*='divide-y']")).toBeNull();
     expect(source).not.toContain('"use client"');
     expect(source).not.toContain('from "motion');
-    expect(globals).toContain("@keyframes automacao-flow-input");
-    expect(globals).toContain("@keyframes automacao-flow-core");
-    expect(globals).toContain("@keyframes automacao-flow-output");
-    expect(globals).not.toContain("@keyframes automation-dial-balance");
-    expect(dialSource).toContain('"use client"');
-    expect(dialSource).toContain('from "motion/react"');
-    expect(dialSource).toContain('from "motion/react-m"');
-    expect(dialSource).toContain("useInView");
-    expect(dialSource).toContain("useReducedMotion");
-    expect(dialSource).toContain("once: true");
-    expect(dialSource).toContain("rotate: [0, -40, 42, -26, 18, -8, 0]");
-    expect(dialSource).toContain("durationExplanatorySeconds");
-    expect(dialSource).toContain("easeInOut");
-    expect(dialSource).not.toMatch(
-      /gsap|three|setInterval|requestAnimationFrame/,
-    );
-    expect(globals).toMatch(
-      /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\[data-automacao-pulse\]/,
-    );
     expect(
       getByRole("heading", {
         level: 2,
@@ -1009,10 +971,8 @@ describe("solutions routes", () => {
     expect(
       proof?.querySelectorAll("[data-automation-proof-chapter]"),
     ).toHaveLength(3);
-    expect(proof?.querySelector("[data-demand-product]")).toBeTruthy();
-    expect(
-      proof?.querySelectorAll("[data-demand-product-flow] li"),
-    ).toHaveLength(4);
+    expect(proof?.querySelector("[data-demand-screen]")).toBeTruthy();
+    expect(proof?.querySelectorAll("[data-demand-steps] li")).toHaveLength(4);
     expect(proof?.textContent).toContain("WhatsApp");
     expect(proof?.textContent).toContain("A revisão continua humana");
     expect(proof?.textContent).not.toMatch(/Rebouças|Bulhões|em produção/i);

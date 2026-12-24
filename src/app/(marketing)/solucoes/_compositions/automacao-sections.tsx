@@ -4,17 +4,21 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { AccordionList } from "@/components/ui/accordion";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import { TextLink } from "@/components/ui/text-link";
-import { AutomationDecisionDial } from "@/components/motion/automation-decision-dial";
 import { listRelatedSolutions } from "@/lib/solutions";
 import type { AutomationNarrative, SolutionPage } from "@/types/content";
 
-const ancestors = [
-  { label: "Início", href: "/" },
-  { label: "Soluções", href: "/solucoes" },
-] as const;
+import { SolutionHero } from "./solution-hero";
+
+import "@/styles/automacao.css";
+
+const heroLayers = {
+  base: "/media/solutions/automacao-inteligencia-artificial/hero-base.webp",
+  piece: "/media/solutions/automacao-inteligencia-artificial/hero-gate.webp",
+  width: 1392,
+  height: 974,
+} as const;
 
 export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
   const narrative = solution.automationNarrative;
@@ -25,7 +29,11 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
 
   return (
     <>
-      <AutomationHero solution={solution} />
+      <SolutionHero
+        solution={solution}
+        layers={heroLayers}
+        nextHref="#fluxo-automacao"
+      />
 
       <Section
         id="fluxo-automacao"
@@ -41,6 +49,7 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
                 as="h2"
                 size="h2"
                 maxWidth="editorial"
+                eyebrow="Revisão humana"
                 title="O fluxo só fecha com validação humana"
               />
               <p className="text-body-lg text-muted-foreground max-w-content">
@@ -52,12 +61,12 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
 
             <div data-human-flow-art="" aria-hidden="true">
               <Image
-                src="/media/solutions/automacao-inteligencia-artificial/human-validation-control-v2.png"
+                src="/media/solutions/automacao-inteligencia-artificial/validation.webp"
                 alt=""
-                width={1448}
-                height={1086}
+                width={1388}
+                height={710}
                 loading="lazy"
-                sizes="(min-width: 80rem) 72rem, 100vw"
+                sizes="(min-width: 80rem) 42rem, (min-width: 52rem) 55vw, 92vw"
               />
             </div>
           </div>
@@ -70,11 +79,8 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
                 que falta.
               </p>
             </div>
-            <div data-human-flow-checkpoint="">
-              <h3>
-                <ClickButtonIcon />
-                <span>Uma pessoa valida</span>
-              </h3>
+            <div>
+              <h3>Uma pessoa valida</h3>
               <p>
                 Confere risco, prazo e exceções antes de aprovar ou pedir
                 ajuste.
@@ -96,17 +102,6 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
       <AutomationProof narrative={narrative} />
       <AutomationClose solution={solution} narrative={narrative} />
     </>
-  );
-}
-
-function ClickButtonIcon() {
-  return (
-    <span data-human-flow-click-icon="" aria-hidden="true">
-      <svg viewBox="0 0 24 24" focusable="false">
-        <path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 1 0-5 0Z" />
-        <path d="m18.84 15.87-4.54-2.26a1.4 1.4 0 0 0-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v11.67l-3.43-.72a1.4 1.4 0 0 0-1.3.36L4 20.1l4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.21v-1.5c0-.62-.38-1.16-.96-1.4Z" />
-      </svg>
-    </span>
   );
 }
 
@@ -211,27 +206,48 @@ function AutomationProductView({
   flow: AutomationNarrative["proof"]["flow"];
 }) {
   return (
-    <div data-demand-product="" aria-hidden="true">
-      <div data-demand-product-bar="">
-        <span>Robô de demandas</span>
-        <span>Fluxo assistido</span>
+    <div data-demand-screen="" aria-hidden="true">
+      <div data-demand-bar="">
+        <strong>Robô de demandas</strong>
+        <span>Demanda de exemplo</span>
       </div>
-      <div data-demand-product-body="">
-        <p data-demand-product-label="">Demanda em acompanhamento</p>
-        <p data-demand-product-title="">
-          Informação organizada antes da análise
-        </p>
-        <ol data-demand-product-flow="">
+      <div data-demand-body="">
+        <ol data-demand-steps="">
           {flow.map((step, index) => (
-            <li key={step} data-demand-product-step={index + 1}>
-              <span />
-              <p>{step}</p>
+            <li
+              key={step}
+              data-current={index === flow.length - 1 ? "" : undefined}
+            >
+              {step}
             </li>
           ))}
         </ol>
-        <div data-demand-product-foot="">
-          <span>Validação humana obrigatória</span>
-          <span>Histórico preservado</span>
+        <div data-demand-draft="">
+          <p data-demand-title="">Minuta para conferir</p>
+          <dl>
+            <div>
+              <dt>Solicitante</dt>
+              <dd>Identificado</dd>
+            </div>
+            <div>
+              <dt>Documentos</dt>
+              <dd>3 recebidos</dd>
+            </div>
+            <div data-missing="">
+              <dt>Prazo</dt>
+              <dd>Falta confirmar</dd>
+            </div>
+          </dl>
+          <div data-demand-lines="">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+          <div data-demand-actions="">
+            <span>Pedir ajuste</span>
+            <span>Aprovar minuta</span>
+          </div>
         </div>
       </div>
     </div>
@@ -340,16 +356,14 @@ function AutomationFitSection({ solution }: { solution: SolutionPage }) {
     >
       <Container>
         <div data-automation-fit-intro="">
-          <div>
-            <p data-automation-fit-eyebrow="">{fit.eyebrow}</p>
-            <SectionHeading
-              id="automacao-fit-titulo"
-              as="h2"
-              size="h2"
-              maxWidth="editorial"
-              title={fit.title}
-            />
-          </div>
+          <SectionHeading
+            id="automacao-fit-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={fit.eyebrow}
+            title={fit.title}
+          />
           <p data-automation-fit-lead="">{fit.text}</p>
         </div>
 
@@ -366,7 +380,16 @@ function AutomationFitSection({ solution }: { solution: SolutionPage }) {
             </div>
           </div>
 
-          <AutomationDecisionDial />
+          <div data-automation-fit-art="" aria-hidden="true">
+            <Image
+              src="/media/solutions/automacao-inteligencia-artificial/decision.webp"
+              alt=""
+              width={1214}
+              height={724}
+              loading="lazy"
+              sizes="(min-width: 80rem) 40rem, (min-width: 52rem) 52vw, 92vw"
+            />
+          </div>
         </div>
 
         <div data-automation-fit-band="">
@@ -381,67 +404,5 @@ function AutomationFitSection({ solution }: { solution: SolutionPage }) {
         </div>
       </Container>
     </Section>
-  );
-}
-
-function AutomationHero({ solution }: { solution: SolutionPage }) {
-  return (
-    <Section
-      as="header"
-      data-automacao-hero=""
-      surface="dark"
-      spacing="default"
-      aria-labelledby="solucao-titulo"
-    >
-      <Container data-automacao-frame="" className="@container">
-        <div data-automacao-hero-layout="">
-          <div data-automacao-hero-copy="">
-            <Breadcrumb
-              items={ancestors}
-              current={solution.title}
-              className="max-w-full"
-            />
-            <SectionHeading
-              id="solucao-titulo"
-              as="h1"
-              size="display-md"
-              maxWidth="none"
-              eyebrow="Automação e IA aplicada"
-              title={solution.intro.headline}
-              description={solution.intro.text}
-            />
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/contato" size="lg">
-                Solicitar diagnóstico
-              </ButtonLink>
-              <ButtonLink href="#fluxo-automacao" variant="secondary" size="lg">
-                Ver como funciona
-              </ButtonLink>
-            </div>
-          </div>
-          <AutomationHeroVisual />
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function AutomationHeroVisual() {
-  return (
-    <div data-automacao-visual="" aria-hidden="true">
-      <Image
-        src="/media/solutions/automacao-inteligencia-artificial/automation-flow-hero.png"
-        alt=""
-        width={1983}
-        height={793}
-        priority
-        fetchPriority="high"
-        sizes="(min-width: 80rem) 36rem, (min-width: 54rem) 42vw, 92vw"
-      />
-      <span data-automacao-pulse="input-upper" />
-      <span data-automacao-pulse="input-lower" />
-      <span data-automacao-pulse="core" />
-      <span data-automacao-pulse="output" />
-    </div>
   );
 }

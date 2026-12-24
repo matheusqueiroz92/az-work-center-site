@@ -1,0 +1,166 @@
+/* Mídias de /solucoes/automacao-inteligencia-artificial, no padrão das páginas
+   de solução. O restante da composição continua em globals.css. */
+
+/* O portal vermelho desce sobre a esteira uma vez. */
+[data-solution-hero="automacao-inteligencia-artificial"] {
+  --hero-piece-from: translate3d(0, -9%, 0);
+}
+
+[data-human-flow-art],
+[data-automation-fit-art] {
+  min-width: 0;
+}
+
+[data-human-flow-art] img,
+[data-automation-fit-art] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-human-flow-concepts] h3 {
+  font-size: var(--type-h3);
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-human-flow-concepts] > * {
+  padding-right: 1.25rem;
+}
+
+/* Tela de demonstração do Robô de demandas. */
+[data-demand-screen] {
+  container-name: demand;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--az-paper-50);
+  color: var(--az-carbon-900);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+[data-demand-bar] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid #c8c5bf;
+}
+
+[data-demand-bar] strong {
+  font-size: 1rem;
+}
+
+[data-demand-bar] span,
+[data-demand-draft] dt {
+  color: #535861;
+}
+
+[data-demand-steps] {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 1rem;
+  background: #e7e3dc;
+}
+
+[data-demand-steps] li {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-xs);
+}
+
+[data-demand-steps] [data-current] {
+  background: var(--az-carbon-900);
+  color: var(--az-paper-50);
+  font-weight: 600;
+}
+
+[data-demand-draft] {
+  display: grid;
+  gap: 1.35rem;
+  align-content: start;
+  padding: 1.5rem 1.35rem;
+}
+
+[data-demand-title] {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-demand-draft] dl > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-block: 0.65rem;
+  border-top: 1px solid #c8c5bf;
+}
+
+[data-demand-draft] dd {
+  font-weight: 600;
+}
+
+[data-demand-draft] [data-missing] dd {
+  color: var(--az-red-700);
+}
+
+[data-demand-lines] {
+  display: grid;
+  gap: 0.6rem;
+}
+
+[data-demand-lines] span {
+  height: 0.5rem;
+  background: #d9d5cd;
+}
+
+[data-demand-lines] span:nth-child(2) {
+  width: 92%;
+}
+
+[data-demand-lines] span:nth-child(4) {
+  width: 58%;
+}
+
+[data-demand-actions] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+[data-demand-actions] span {
+  padding: 0.8rem 0.5rem;
+  border: 1px solid var(--az-carbon-900);
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}
+
+[data-demand-actions] span:last-child {
+  border-color: var(--az-red-600);
+  background: var(--az-red-600);
+  color: var(--az-chalk-0);
+}
+
+@container demand (min-width: 32rem) {
+  [data-demand-body] {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+
+@container automacao (min-width: 52rem) {
+  [data-demand-screen] {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+}
+
+@media (min-width: 52rem) {
+  [data-human-flow-art] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

@@ -1039,6 +1039,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Implementação: o conteúdo vive em `src/content/portfolio.ts`. Itens com `published: false` são espaços reservados e só aparecem com `PORTFOLIO_PREVIEW=1`. Sem essa variável, a seção da página Web não é exibida até existir projeto publicado.
 - Pendência: `/projetos` ainda não entra no menu nem no rodapé, até haver um conjunto mínimo de projetos.
 
+### Registro — Novas mídias em Automação e IA aplicada
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: Matheus apontou que as mídias não seguiam as páginas novas. A abertura era horizontal e deixava espaço vazio.
+- Decisão: ilustrações 3D no mesmo material das páginas de Produtos e Web. Abertura: esteira em circuito com portal vermelho. Revisão humana: documento, botão e aprovação, sem foto. Decisão: a trilha segue e o caso diferente vai para a plataforma ao lado. O Robô de demandas ganha uma tela clara de demonstração, com dados de exemplo.
+- Implementação: a página passa a usar `SolutionHero`. Saem os pulsos contínuos, o mostrador animado (`automation-decision-dial.tsx`) e o CSS sem uso em `globals.css`. O CSS novo fica em `src/styles/automacao.css`.
+
 ## Decisões que agentes não podem tomar sozinhos
 
 - renomear a empresa;
