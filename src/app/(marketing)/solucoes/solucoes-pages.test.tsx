@@ -436,6 +436,7 @@ describe("solutions routes", () => {
           "sistemas-sob-medida",
           "automacao-inteligencia-artificial",
           "produtos-digitais-mvp",
+          "web-growth",
         ].includes(solution.slug),
       );
       expect(
@@ -635,9 +636,9 @@ describe("solutions routes", () => {
       params: Promise.resolve({ slug: "produtos-digitais-mvp" }),
     });
     const { container, getAllByRole } = render(page);
-    const hero = container.querySelector("[data-produtos-hero]");
+    const hero = container.querySelector("[data-solution-hero]");
     const images = [
-      ...(hero?.querySelectorAll("[data-produtos-hero-art] img") ?? []),
+      ...(hero?.querySelectorAll("[data-solution-hero-art] img") ?? []),
     ];
     const anchor = hero?.querySelector('a[href^="#"]')?.getAttribute("href");
 
@@ -748,6 +749,23 @@ describe("solutions routes", () => {
     expect(
       container.querySelectorAll("section[data-surface], header[data-surface]"),
     ).toHaveLength(6);
+  });
+
+  it("abre web e vendas com o caminho da visita", async () => {
+    const page = await SolutionPage({
+      params: Promise.resolve({ slug: "web-growth" }),
+    });
+    const { container, getAllByRole } = render(page);
+    const hero = container.querySelector('[data-solution-hero="web-growth"]');
+    const anchor = hero?.querySelector('a[href^="#"]')?.getAttribute("href");
+
+    expect(hero?.getAttribute("data-surface")).toBe("dark");
+    expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(hero?.querySelector('a[href="/contato"]')).not.toBeNull();
+    expect(container.querySelector(anchor ?? "#ausente")).not.toBeNull();
+    expect(hero?.querySelectorAll("[data-solution-hero-art] img")).toHaveLength(
+      2,
+    );
   });
 
   it("apresenta automação e IA com um fluxo assistido no topo", async () => {

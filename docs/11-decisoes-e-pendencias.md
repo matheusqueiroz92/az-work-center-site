@@ -977,10 +977,19 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Fechamento de Produtos digitais e SaaS
 
 - Data: 2026-12-24
-- Status: em avaliação por Matheus
+- Status: aprovada por Matheus em 2026-12-24
 - Contexto: soluções relacionadas, perguntas e chamada ocupavam três blocos separados, com termos como “recorte”.
 - Decisão: um fechamento único, igual ao de Automação e IA aplicada. As respostas e a chamada foram reescritas em linguagem direta.
 - Implementação: `solution-close.tsx` e `solution-close.css` servem também para a próxima página. A página de produtos passa de 10 blocos para 6 seções.
+
+### Registro — Abertura de Web e vendas digitais
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: a abertura era genérica, listava nove serviços em uma frase e começava pelo que a empresa não faz.
+- Decisão: título sobre o que o site pode trazer e ilustração 3D com três janelas de navegador em sequência. Os blocos são as visitas, e o bloco vermelho é o contato, pedido ou venda que sai do caminho.
+- Movimento: o bloco vermelho sai da última janela uma única vez ao carregar. Com redução de movimento, ele já aparece no lugar.
+- Implementação: a abertura virou `solution-hero.tsx`, compartilhada com Produtos digitais e SaaS, com as regras comuns em `solution-base.css`.
 
 ## Decisões que agentes não podem tomar sozinhos
 

@@ -3,8 +3,6 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { ButtonLink } from "@/components/ui/button-link";
 import type { ProductNarrative, SolutionPage } from "@/types/content";
 
 import {
@@ -13,13 +11,9 @@ import {
   SaasScreen,
 } from "./produtos-phase-screens";
 import { SolutionClose } from "./solution-close";
+import { SolutionHero } from "./solution-hero";
 
 import "@/styles/produtos-digitais.css";
-
-const ancestors = [
-  { label: "Início", href: "/" },
-  { label: "Soluções", href: "/solucoes" },
-] as const;
 
 export function ProdutosSections({ solution }: { solution: SolutionPage }) {
   const narrative = solution.productNarrative;
@@ -30,7 +24,11 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
 
   return (
     <>
-      <ProdutosHero solution={solution} />
+      <SolutionHero
+        solution={solution}
+        layers={heroLayers}
+        nextHref="#primeira-versao"
+      />
       <FirstVersion content={narrative.firstVersion} />
       <ProductPhases content={narrative.phases} />
       <ProductSituations content={narrative.situations} />
@@ -40,70 +38,12 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
   );
 }
 
-const heroArt = { width: 1680, height: 1344 } as const;
-const heroArtSizes = "(min-width: 80rem) 38rem, (min-width: 54rem) 46vw, 92vw";
-
-function ProdutosHero({ solution }: { solution: SolutionPage }) {
-  return (
-    <Section
-      as="header"
-      data-produtos-hero=""
-      surface="dark"
-      spacing="default"
-      aria-labelledby="solucao-titulo"
-    >
-      <Container data-produtos-frame="">
-        <div data-produtos-hero-layout="">
-          <div data-produtos-hero-copy="">
-            <Breadcrumb
-              items={ancestors}
-              current={solution.title}
-              className="max-w-full"
-            />
-            <SectionHeading
-              id="solucao-titulo"
-              as="h1"
-              size="display-md"
-              maxWidth="none"
-              eyebrow={solution.title}
-              title={solution.intro.headline}
-              description={solution.intro.text}
-            />
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/contato" size="lg">
-                Solicitar diagnóstico
-              </ButtonLink>
-              <ButtonLink href="#primeira-versao" variant="secondary" size="lg">
-                Ver como funciona
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div data-produtos-hero-figure="">
-            <div data-produtos-hero-art="">
-              <Image
-                src="/media/solutions/produtos-digitais-mvp/product-base.webp"
-                alt=""
-                {...heroArt}
-                priority
-                fetchPriority="high"
-                sizes={heroArtSizes}
-              />
-              <Image
-                data-produtos-hero-piece=""
-                src="/media/solutions/produtos-digitais-mvp/product-first-version.webp"
-                alt=""
-                {...heroArt}
-                priority
-                sizes={heroArtSizes}
-              />
-            </div>
-          </div>
-        </div>
-      </Container>
-    </Section>
-  );
-}
+const heroLayers = {
+  base: "/media/solutions/produtos-digitais-mvp/product-base.webp",
+  piece: "/media/solutions/produtos-digitais-mvp/product-first-version.webp",
+  width: 1680,
+  height: 1344,
+} as const;
 
 function FirstVersion({
   content,
@@ -139,8 +79,8 @@ function FirstVersion({
       aria-labelledby="primeira-versao-titulo"
       data-first-version=""
     >
-      <Container data-produtos-frame="">
-        <div data-produtos-intro="">
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
             id="primeira-versao-titulo"
             as="h2"
@@ -198,8 +138,8 @@ function ProductPhases({ content }: { content: ProductNarrative["phases"] }) {
       aria-labelledby="etapas-produto-titulo"
       data-product-phases=""
     >
-      <Container data-produtos-frame="">
-        <div data-produtos-intro="">
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
             id="etapas-produto-titulo"
             as="h2"
@@ -251,8 +191,8 @@ function ProductSituations({
       aria-labelledby="situacoes-titulo"
       data-product-situations=""
     >
-      <Container data-produtos-frame="">
-        <div data-produtos-intro="">
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
             id="situacoes-titulo"
             as="h2"
@@ -310,7 +250,7 @@ function AfterLaunch({
       aria-labelledby="depois-lancamento-titulo"
       data-after-launch=""
     >
-      <Container data-produtos-frame="">
+      <Container data-solution-frame="">
         <div data-after-launch-layout="">
           <div data-after-launch-art="">
             <Image

@@ -1,0 +1,95 @@
+/* Base das páginas de solução novas: moldura, abertura e cabeçalho de seção.
+   Arquivo próprio para não disputar globals.css com as outras páginas. */
+
+[data-solution-frame] {
+  container-name: solution;
+  container-type: inline-size;
+}
+
+[data-solution-hero-layout] {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+[data-solution-hero-copy] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.4rem, 2.25vw, 2rem);
+}
+
+[data-solution-hero-copy] h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 10vw, 4.4rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+[data-solution-hero-copy] [class*="text-lead"] {
+  max-width: 36rem;
+}
+
+[data-solution-hero-art] {
+  position: relative;
+  width: min(100%, 38rem);
+  min-width: 0;
+}
+
+[data-solution-hero-art] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A peça vermelha encaixa uma vez, na direção que cada página define. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-solution-hero-piece] {
+    animation: solution-hero-piece var(--duration-narrative)
+      var(--ease-emphasized) var(--duration-slow) backwards;
+  }
+}
+
+@keyframes solution-hero-piece {
+  from {
+    opacity: 0;
+    transform: var(--hero-piece-from, translate3d(-5%, -6.25%, 0));
+  }
+}
+
+[data-solution-intro] {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+@container solution (min-width: 54rem) {
+  [data-solution-hero-layout] {
+    grid-template-columns: minmax(0, 1fr) minmax(27rem, 1fr);
+  }
+
+  [data-solution-hero-copy] h1 {
+    font-size: clamp(3.35rem, 4.15cqi, 4rem);
+  }
+
+  [data-solution-hero-art] {
+    justify-self: end;
+  }
+
+  [data-solution-intro] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: 3rem 5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  body:has([data-header-overlay]) [data-solution-hero] {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    padding-top: calc(var(--header-height) + clamp(3rem, 6svh, 5rem));
+    padding-bottom: clamp(4rem, 8svh, 6.5rem);
+  }
+}

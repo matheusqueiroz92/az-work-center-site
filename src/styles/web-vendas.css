@@ -1,0 +1,6 @@
+/* Composição de /solucoes/web-growth. */
+
+/* O bloco vermelho sai da última janela, no sentido do caminho. */
+[data-solution-hero="web-growth"] {
+  --hero-piece-from: translate3d(-7%, -5%, 0);
+}

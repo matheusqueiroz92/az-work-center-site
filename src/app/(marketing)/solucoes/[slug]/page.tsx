@@ -57,6 +57,7 @@ export default async function SolutionPage({
     "sistemas-sob-medida",
     "automacao-inteligencia-artificial",
     "produtos-digitais-mvp",
+    "web-growth",
   ].includes(solution.slug);
 
   return (

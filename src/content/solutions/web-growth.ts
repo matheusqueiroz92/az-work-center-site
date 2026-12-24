@@ -19,8 +19,8 @@ export const webGrowth = {
     ],
   },
   intro: {
-    headline: "Presença digital ligada ao negócio — não tráfego solto.",
-    text: "Cuidamos de sites, landing pages, e-commerce, SEO técnico, performance, analytics, eventos, tráfego pago e conversão. Não vendemos tráfego isolado quando falta estrutura para converter e medir. Também não prometemos vendas.",
+    headline: "Seu site pode trazer contatos, pedidos e vendas.",
+    text: "Criamos sites, páginas de campanha e lojas virtuais com um caminho claro para quem visita, e medimos o que acontece em cada etapa.",
   },
   symptoms: [
     {

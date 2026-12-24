@@ -1,7 +1,6 @@
 import { ContextualCta } from "@/components/internal/contextual-cta";
 import { EditorialList } from "@/components/internal/editorial-list";
 import { FaqBlock } from "@/components/internal/faq-block";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
 import { RelatedSolutions } from "@/components/internal/related-solutions";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -9,10 +8,16 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { listRelatedSolutions } from "@/lib/solutions";
 import type { SolutionPage } from "@/types/content";
 
-const ancestors = [
-  { label: "Início", href: "/" },
-  { label: "Soluções", href: "/solucoes" },
-] as const;
+import { SolutionHero } from "./solution-hero";
+
+import "@/styles/web-vendas.css";
+
+const heroLayers = {
+  base: "/media/solutions/web-growth/hero-base.webp",
+  piece: "/media/solutions/web-growth/hero-conversion.webp",
+  width: 1532,
+  height: 960,
+} as const;
 
 const bands = [
   {
@@ -37,18 +42,16 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
 
   return (
     <>
-      <InternalPageIntro
-        eyebrow="Web e vendas digitais"
-        title={solution.intro.headline}
-        description={solution.intro.text}
-        current={solution.title}
-        ancestors={ancestors}
-        titleId="solucao-titulo"
+      <SolutionHero
+        solution={solution}
+        layers={heroLayers}
+        nextHref="#caminho-da-visita"
       />
 
       {bands.map((band, index) => (
         <Section
           key={band.title}
+          id={index === 0 ? "caminho-da-visita" : undefined}
           surface={band.surface}
           spacing="compact"
           aria-labelledby={`faixa-${index}-titulo`}
