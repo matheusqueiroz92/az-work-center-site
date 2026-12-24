@@ -47,8 +47,7 @@ export type SolutionNarrative = {
     label: string;
     href: `#${string}`;
   };
-  heroStages: readonly [string, string, string];
-  heroImage: SolutionImage;
+  heroArt: { base: string; piece: string; width: number; height: number };
   operation: {
     eyebrow: string;
     title: string;
@@ -74,7 +73,6 @@ export type SolutionNarrative = {
   method: {
     eyebrow: string;
     image: SolutionImage;
-    centerLabel: string;
   };
   technology: {
     eyebrow: string;

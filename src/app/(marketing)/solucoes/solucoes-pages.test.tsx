@@ -1224,30 +1224,23 @@ describe("solutions routes", () => {
     });
     expect(pageSource).toContain("dynamicParams = false");
     const images = [...container.querySelectorAll("img")];
-    expect(images).toHaveLength(7);
-    expect(images[0]?.getAttribute("alt")).toBe("");
-    expect(images[1]?.getAttribute("alt")).toBe("");
-    expect(images[0]?.getAttribute("src")).toContain(
-      "system-orchestration-hero.png",
-    );
-    expect(images[1]?.getAttribute("src")).toContain(
-      "fragmented-to-connected-editorial-v2.png",
-    );
-    expect(images[0]?.getAttribute("width")).toBe("1672");
-    expect(images[0]?.getAttribute("height")).toBe("941");
-    expect(images[1]?.getAttribute("width")).toBe("1696");
-    expect(images[1]?.getAttribute("height")).toBe("607");
-    expect(images[6]?.getAttribute("src")).toContain(
-      "continuous-product-cycle.png",
-    );
-    expect(images[6]?.getAttribute("width")).toBe("1024");
-    expect(images[6]?.getAttribute("height")).toBe("1024");
+    expect(images).toHaveLength(8);
+    for (const [index, file] of [
+      [0, "hero-base.webp"],
+      [1, "hero-core.webp"],
+      [2, "operation.webp"],
+      [6, "access.webp"],
+      [7, "cycle.webp"],
+    ] as const) {
+      expect(images[index]?.getAttribute("alt")).toBe("");
+      expect(images[index]?.getAttribute("src")).toContain(file);
+    }
     expect(images[0]?.getAttribute("loading")).not.toBe("lazy");
     expect(
       images[0]?.getAttribute("fetchpriority") ??
         (images[0] as HTMLImageElement | undefined)?.fetchPriority,
     ).toBe("high");
-    for (const image of images.slice(1)) {
+    for (const image of images.slice(2)) {
       expect(image.getAttribute("loading")).toBe("lazy");
       expect(
         image.getAttribute("fetchpriority") ??
@@ -1262,10 +1255,10 @@ describe("solutions routes", () => {
       "Conversa no WhatsApp em que o cliente consulta o status e o saldo de uma ordem de serviço.",
       "",
     ]);
-    expect(project?.querySelector("[data-access-core-name]")?.textContent).toBe(
+    expect(project?.querySelector("[data-access-core] h4")?.textContent).toBe(
       "ERP Óticas Queiroz",
     );
-    expect(project?.innerHTML).toContain("operational-shared-core-v3.png");
+    expect(project?.innerHTML).toContain("access.webp");
     expect(project?.innerHTML).toContain("erp-dashboard-sanitized.png");
     expect(project?.innerHTML).toContain("erp-order-detail-sanitized.png");
     expect(project?.innerHTML).toContain("whatsapp-order-status.jpeg");
@@ -1277,20 +1270,12 @@ describe("solutions routes", () => {
     expect(project?.textContent).toContain(
       "O cliente consulta status e débitos pelo WhatsApp",
     );
-    for (const stage of narrative.heroStages) {
-      expect(container.textContent).toContain(stage);
-    }
-    expect(container.querySelectorAll("[data-pulse='input']")).toHaveLength(7);
-    expect(container.querySelectorAll("[data-pulse='output']")).toHaveLength(3);
-    expect(container.querySelector("[data-pulse='core']")).toBeTruthy();
+    expect(
+      container.querySelectorAll("[data-solution-hero-art] img"),
+    ).toHaveLength(2);
+    expect(container.querySelector("[data-pulse]")).toBeNull();
     expect(container.querySelector("[data-diagram]")).toBeNull();
     expect(container.querySelector("[data-method-number]")).toBeNull();
-    expect(
-      container
-        .querySelector("[data-method-cycle-center]")
-        ?.textContent?.replace(/\s+/g, " ")
-        .trim(),
-    ).toBe("Produto em uso");
     const closeColumns = container.querySelector(
       "[data-sistemas-block='fechamento'] .grid",
     );

@@ -1047,6 +1047,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Decisão: ilustrações 3D no mesmo material das páginas de Produtos e Web. Abertura: esteira em circuito com portal vermelho. Revisão humana: documento, botão e aprovação, sem foto. Decisão: a trilha segue e o caso diferente vai para a plataforma ao lado. O Robô de demandas ganha uma tela clara de demonstração, com dados de exemplo.
 - Implementação: a página passa a usar `SolutionHero`. Saem os pulsos contínuos, o mostrador animado (`automation-decision-dial.tsx`) e o CSS sem uso em `globals.css`. O CSS novo fica em `src/styles/automacao.css`.
 
+### Registro — Novas mídias em Sistemas sob medida
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus
+- Contexto: Matheus apontou que algumas mídias não seguiam o padrão das páginas novas.
+- Decisão: ilustrações 3D no mesmo material das outras páginas. Abertura: quatro módulos travados por um núcleo vermelho, sem a legenda com setas. Operação: itens soltos, o mesmo núcleo da abertura e as informações em ordem. Acessos: uma base com o nome da loja e três pilhas de alturas diferentes, na ordem Administração, Equipe e Clientes. Ciclo: quatro trechos encadeados, com as cores das marcas da lista. Os prints das Óticas Queiroz continuam.
+- Implementação: saem os pulsos contínuos e o CSS sem uso em `globals.css`. O CSS novo fica em `src/styles/sistemas.css`. A abertura usa as camadas de `solution-base.css`.
+
 ## Decisões que agentes não podem tomar sozinhos
 
 - renomear a empresa;

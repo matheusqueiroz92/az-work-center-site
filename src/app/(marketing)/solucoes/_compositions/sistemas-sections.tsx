@@ -17,8 +17,10 @@ import type {
   SolutionPage,
 } from "@/types/content";
 
-const heroInputPulses = Array.from({ length: 7 }, (_, index) => index);
-const heroOutputPulses = Array.from({ length: 3 }, (_, index) => index);
+import "@/styles/solution-base.css";
+import "@/styles/sistemas.css";
+
+const heroArtSizes = "(min-width: 80rem) 38rem, (min-width: 54rem) 46vw, 92vw";
 
 export function SistemasSections({ solution }: { solution: SolutionPage }) {
   const narrative = solution.narrative;
@@ -46,6 +48,8 @@ function HeroBlock({
   solution: SolutionPage;
   narrative: SolutionNarrative;
 }) {
+  const art = narrative.heroArt;
+
   return (
     <Section
       data-sistemas-block="hero"
@@ -85,39 +89,28 @@ function HeroBlock({
               </ButtonLink>
             </div>
           </div>
-          <div data-hero-visual="" className="min-w-0">
-            <div data-hero-art="">
-              <ConceptImage
-                image={narrative.heroImage}
-                sizes="(min-width: 80rem) 40rem, (min-width: 64rem) 46vw, 100vw"
-                priority
-              />
-              <div data-hero-pulses="" aria-hidden="true">
-                {heroInputPulses.map((index) => (
-                  <span key={`input-${index}`} data-pulse="input" />
-                ))}
-                <span data-pulse="core" />
-                {heroOutputPulses.map((index) => (
-                  <span key={`output-${index}`} data-pulse="output" />
-                ))}
-              </div>
-            </div>
-            <p
-              data-hero-flow=""
-              className="text-small"
-              aria-label={narrative.heroStages.join(" para ")}
-            >
-              {narrative.heroStages.map((stage, index) => (
-                <span key={stage}>
-                  <span data-flow-stage={index + 1}>{stage}</span>
-                  {index < narrative.heroStages.length - 1 ? (
-                    <span data-flow-arrow="" aria-hidden="true">
-                      →
-                    </span>
-                  ) : null}
-                </span>
-              ))}
-            </p>
+          <div
+            data-solution-hero-art=""
+            style={{ aspectRatio: `${art.width} / ${art.height}` }}
+          >
+            <Image
+              src={art.base}
+              alt=""
+              width={art.width}
+              height={art.height}
+              sizes={heroArtSizes}
+              priority
+              fetchPriority="high"
+            />
+            <Image
+              data-solution-hero-piece=""
+              src={art.piece}
+              alt=""
+              width={art.width}
+              height={art.height}
+              sizes={heroArtSizes}
+              priority
+            />
           </div>
         </div>
       </Container>
@@ -268,13 +261,7 @@ function ProjectProof({ narrative }: { narrative: SolutionNarrative }) {
                   loading="lazy"
                   className="h-auto w-full"
                 />
-                <h4 data-access-core-name="">
-                  <span data-access-core-acronym="">ERP</span>{" "}
-                  <span data-access-core-brand="">
-                    Óticas
-                    <br /> Queiroz
-                  </span>
-                </h4>
+                <h4 className="sr-only">{proof.accessCore.title}</h4>
               </div>
             </article>
             <div data-proof-roles="">
@@ -424,14 +411,8 @@ function MethodBlock({
           <div data-method-cycle="" className="min-w-0">
             <ConceptImage
               image={narrative.method.image}
-              sizes="(min-width: 64rem) 32rem, 90vw"
+              sizes="(min-width: 64rem) 36rem, 92vw"
             />
-            <p data-method-cycle-center="">
-              <span>{narrative.method.centerLabel.split(" ").at(0)}</span>{" "}
-              <strong>
-                {narrative.method.centerLabel.split(" ").slice(1).join(" ")}
-              </strong>
-            </p>
           </div>
         </div>
         <ol data-method-steps="" aria-label="Ciclo de evolução do produto">

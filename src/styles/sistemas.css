@@ -1,0 +1,27 @@
+/* Mídias de /solucoes/sistemas-sob-medida, no padrão das páginas de solução.
+   O restante da composição continua em globals.css. */
+
+/* O núcleo vermelho desce e trava os quatro módulos uma vez. */
+[data-sistemas-hero] {
+  --hero-piece-from: translate3d(0, -12%, 0);
+}
+
+[data-sistemas-hero] [data-solution-hero-art] {
+  justify-self: center;
+}
+
+[data-access-core-stage] img {
+  display: block;
+}
+
+/* As marcas usam as cores dos quatro trechos do ciclo. */
+[data-method-swatch] {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: 0.35rem;
+  border-radius: 0.2rem;
+}
+
+[data-method-swatch="3"] {
+  background: #a8917c;
+}

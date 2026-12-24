@@ -128,7 +128,7 @@ export const sistemasSobMedida = {
   examples: proofChapters,
   process: {
     title: "O sistema começa na rotina e melhora com o uso.",
-    text: "Entendemos onde o trabalho trava, escolhemos um recorte que já resolva algo importante, colocamos a solução em uso e acompanhamos o que precisa mudar.",
+    text: "Entendemos onde o trabalho trava, começamos por uma parte que já resolva algo importante, colocamos a solução em uso e acompanhamos o que precisa mudar.",
     steps,
   },
   relatedSlugs: ["automacao-inteligencia-artificial", "produtos-digitais-mvp"],
@@ -152,7 +152,7 @@ export const sistemasSobMedida = {
     {
       question: "Quanto custa e quanto tempo leva?",
       answer:
-        "O investimento e o prazo dependem do escopo, das integrações, da migração de dados, dos perfis de usuário e dos riscos envolvidos. Antes da proposta, organizamos o problema e definimos um primeiro recorte viável.",
+        "O investimento e o prazo dependem do escopo, das integrações, da migração de dados, dos perfis de usuário e dos riscos envolvidos. Antes da proposta, organizamos o problema e definimos por onde começar.",
     },
   ],
   cta: {
@@ -174,24 +174,20 @@ export const sistemasSobMedida = {
       label: "Ver projeto em produção",
       href: "#projeto-oticas-queiroz",
     },
-    heroStages: [
-      "Processos dispersos",
-      "Operação centralizada",
-      "Decisões com contexto",
-    ],
-    heroImage: {
-      src: "/media/solutions/sistemas-sob-medida/system-orchestration-hero.png",
-      width: 1672,
-      height: 941,
+    heroArt: {
+      base: "/media/solutions/sistemas-sob-medida/hero-base.webp",
+      piece: "/media/solutions/sistemas-sob-medida/hero-core.webp",
+      width: 1266,
+      height: 1006,
     },
     operation: {
       eyebrow: "Da fragmentação ao controle",
       title: "Um sistema sob medida conecta o que hoje funciona separado.",
       text: "Quando processos, pessoas e informações deixam de caber nas ferramentas atuais, o problema não é apenas tecnológico. É a falta de um fluxo comum para a operação.",
       image: {
-        src: "/media/solutions/sistemas-sob-medida/fragmented-to-connected-editorial-v2.png",
-        width: 1696,
-        height: 607,
+        src: "/media/solutions/sistemas-sob-medida/operation.webp",
+        width: 2340,
+        height: 736,
       },
       concepts,
     },
@@ -203,9 +199,9 @@ export const sistemasSobMedida = {
       chapters: proofChapters,
       accessTitle: "A mesma informação, na medida certa para cada pessoa.",
       accessImage: {
-        src: "/media/solutions/sistemas-sob-medida/operational-shared-core-v3.png",
-        width: 1536,
-        height: 1024,
+        src: "/media/solutions/sistemas-sob-medida/access.webp",
+        width: 1214,
+        height: 842,
       },
       accessCore: {
         title: "ERP Óticas Queiroz",
@@ -263,11 +259,10 @@ export const sistemasSobMedida = {
     method: {
       eyebrow: "Do fluxo ao produto",
       image: {
-        src: "/media/solutions/sistemas-sob-medida/continuous-product-cycle.png",
-        width: 1024,
-        height: 1024,
+        src: "/media/solutions/sistemas-sob-medida/cycle.webp",
+        width: 1004,
+        height: 876,
       },
-      centerLabel: "Produto em uso",
     },
     technology: {
       eyebrow: "Arquitetura",
