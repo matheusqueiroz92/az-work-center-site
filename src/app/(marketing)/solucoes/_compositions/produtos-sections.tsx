@@ -79,7 +79,7 @@ function ProdutosHero({ solution }: { solution: SolutionPage }) {
             </div>
           </div>
 
-          <figure data-produtos-hero-figure="">
+          <div data-produtos-hero-figure="">
             <div data-produtos-hero-art="">
               <Image
                 src="/media/solutions/produtos-digitais-mvp/product-base.webp"
@@ -98,11 +98,7 @@ function ProdutosHero({ solution }: { solution: SolutionPage }) {
                 sizes={heroArtSizes}
               />
             </div>
-            <figcaption data-produtos-hero-legend="" className="text-small">
-              <span data-legend="now">Primeira versão, já em uso</span>
-              <span data-legend="next">Recursos que entram depois</span>
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </Container>
     </Section>
