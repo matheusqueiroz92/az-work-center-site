@@ -1090,7 +1090,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Decisão: "Como é a primeira conversa" reúne o que era expectativa, preparo e diagnóstico. "Tipos de desafio" sai, porque as mesmas opções já estão no formulário.
 - Decisão: o WhatsApp da empresa é `(77) 98125-7722`. Ele substitui o número anterior em todo o site.
 - Decisão: a pedido de Matheus, o breadcrumb fica só nas quatro páginas de solução. As outras páginas mostram o próprio nome no eyebrow.
-- Animação das aberturas: Matheus escolheu Como trabalhamos para o teste. Montagem peça por peça aprovada por ele em 24 de dezembro de 2026. As outras aberturas seguem uma por vez; Sobre, Produtos digitais e SaaS e Web e vendas digitais aprovadas na mesma data; Em Automação e IA aplicada, ele recusou a montagem e pediu um ciclo contínuo, com esteira ou braço robótico. A nova abertura usa os dois e foi aprovada em 24/12/2026. O braço é industrial; a restrição a robô humanoide continua. Sistemas sob demanda, a última, está em avaliação.
+- Animação das aberturas: Matheus escolheu Como trabalhamos para o teste. Montagem peça por peça aprovada por ele em 24 de dezembro de 2026. As outras aberturas seguem uma por vez; Sobre, Produtos digitais e SaaS e Web e vendas digitais aprovadas na mesma data; Em Automação e IA aplicada, ele recusou a montagem e pediu um ciclo contínuo, com esteira ou braço robótico. A nova abertura usa os dois e foi aprovada em 24/12/2026. O braço é industrial; a restrição a robô humanoide continua. Sistemas sob demanda, a última, foi aprovada na mesma data como montagem única.
 
 ## Decisões que agentes não podem tomar sozinhos
 
