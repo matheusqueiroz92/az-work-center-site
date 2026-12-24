@@ -28,8 +28,6 @@ export type HeroBuildSheet = {
   src: string;
   /* Quando a ilustração completa assume o lugar das peças, em milissegundos. */
   end: number;
-  /* Quando a peça vermelha entra. Sem valor, ela é a última. */
-  pieceDelay?: number;
   parts: readonly HeroBuildPart[];
 };
 

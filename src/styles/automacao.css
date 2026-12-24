@@ -1,11 +1,6 @@
 /* Mídias de /solucoes/automacao-inteligencia-artificial, no padrão das páginas
    de solução. O restante da composição continua em globals.css. */
 
-/* O portal vermelho desce sobre a esteira uma vez. */
-[data-solution-hero="automacao-inteligencia-artificial"] {
-  --hero-piece-from: translate3d(0, -9%, 0);
-}
-
 [data-human-flow-art],
 [data-automation-fit-art] {
   min-width: 0;

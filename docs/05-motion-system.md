@@ -67,19 +67,25 @@ Não entram nesta entrega: Section Reveal (5.2), Case Preview (5.5), Metric Tran
 
 ### 5.0 Montagem das aberturas internas
 
-Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A peça vermelha fecha a montagem, menos em Automação, onde ela é o portal que transforma os blocos.
+Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A peça vermelha entra sempre por último. A exceção é Automação, que tem um ciclo contínuo.
 
 - Como trabalhamos: os quatro degraus surgem um a um e cada um recebe o seu bloco.
 - Sobre: a estação se monta, o código aparece linha por linha e o site surge no celular.
 - Produtos digitais e SaaS: a barra e o menu deslizam para o painel, as próximas peças se afastam para o lado e a primeira versão, vermelha, encaixa.
 - Web e vendas digitais: as visitas chegam pela esquerda, as três janelas se abrem no sentido do caminho e o pedido, vermelho, sai da última.
-- Automação e IA aplicada: os blocos escuros caem na esteira, o portal vermelho encaixa e os blocos prontos saem dele um a um, dando a volta.
+- Automação e IA aplicada: ciclo de 4,8 s, sem emenda. Blocos soltos chegam à esteira, um braço robótico passa cada um para a esteira de saída e o portal vermelho entrega o bloco pronto. O último quadro continua no primeiro.
 
 Regras comuns:
 
 - As peças vêm da mesma cena 3D, reunidas em uma imagem WebP (`hero-parts.webp`). No fim, a ilustração completa assume o lugar delas.
 - Só `transform` e `opacity`, em CSS. `HeroBuild` apenas espera as peças carregarem e a arte entrar na tela.
 - Movimento reduzido, falha ou demora acima de 3 s mostram a ilustração parada. Sem JavaScript, ela aparece sozinha.
+
+Regras do ciclo (`HeroLoop`):
+
+- WebM VP9 e MP4 H.264, 1052×750, cerca de 320 KB cada. O navegador baixa só um. A imagem parada é o primeiro quadro.
+- Pausa fora da tela e com a aba oculta. Há um botão de pausar, porque o movimento dura mais de 5 s (WCAG 2.2.2).
+- Movimento reduzido, economia de dados ou falha mantêm a imagem parada, sem baixar o vídeo quando a preferência já é conhecida.
 
 ### 5.1 Hero Assembly
 
