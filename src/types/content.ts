@@ -225,6 +225,12 @@ export type WebNarrative = {
     deliveryLabel: string;
     steps: readonly (EditorialItem & { delivery: string })[];
   };
+  projects: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    allLabel: string;
+  };
   close: SolutionCloseContent;
 };
 
@@ -304,6 +310,17 @@ export type ServicePreview = {
   href: string;
   title: string;
   homeSummary: string;
+};
+
+export type PortfolioProject = {
+  slug: string;
+  name: string;
+  kind: "site" | "campanha" | "loja" | "sistema" | "saas" | "automacao";
+  summary: string;
+  work: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  links: readonly { label: string; href: string }[];
+  published: boolean;
 };
 
 export type CaseStudy = {

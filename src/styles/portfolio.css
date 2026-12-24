@@ -1,0 +1,195 @@
+/* Projetos: página /projetos e seção de sites em Web e vendas digitais. */
+
+[data-portfolio-frame] {
+  container-name: portfolio;
+  container-type: inline-size;
+}
+
+[data-project] {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+[data-project-shot] {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+
+[data-project-shot] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+[data-project-empty] {
+  display: grid;
+  height: 100%;
+  padding: 1.5rem;
+  place-items: center;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+[data-project-text] {
+  min-width: 0;
+}
+
+[data-project-text] h2,
+[data-project-text] h3 {
+  margin-top: 0.4rem;
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-project-text] p {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[data-project-text] [data-project-kind] {
+  margin-top: 0;
+  font-size: var(--type-small);
+}
+
+[data-project-text] [data-project-work] {
+  color: var(--foreground);
+}
+
+[data-project-work] span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--type-small);
+}
+
+[data-project-text] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 0.75rem;
+}
+
+[data-projects-intro],
+[data-projects-close] {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+[data-projects-intro] {
+  margin-top: 2rem;
+}
+
+[data-project-featured] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* O print de sistema é mais largo que o de site. */
+[data-project-featured] [data-project-shot] {
+  aspect-ratio: 1917 / 938;
+}
+
+[data-project-list] {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-web-projects] {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Duas seções claras seguidas: o filete separa projetos e perguntas. */
+#sites-no-ar + [data-solution-close] {
+  padding-top: 0;
+}
+
+#sites-no-ar + [data-solution-close] [data-solution-close-frame] {
+  padding-top: var(--section-space-compact);
+}
+
+[data-web-projects-more] {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+@container portfolio (min-width: 54rem) {
+  [data-projects-intro],
+  [data-projects-close] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: 3rem 5rem;
+  }
+
+  [data-project-featured] [data-project-text] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    column-gap: 5rem;
+  }
+
+  [data-project-featured] [data-project-text] > * {
+    grid-column: 1;
+  }
+
+  [data-project-featured] [data-project-work] {
+    grid-row: 2 / span 2;
+    grid-column: 2;
+  }
+
+  /* A segunda coluna desce para a lista não parecer uma grade de cartões. */
+  [data-project-list] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5rem 3rem;
+    padding-bottom: 6rem;
+  }
+
+  [data-project-list] li:nth-child(even) {
+    transform: translateY(6rem);
+  }
+}
+
+@container solution (min-width: 42rem) {
+  [data-web-projects] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 2rem;
+  }
+
+  [data-web-projects] li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Um projeto alto à esquerda e dois à direita, com o mesmo início e fim. */
+@container solution (min-width: 64rem) {
+  [data-web-projects] {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3.5rem 4rem;
+  }
+
+  [data-web-projects] li:first-child {
+    display: grid;
+    grid-row: span 2;
+    grid-column: 1;
+  }
+
+  [data-web-projects] li:first-child [data-project] {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  [data-web-projects] li:first-child [data-project-shot] {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

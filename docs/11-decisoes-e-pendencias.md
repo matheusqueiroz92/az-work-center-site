@@ -1030,6 +1030,15 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Contexto: relacionadas, FAQ e chamada ocupavam três seções, com termos internos e título de busca antigo ("Web e Growth").
 - Decisão: usar o mesmo fechamento de Produtos digitais e SaaS (`SolutionClose`), com quatro perguntas em linguagem direta e duas soluções relacionadas. O título de busca passa a "Web e vendas digitais". Não há garantia de posição no Google nem de vendas.
 
+### Registro — Projetos em Web e vendas digitais e página /projetos
+
+- Data: 2026-12-24
+- Status: em avaliação por Matheus; faltam os projetos, as imagens e a autorização dos clientes
+- Contexto: Matheus pediu um portfólio na página Web e uma página própria.
+- Decisão: a seção "Conheça sites que já entregamos" fica entre o método e o fechamento e mostra até três projetos: um site, uma página de campanha e uma loja. `/projetos` reúne todos os tipos e começa pela Óticas Queiroz, que já aparece em Sistemas sob medida.
+- Implementação: o conteúdo vive em `src/content/portfolio.ts`. Itens com `published: false` são espaços reservados e só aparecem com `PORTFOLIO_PREVIEW=1`. Sem essa variável, a seção da página Web não é exibida até existir projeto publicado.
+- Pendência: `/projetos` ainda não entra no menu nem no rodapé, até haver um conjunto mínimo de projetos.
+
 ## Decisões que agentes não podem tomar sozinhos
 
 - renomear a empresa;

@@ -124,6 +124,12 @@ export const webGrowth = {
         },
       ],
     },
+    projects: {
+      eyebrow: "Sites no ar",
+      title: "Conheça sites que já entregamos.",
+      text: "Projetos reais, em uso pelos clientes. Abra cada um e navegue como um visitante faria.",
+      allLabel: "Ver todos os projetos",
+    },
     close: {
       faqTitle: "Perguntas frequentes",
       ctaEyebrow: "Próximo passo",
