@@ -82,6 +82,25 @@ describe("MobileNav", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("mostra e recolhe as quatro áreas de Soluções", async () => {
+    const user = userEvent.setup();
+    const { getByRole, queryByRole } = renderMobileNav();
+
+    await user.click(getByRole("button", { name: "Abrir menu" }));
+    const toggle = getByRole("button", { name: "Áreas de Soluções" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(queryByRole("link", { name: "Sistemas sob medida" })).toBeNull();
+
+    await user.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      getByRole("link", { name: "Web e vendas digitais" }).getAttribute("href"),
+    ).toBe("/solucoes/web-growth");
+
+    await user.click(getByRole("link", { name: "Sistemas sob medida" }));
+    expect(queryByRole("dialog")).toBeNull();
+  });
+
   it("fecha o Sheet ao clicar em um destino interno", async () => {
     const user = userEvent.setup();
     const consoleError = vi

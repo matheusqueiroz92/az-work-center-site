@@ -195,7 +195,9 @@ describe("ContactForm", () => {
         ?.getAttribute("aria-invalid"),
     ).toBeNull();
     expect(queryByRole("checkbox")).toBeNull();
-    expect(container.querySelector('a[href="/privacidade"]')).toBeNull();
+    expect(container.querySelector('a[href="/privacidade"]')?.textContent).toBe(
+      "Política de privacidade",
+    );
     expect(container.querySelector('a[href="/cookies"]')).toBeNull();
     expect(
       container

@@ -18,7 +18,7 @@
 | D-012 | Alternar light/dark | ritmo e contraste, sem repetir site atual totalmente escuro |
 | D-013 | Projetos fora da navegação até o Épico 9 (substituída em 24/12/2026: item no menu e no Footer) | conteúdo de cases ainda não aprovado |
 | D-014 | Soluções em `/solucoes/[slug]` com composição própria | metadata, params e visual distintos por oferta |
-| D-015 | Privacidade e Cookies fora do Footer e sem rotas públicas até P-008 | texto jurídico ainda não aprovado |
+| D-015 | Privacidade e Cookies fora do Footer e sem rotas públicas até P-008 (substituída em 24/12/2026: páginas criadas a pedido de Matheus) | texto jurídico ainda não aprovado |
 | D-016 | `/contato` sem formulário no Épico 4, com WhatsApp e e-mail reais | canais confirmados por Matheus; envio pelo site fica no Épico 6 |
 | D-017 | Hero 6/10, texto sempre visível, H1 como unidade, motion só no diagrama | progressive enhancement e autoria da planta operacional |
 | D-018 | Header permanece sticky Server, sem hide-on-scroll | custo de a11y e Client supera o benefício no Épico 5 |
@@ -84,7 +84,7 @@ P-002 foi resolvida por Matheus: o vermelho digital é `#EF233C`, confirmado nos
 - integração avançada de CRM;
 - View Transitions;
 - GSAP/WebGL;
-- páginas `/privacidade`, `/cookies` e `/termos`: os links do Footer já apontam para elas, mas as rotas ainda não existem. Publicar o conteúdo jurídico aprovado antes do próximo deploy de produção. Não usar texto provisório.
+- páginas `/privacidade`, `/cookies` e `/termos`: criadas em 24/12/2026. Falta a revisão de Matheus e de um advogado antes do deploy de produção.
 
 ## Registro — Épico 2, primitives estáticas
 
@@ -1141,3 +1141,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Problema: a mesma figura de quatro blocos aparecia na abertura e nas quatro soluções, mudando só o bloco vermelho. No computador, metade da seção ficava vazia. A abertura era a única sem animação e o título encostava na foto.
 - Decisão proposta: um objeto 3D próprio por solução, em duas colunas; abertura em que o módulo vermelho acende; filete vermelho no formulário, como no fechamento das páginas de solução.
 - Correção: na navegação sem recarga, o menu continuava marcando "Soluções" em outras páginas. Cada rota passou a ter o próprio slot de Header.
+
+### Registro — Páginas legais e menu de Soluções
+
+- Data: 24/12/2026
+- Status: aguardando avaliação de Matheus; revisão jurídica recomendada
+- Contexto: Matheus pediu as páginas de privacidade, cookies e termos e um menu com as quatro áreas em "Soluções".
+- Conteúdo: `src/content/legal.ts`. Os textos descrevem o que o código faz: campos dos formulários, Vercel, Resend, código derivado do IP na memória por dez minutos e retenção de até seis meses (D-036). A navegação em seis páginas não gravou cookies nem dados no navegador e não chamou outros domínios.
+- Escolhas a confirmar: razão social pública, sem o endereço cadastral (D-041); `contato@azworkcenter.com.br` como canal de privacidade, porque `privacidade@` ainda não existe (D-042); resposta em até 15 dias; foro de Vitória da Conquista.
+- Pontos para o advogado: os contratos padrão da Vercel e da Resend não citam a LGPD nem as cláusulas-padrão da ANPD (Resolução CD/ANPD 19/2024), e o texto usa o art. 33, IX, da LGPD para o envio do formulário; guarda de registros de acesso pelo art. 15 do Marco Civil da Internet.
+- Menu: `NavDropdown`. O link continua levando a `/solucoes`; o painel abre com o mouse ou pelo botão ao lado, fecha com Escape, clique fora ou saída do foco. No celular, a lista abre dentro do menu.
+- Formulário de contato: ganhou o link para a política de privacidade.

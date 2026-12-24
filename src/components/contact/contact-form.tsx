@@ -12,6 +12,7 @@ import {
 import { submitContactAction } from "@/app/(marketing)/contato/actions";
 import { ContactSuccessToast } from "@/app/(marketing)/contato/_components/contact-success-toast";
 import { Button } from "@/components/ui/button";
+import { TextLink } from "@/components/ui/text-link";
 import { ButtonLink } from "@/components/ui/button-link";
 import {
   Select,
@@ -646,7 +647,10 @@ export function ContactForm(props: ContactFormProps) {
 
         {isCompact ? null : (
           <p className="text-small text-muted-foreground max-w-text">
-            {contact.form.dataUse}
+            {contact.form.dataUse}{" "}
+            <TextLink href={contact.form.privacy.href}>
+              {contact.form.privacy.label}
+            </TextLink>
           </p>
         )}
 

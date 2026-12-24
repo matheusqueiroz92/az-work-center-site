@@ -74,6 +74,7 @@ export const contact = {
     text: "Matheus e Lucas leem a sua mensagem e respondem por e-mail.",
     dataUse:
       "Os dados deste pedido servem apenas para responder ao diagnóstico. Não há cadastro de newsletter.",
+    privacy: { label: "Política de privacidade", href: "/privacidade" },
     submitLabel: "Enviar mensagem",
     pendingLabel: "Enviando…",
     errorSummaryTitle: "Revise os campos indicados.",

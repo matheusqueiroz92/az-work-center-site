@@ -5,6 +5,7 @@ import {
   listNavigationItems,
   navigation,
 } from "@/content/navigation";
+import { listSolutions } from "@/lib/solutions";
 
 const expectedHrefs = [
   "/solucoes",
@@ -57,6 +58,16 @@ describe("navigation", () => {
       "/como-trabalhamos",
       "/sobre",
     ]);
+  });
+
+  it("lista em Soluções as mesmas áreas das páginas internas", () => {
+    const areas = navigation.primary.find(
+      (item) => item.href === "/solucoes",
+    )?.children;
+
+    expect(areas?.map(({ label, href }) => ({ label, href }))).toEqual(
+      listSolutions().map(({ title, href }) => ({ label: title, href })),
+    );
   });
 
   it("não repete href nem label entre os grupos públicos do Footer", () => {

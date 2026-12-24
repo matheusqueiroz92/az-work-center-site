@@ -14,7 +14,9 @@ import MarketingNotFound, {
 import RootNotFound, {
   metadata as rootNotFoundMetadata,
 } from "@/app/not-found";
+import { LegalPage } from "@/components/legal/legal-page";
 import { about } from "@/content/about";
+import { company } from "@/content/company";
 import { contact, contactChannels } from "@/content/contact";
 import { homeCta, homeHero } from "@/content/home";
 import { heroMp4Src, heroPosterSrc, heroWebmSrc } from "@/lib/hero-media";
@@ -118,7 +120,9 @@ describe("contato, legal e 404", () => {
       container.querySelector("#contato-campo-phone")?.hasAttribute("required"),
     ).toBe(false);
     expect(queryByRole("checkbox")).toBeNull();
-    expect(container.querySelector('a[href="/privacidade"]')).toBeNull();
+    expect(form?.querySelector('a[href="/privacidade"]')?.textContent).toBe(
+      "Política de privacidade",
+    );
     expect(container.querySelector('a[href="/cookies"]')).toBeNull();
     expect(pageSource).not.toMatch(/^["']use client["']/m);
     expect(pageSource).not.toMatch(/from ["']motion/);
@@ -211,9 +215,34 @@ describe("contato, legal e 404", () => {
     expect(diagnosisHrefs.every((href) => href === "/contato")).toBe(true);
   });
 
-  it("mantém as políticas inéditas fora da publicação", () => {
-    expect(legalPages.privacy.published).toBe(false);
-    expect(legalPages.cookies.published).toBe(false);
+  it("publica privacidade, cookies e termos com índice e dados da empresa", () => {
+    const footerHrefs = navigation.footer.legal.map((item) => item.href);
+    const pages = Object.values(legalPages);
+
+    expect(pages.map((page) => page.href)).toEqual(footerHrefs);
+
+    for (const content of pages) {
+      const { container, getByRole, unmount } = render(
+        <LegalPage content={content} />,
+      );
+      const ids = content.sections.map((section) => section.id);
+
+      expect(getByRole("heading", { level: 1 }).textContent).toBe(
+        content.title,
+      );
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const link of container.querySelectorAll('nav a[href^="#"]')) {
+        expect(
+          container.querySelector(link.getAttribute("href") ?? ""),
+        ).not.toBeNull();
+      }
+      expect(container.textContent).not.toMatch(/—|aprovação jurídica/);
+      unmount();
+    }
+
+    for (const content of [legalPages.privacy, legalPages.terms]) {
+      expect(JSON.stringify(content)).toContain(company.cnpj);
+    }
   });
 
   it("uniformiza metadata noindex das 404 do grupo e da raiz", () => {

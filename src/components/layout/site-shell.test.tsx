@@ -133,9 +133,9 @@ describe("DesktopNav", () => {
   it("lista os destinos principais sem âncora vazia", () => {
     const { getByRole, container } = render(<DesktopNav />);
     const nav = getByRole("navigation", { name: "Principal" });
-    const hrefs = [...nav.querySelectorAll("a")].map((link) =>
-      link.getAttribute("href"),
-    );
+    const hrefs = [...nav.querySelectorAll("a")]
+      .filter((link) => !link.closest("[data-nav-panel]"))
+      .map((link) => link.getAttribute("href"));
 
     expect(hrefs).toEqual([
       "/solucoes",

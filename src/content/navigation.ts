@@ -9,9 +9,17 @@ const navHrefSchema = z
     "href não pode ser âncora vazia",
   );
 
+const navChildSchema = z.object({
+  label: z.string().trim().min(1),
+  href: navHrefSchema,
+  description: z.string().trim().min(1),
+  image: z.string().startsWith("/media/"),
+});
+
 const navItemSchema = z.object({
   label: z.string().trim().min(1),
   href: navHrefSchema,
+  children: z.array(navChildSchema).min(1).optional(),
 });
 
 const socialHrefSchema = z
@@ -81,6 +89,34 @@ const linkedin = {
   href: "https://www.linkedin.com/in/az-work-center-214601216/",
 };
 const solucoes = { label: "Soluções", href: "/solucoes" };
+/* O menu fica no pacote do navegador: só os textos curtos entram aqui, não o
+   conteúdo completo das soluções. O teste confere nomes e endereços. */
+const areas = [
+  {
+    label: "Sistemas sob medida",
+    href: "/solucoes/sistemas-sob-medida",
+    description: "Gestão, portais e integrações para a rotina da empresa.",
+    image: "/media/solutions/indice-sistemas-sob-medida.webp",
+  },
+  {
+    label: "Automação e IA aplicada",
+    href: "/solucoes/automacao-inteligencia-artificial",
+    description: "Tarefas repetidas no automático, com revisão humana.",
+    image: "/media/solutions/indice-automacao-inteligencia-artificial.webp",
+  },
+  {
+    label: "Produtos digitais e SaaS",
+    href: "/solucoes/produtos-digitais-mvp",
+    description: "Da ideia à primeira versão em uso.",
+    image: "/media/solutions/indice-produtos-digitais-mvp.webp",
+  },
+  {
+    label: "Web e vendas digitais",
+    href: "/solucoes/web-growth",
+    description: "Sites, páginas de campanha e lojas virtuais.",
+    image: "/media/solutions/indice-web-growth.webp",
+  },
+];
 const projetos = { label: "Projetos", href: "/projetos" };
 const comoTrabalhamos = {
   label: "Como trabalhamos",
@@ -93,7 +129,7 @@ const cookies = { label: "Política de cookies", href: "/cookies" };
 const termos = { label: "Termos de uso", href: "/termos" };
 
 export const navigation = navigationSchema.parse({
-  primary: [solucoes, projetos, comoTrabalhamos, sobre],
+  primary: [{ ...solucoes, children: areas }, projetos, comoTrabalhamos, sobre],
   footer: {
     social: [instagram, linkedin],
     company: [sobre, contato],
