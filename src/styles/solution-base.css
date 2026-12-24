@@ -105,7 +105,7 @@
 
   [data-hero-build="play"] > [data-solution-hero-piece] {
     --part-from: var(--hero-piece-from, translate3d(-5%, -6.25%, 0));
-    --part-delay: calc(var(--build-end) + 150ms);
+    --part-delay: var(--piece-delay, calc(var(--build-end) + 150ms));
   }
 
   [data-hero-build-part] {

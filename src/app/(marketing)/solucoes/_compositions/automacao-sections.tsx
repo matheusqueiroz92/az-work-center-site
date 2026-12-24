@@ -7,18 +7,12 @@ import { AccordionList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button-link";
 import { TextLink } from "@/components/ui/text-link";
 import { listRelatedSolutions } from "@/lib/solutions";
+import { automationHeroArt } from "@/content/solutions/hero-art";
 import type { AutomationNarrative, SolutionPage } from "@/types/content";
 
 import { SolutionHero } from "./solution-hero";
 
 import "@/styles/automacao.css";
-
-const heroLayers = {
-  base: "/media/solutions/automacao-inteligencia-artificial/hero-base.webp",
-  piece: "/media/solutions/automacao-inteligencia-artificial/hero-gate.webp",
-  width: 1392,
-  height: 974,
-} as const;
 
 export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
   const narrative = solution.automationNarrative;
@@ -31,7 +25,7 @@ export function AutomacaoSections({ solution }: { solution: SolutionPage }) {
     <>
       <SolutionHero
         solution={solution}
-        layers={heroLayers}
+        layers={automationHeroArt}
         nextHref="#fluxo-automacao"
       />
 

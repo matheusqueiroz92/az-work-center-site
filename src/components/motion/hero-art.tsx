@@ -34,6 +34,10 @@ export function HeroArt({
         {
           aspectRatio: `${size.width} / ${size.height}`,
           "--build-end": build ? `${build.end}ms` : undefined,
+          "--piece-delay":
+            build?.pieceDelay === undefined
+              ? undefined
+              : `${build.pieceDelay}ms`,
         } as CSSProperties
       }
     >
