@@ -128,3 +128,77 @@ export function Agreements({ content }: { content: HowWeWork["agreements"] }) {
     </Section>
   );
 }
+
+export function ContractOptions({
+  content,
+}: {
+  content: HowWeWork["contracting"];
+}) {
+  const { principles } = content;
+
+  return (
+    <Section
+      id="formas-de-contratar"
+      surface="light"
+      spacing="default"
+      aria-labelledby="contratar-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="contratar-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="none"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ul data-contract-options="">
+          {content.options.map((option) => (
+            <li key={option.title}>
+              <Image
+                src={option.image}
+                alt=""
+                {...content.image}
+                sizes="(min-width: 38rem) 34rem, 92vw"
+              />
+              <h3 className="text-h2 text-foreground font-semibold">
+                {option.title}
+              </h3>
+              <div data-contract-detail="">
+                <h4 className="text-small text-muted-foreground font-medium">
+                  {content.fitLabel}
+                </h4>
+                <p className="text-body-lg text-foreground">{option.fit}</p>
+              </div>
+              <div data-contract-detail="">
+                <h4 className="text-small text-muted-foreground font-medium">
+                  {content.flowLabel}
+                </h4>
+                <p className="text-body-lg text-foreground">{option.flow}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div data-contract-principles="">
+          <h3 className="text-h3 text-foreground font-semibold">
+            {principles.title}
+          </h3>
+          <ul>
+            {principles.items.map((item) => (
+              <li key={item} className="text-body-lg text-foreground">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
+  );
+}

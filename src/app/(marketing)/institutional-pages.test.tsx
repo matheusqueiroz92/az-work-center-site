@@ -50,6 +50,14 @@ describe("institutional pages", () => {
       expect(text).toContain(item.title);
       expect(text).toContain(item.description);
     }
+    for (const option of howWeWork.contracting.options) {
+      expect(text).toContain(option.title);
+      expect(text).toContain(option.fit);
+      expect(text).toContain(option.flow);
+    }
+    for (const principle of howWeWork.contracting.principles.items) {
+      expect(text).toContain(principle);
+    }
     expect(text).not.toMatch(/tabela de preço|em breve/i);
     expect(text).not.toMatch(/\d+\s*dias úteis/i);
   });

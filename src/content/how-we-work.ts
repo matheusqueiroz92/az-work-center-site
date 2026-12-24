@@ -94,44 +94,36 @@ export const howWeWork = {
       },
     ],
   },
-  principles: {
-    title: "Princípios de parceria",
-    items: [
+  contracting: {
+    eyebrow: "Formas de contratar",
+    title: "Escolhemos o formato pelo que já está definido.",
+    text: "O valor sai de uma proposta feita para o seu caso. Não trabalhamos com pacote pronto.",
+    fitLabel: "Quando faz sentido",
+    flowLabel: "Como avança",
+    image: { width: 1146, height: 744 },
+    options: [
       {
-        title: "Responsabilidade",
-        description: "Prometer apenas o que pode ser entregue.",
+        title: "Projeto por escopo",
+        fit: "Você já sabe o que precisa ser feito, e dá para definir a entrega antes de começar.",
+        flow: "Seguimos marcos combinados até a entrega final.",
+        image: "/media/process/contract-fixed.webp",
       },
       {
-        title: "Clareza",
-        description:
-          "Explicar decisões, riscos e limites sem jargão desnecessário.",
-      },
-      {
-        title: "Proximidade",
-        description: "Manter contato direto e compreensão do contexto local.",
-      },
-      {
-        title: "Evolução",
-        description: "Construir soluções que possam aprender e crescer.",
-      },
-      {
-        title: "Praticidade",
-        description: "Tecnologia precisa melhorar o trabalho real.",
-      },
-      {
-        title: "Qualidade",
-        description:
-          "Código, design, segurança e suporte fazem parte da mesma entrega.",
-      },
-      {
-        title: "Parceria",
-        description: "O cliente participa das decisões e entende o processo.",
+        title: "Time dedicado",
+        fit: "O produto muda com frequência, e as prioridades precisam ser revistas ao longo do trabalho.",
+        flow: "Definimos com você o que vem primeiro e revisamos essa ordem durante o trabalho.",
+        image: "/media/process/contract-team.webp",
       },
     ],
-  },
-  contracting: {
-    title: "Modelos de contratação",
-    text: "A construção pode ser um projeto por escopo e marcos ou um time dedicado, conforme previsibilidade e maturidade. Não há tabela pública de preço nem pacote único.",
+    principles: {
+      title: "Nos dois formatos",
+      items: [
+        "Prometemos só o que podemos entregar.",
+        "Explicamos decisões, riscos e limites em linguagem simples.",
+        "Você participa das decisões e entende cada passo.",
+        "Design, código, segurança e suporte fazem parte da mesma entrega.",
+      ],
+    },
   },
   faqs: [
     {
