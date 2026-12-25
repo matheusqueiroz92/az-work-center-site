@@ -20,17 +20,30 @@ export function SiteWordmark({
   return (
     <Link
       href={href}
-      className={cn("min-h-touch inline-flex shrink-0 items-center", className)}
+      className={cn(
+        "min-h-touch group inline-flex shrink-0 cursor-pointer items-center",
+        className,
+      )}
       aria-label={company.name}
       {...props}
     >
       <Image
-        src="/media/brand/az-wordmark-on-dark.png"
+        src="/media/brand/logo-az-work-center-vermelho-branco-horizontal.png"
         alt=""
         width={1988}
         height={616}
         sizes="(max-width: 640px) 142px, 158px"
-        className="h-11 w-auto sm:h-12"
+        className="h-11 w-auto group-hover:hidden sm:h-12"
+        priority
+      />
+
+      <Image
+        src="/media/brand/logo-az-work-center-branco-vermelho-horizontal.png"
+        alt=""
+        width={1988}
+        height={616}
+        sizes="(max-width: 640px) 142px, 158px"
+        className="hidden h-11 w-auto group-hover:block sm:h-12"
         priority
       />
     </Link>

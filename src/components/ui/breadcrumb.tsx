@@ -21,7 +21,7 @@ export function Breadcrumb({ items, current, className }: BreadcrumbProps) {
           <li key={item.href} className="flex items-center gap-2">
             <Link
               href={item.href}
-              className="text-foreground min-h-touch decoration-primary inline-flex items-center underline decoration-1 underline-offset-4"
+              className="text-foreground min-h-touch min-w-touch decoration-primary inline-flex items-center justify-center underline decoration-1 underline-offset-4"
             >
               {item.label}
             </Link>

@@ -1,179 +1,163 @@
 import type { SolutionPage } from "@/types/content";
 
+const concepts = [
+  {
+    title: "Entradas dispersas",
+    description:
+      "Planilhas, mensagens, papéis e ferramentas que não conversam.",
+  },
+  {
+    title: "Núcleo operacional",
+    description:
+      "Processos, dados, permissões e integrações em uma base comum.",
+  },
+  {
+    title: "Resultados conectados",
+    description:
+      "Atendimento mais ágil, informação disponível e decisões com contexto.",
+  },
+] as const;
+
+const proofChapters = [
+  {
+    id: "operation",
+    number: "01",
+    capture: "dashboard",
+    title: "Primeiro, entendemos a rotina da loja.",
+    description:
+      "Acompanhamos o caminho de uma venda, do primeiro atendimento até a entrega. Foi assim que identificamos onde fichas, planilhas e consultas manuais atrasavam a equipe e espalhavam as informações.",
+    flow: [
+      "Atendimento",
+      "Pedido",
+      "Produtos",
+      "Laboratório",
+      "Pagamento",
+      "Entrega",
+    ],
+  },
+  {
+    id: "order",
+    number: "02",
+    capture: "order",
+    title: "Depois, reunimos a jornada em um único pedido.",
+    description:
+      "O pedido se tornou o ponto de encontro entre cliente, produtos, prescrição, laboratório, prazos, valores e pagamentos. Estoque, caixa, relatórios e atendimento passaram a consultar a mesma informação, sem precisar reconstruir a história da venda a cada etapa.",
+  },
+  {
+    id: "whatsapp",
+    number: "03",
+    capture: "whatsapp",
+    title: "O WhatsApp passou a responder com dados do sistema.",
+    description:
+      "Antes, uma pergunta sobre o andamento dos óculos ou um débito fazia a equipe interromper o atendimento para procurar fichas e planilhas. Agora, o próprio canal consulta o ERP e devolve a resposta em poucos passos.",
+    steps: [
+      "O cliente escolhe o que deseja consultar.",
+      "Informa a ordem de serviço ou o CPF.",
+      "O ERP localiza os dados atualizados.",
+      "O WhatsApp responde ou chama a equipe quando necessário.",
+    ],
+  },
+] as const;
+
+const accessRoles = [
+  {
+    title: "Administração",
+    description:
+      "Acompanha a operação, os pagamentos, a equipe e os relatórios da loja.",
+  },
+  {
+    title: "Equipe",
+    description:
+      "Cuida de clientes, pedidos, produtos, laboratórios e pagamentos do dia a dia.",
+  },
+  {
+    title: "Clientes",
+    description:
+      "Consulta as próprias compras e os débitos vinculados ao cadastro.",
+  },
+] as const;
+
+const steps = [
+  {
+    title: "Entender",
+    description:
+      "Conversamos com quem faz o trabalho e acompanhamos como a rotina acontece de verdade.",
+  },
+  {
+    title: "Escolher",
+    description:
+      "Definimos um primeiro fluxo que resolva algo importante sem tentar abraçar toda a operação de uma vez.",
+  },
+  {
+    title: "Colocar em uso",
+    description:
+      "Construímos junto com a equipe, testamos no dia a dia e ajustamos o que ainda gera dúvida ou retrabalho.",
+  },
+  {
+    title: "Melhorar",
+    description:
+      "O uso mostra o que deve ser simplificado, integrado ou desenvolvido em seguida. A partir daí, o ciclo recomeça.",
+  },
+] as const;
+
 export const sistemasSobMedida = {
   slug: "sistemas-sob-medida",
   title: "Sistemas sob medida",
   shortTitle: "Sistemas",
   href: "/solucoes/sistemas-sob-medida",
   preview: {
-    outcome:
-      "Centralizamos sistemas, portais e integrações para substituir planilhas, WhatsApp e ferramentas soltas por uma operação com menos retrabalho e mais controle.",
-    summary:
-      "Sistemas, portais e integrações que organizam o que hoje está em planilha, WhatsApp e ferramentas soltas.",
+    homeSummary:
+      "Criamos sistemas que centralizam processos, dados e integrações para reduzir retrabalho e dar mais controle à operação.",
+    indexLead:
+      "Projetamos sistemas, portais e integrações para centralizar a operação e substituir planilhas, WhatsApp e ferramentas desconectadas.",
+    indexDetail:
+      "Os projetos podem reunir gestão comercial, estoque, financeiro, dashboards, portais internos e fluxos multiusuário.",
     capabilities: [
       "Sistemas de gestão",
       "Integrações entre ferramentas",
-      "Fluxos multiusuário",
+      "Portais e fluxos multiusuário",
     ],
   },
   intro: {
-    headline:
-      "Quando a operação não cabe mais em planilha, o sistema precisa caber no trabalho.",
-    text: "Desenvolvemos sistemas de gestão, portais internos, dashboards e integrações para centralizar estoque, vendas, financeiro e fluxos com vários usuários — ou modernizar o que já existe sem recomeçar no escuro.",
+    headline: "Uma operação centralizada, construída para o seu negócio.",
+    text: "Projetamos sistemas, portais e integrações para substituir controles dispersos, conectar dados e dar mais visibilidade à rotina da empresa.",
   },
-  symptoms: [
-    {
-      title: "Informação em vários lugares",
-      description:
-        "O mesmo dado vive em planilha, conversa e ferramenta, e ninguém sabe qual versão vale.",
-    },
-    {
-      title: "Retrabalho entre áreas",
-      description:
-        "Vendas, estoque e financeiro redigitam o que a outra área já registrou.",
-    },
-    {
-      title: "Número do dia sem confiança",
-      description:
-        "Indicadores chegam tarde, incompletos ou dependem de conferência manual.",
-    },
-    {
-      title: "Sistema atual no limite",
-      description:
-        "O que existe trava o próximo passo: mais usuários, mais regras ou mais integração.",
-    },
-  ],
-  outcomes: [
-    {
-      title: "Operação mais centralizada",
-      description:
-        "O trabalho passa a acontecer em um fluxo comum, em vez de cópias espalhadas.",
-    },
-    {
-      title: "Menos retrabalho",
-      description:
-        "A informação entra uma vez e segue para quem precisa usá-la.",
-    },
-    {
-      title: "Mais controle",
-      description:
-        "Papéis, permissões e registros ficam explícitos para quem opera e para quem decide.",
-    },
-    {
-      title: "Base para o próximo passo",
-      description:
-        "Com o processo organizado, automação e presença digital deixam de se apoiar em improviso.",
-    },
-  ],
-  capabilities: [
-    {
-      title: "Sistemas de gestão",
-      description:
-        "Controle de estoque, vendas e financeiro alinhado à rotina real da empresa.",
-    },
-    {
-      title: "Portais internos",
-      description:
-        "Acesso de equipes, parceiros ou unidades a um fluxo comum, com permissões claras.",
-    },
-    {
-      title: "Dashboards",
-      description:
-        "Painéis que mostram o que importa para operar o dia — sem planilha paralela.",
-    },
-    {
-      title: "Integrações",
-      description:
-        "Conexão entre ferramentas que hoje exigem transferência manual.",
-    },
-    {
-      title: "Fluxos multiusuário",
-      description:
-        "Etapas, responsáveis e validações para o trabalho não depender de uma pessoa só.",
-    },
-    {
-      title: "Modernização",
-      description:
-        "Avaliação do que já existe para continuar, integrar ou reconstruir a parte que trava.",
-    },
-  ],
-  examples: [
-    {
-      title: "Portal interno de pedidos",
-      description:
-        "Equipes registram e acompanham pedidos no mesmo lugar, sem reenviar planilha.",
-    },
-    {
-      title: "Painel da operação diária",
-      description:
-        "Quem decide vê estoque, vendas e pendências sem montar relatório à mão.",
-    },
-    {
-      title: "Estoque e vendas no mesmo fluxo",
-      description: "A baixa e a venda deixam de viver em controles separados.",
-    },
-    {
-      title: "Financeiro com menos conferência manual",
-      description:
-        "Lançamentos e status chegam de um fluxo único, ainda com revisão humana.",
-    },
-  ],
+  symptoms: concepts,
+  outcomes: concepts,
+  capabilities: steps,
+  examples: proofChapters,
   process: {
-    title: "Como trabalhamos neste contexto",
-    text: "Começamos pelo processo atual, não pela tela. O primeiro ciclo recorta o que muda o controle; o restante entra quando o fluxo principal já opera.",
-    steps: [
-      {
-        title: "Entender o processo",
-        description:
-          "Mapeamos quem usa, o que se redigita e onde a informação se perde.",
-      },
-      {
-        title: "Recortar o primeiro ciclo",
-        description:
-          "Definimos o que entra agora e o que espera — sem tentar cobrir a operação inteira de uma vez.",
-      },
-      {
-        title: "Construir com quem usa",
-        description:
-          "Validamos fluxos e permissões com as pessoas que operam o dia.",
-      },
-      {
-        title: "Documentar a entrega",
-        description:
-          "O que foi entregue, como se opera e o que fica para evolução.",
-      },
-    ],
+    title: "O sistema começa na rotina e melhora com o uso.",
+    text: "Entendemos onde o trabalho trava, começamos por uma parte que já resolva algo importante, colocamos a solução em uso e acompanhamos o que precisa mudar.",
+    steps,
   },
-  relatedSlugs: [
-    "automacao-inteligencia-artificial",
-    "web-growth",
-    "produtos-digitais-mvp",
-  ],
+  relatedSlugs: ["automacao-inteligencia-artificial", "produtos-digitais-mvp"],
   faqs: [
     {
-      question: "Vocês usam um sistema pronto ou constroem do zero?",
+      question:
+        "Quando um sistema sob medida faz mais sentido do que um software pronto?",
       answer:
-        "Depende do problema. Às vezes o caminho é integrar ou modernizar o que já existe; às vezes é construir um fluxo próprio. O diagnóstico mostra qual recorte reduz retrabalho com menos risco.",
+        "Quando os processos centrais da empresa não se adaptam bem às ferramentas disponíveis, os dados ficam fragmentados ou a operação depende de integrações, permissões e fluxos muito específicos. O diagnóstico inicial também deve avaliar se configurar ou integrar uma solução existente já seria suficiente.",
     },
     {
-      question: "Dá para continuar o sistema que já usamos?",
+      question: "É possível começar por apenas um processo?",
       answer:
-        "Sim, depois de avaliar código, arquitetura, documentação e objetivos. O resultado pode ser continuar, integrar, modernizar ou reconstruir só a parte que trava.",
+        "Sim. Quando a arquitetura permite, o projeto pode começar pelo fluxo mais crítico e evoluir em etapas, evitando concentrar todo o investimento antes da validação do uso real.",
     },
     {
-      question: "Quem acessa o sistema?",
+      question: "O sistema pode integrar as ferramentas que já usamos?",
       answer:
-        "Isso entra no escopo: perfis, permissões e o que cada pessoa pode ver ou alterar. Não há um modelo único de acesso.",
+        "Depende dos recursos oferecidos por cada ferramenta. Avaliamos APIs, webhooks, arquivos de integração e restrições técnicas antes de definir o escopo.",
     },
     {
-      question: "Quanto tempo leva?",
+      question: "Quanto custa e quanto tempo leva?",
       answer:
-        "Varia com escopo, integrações, validações e disponibilidade de quem opera. Depois de entender o contexto, estruturamos etapas — sem prometer prazo antes de conhecer o trabalho.",
+        "O investimento e o prazo dependem do escopo, das integrações, da migração de dados, dos perfis de usuário e dos riscos envolvidos. Antes da proposta, organizamos o problema e definimos por onde começar.",
     },
   ],
   cta: {
-    title: "A operação já cobra um fluxo único?",
-    text: "Conte como a informação circula hoje. No diagnóstico, organizamos o gargalo e o recorte mais adequado.",
+    title: "Qual processo precisa sair da planilha?",
+    text: "Conte onde a operação trava. Ajudamos a entender se um sistema sob medida é o próximo passo e por onde começar.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
@@ -182,7 +166,116 @@ export const sistemasSobMedida = {
   seo: {
     title: "Sistemas sob medida",
     description:
-      "Sistemas de gestão, portais, dashboards e integrações para centralizar a operação e reduzir retrabalho em Vitória da Conquista e região.",
+      "Projetamos sistemas, portais e integrações para centralizar processos, conectar dados e substituir planilhas e controles dispersos.",
   },
   composition: "ledger",
+  narrative: {
+    secondaryAction: {
+      label: "Ver projeto em produção",
+      href: "#projeto-oticas-queiroz",
+    },
+    operation: {
+      eyebrow: "Da fragmentação ao controle",
+      title: "Um sistema sob medida conecta o que hoje funciona separado.",
+      text: "Quando processos, pessoas e informações deixam de caber nas ferramentas atuais, o problema não é apenas tecnológico. É a falta de um fluxo comum para a operação.",
+      image: {
+        src: "/media/solutions/sistemas-sob-medida/operation.webp",
+        width: 2340,
+        height: 736,
+      },
+      concepts,
+    },
+    proof: {
+      id: "projeto-oticas-queiroz",
+      eyebrow: "Projeto em produção",
+      title: "Um sistema feito para a rotina da Óticas Queiroz.",
+      lead: "Antes de pensar nas telas, acompanhamos como a loja atendia, vendia, enviava pedidos ao laboratório e recebia pagamentos. O ERP nasceu dessa rotina, com seus gargalos, regras e formas próprias de trabalhar.",
+      chapters: proofChapters,
+      accessTitle: "A mesma informação, na medida certa para cada pessoa.",
+      accessImage: {
+        src: "/media/solutions/sistemas-sob-medida/access.webp",
+        width: 1214,
+        height: 842,
+      },
+      accessCore: {
+        title: "ERP Óticas Queiroz",
+        description:
+          "Pedidos, clientes, produtos e pagamentos ficam conectados em uma única base.",
+      },
+      roles: accessRoles,
+      payment: {
+        title: "Pagamento integrado ao pedido",
+        description:
+          "Se a venda for paga por boleto, a emissão acontece dentro do próprio pedido por meio do serviço financeiro usado pela loja.",
+      },
+      support:
+        "O sistema continua evoluindo junto com a operação. A AZ Work Center acompanha o uso, presta suporte e desenvolve novos módulos quando a rotina da loja pede.",
+      links: [
+        {
+          label: "Sistema em produção",
+          href: "https://app.oticasqueiroz.com.br",
+        },
+        {
+          label: "Site institucional",
+          href: "https://oticasqueiroz.com.br",
+        },
+      ],
+      captures: [
+        {
+          kind: "dashboard",
+          src: "/media/projects/oticas-queiroz/erp-dashboard-sanitized.png",
+          width: 1917,
+          height: 938,
+          alt: "Dashboard do ERP das Óticas Queiroz com atalhos para pedidos, clientes, produtos e pagamentos.",
+          caption:
+            "Visão central da operação, com atalhos para pedidos, clientes, produtos e pagamentos.",
+        },
+        {
+          kind: "order",
+          src: "/media/projects/oticas-queiroz/erp-order-detail-sanitized.png",
+          width: 1920,
+          height: 952,
+          alt: "Detalhes de uma ordem de serviço com produtos, pagamento e status do pedido.",
+          caption:
+            "Cliente, produtos, status, valores e pagamento reunidos na mesma ordem de serviço.",
+        },
+        {
+          kind: "whatsapp",
+          src: "/media/projects/oticas-queiroz/whatsapp-order-status.jpeg",
+          width: 806,
+          height: 1600,
+          alt: "Conversa no WhatsApp em que o cliente consulta o status e o saldo de uma ordem de serviço.",
+          caption:
+            "O cliente consulta status e débitos pelo WhatsApp usando a mesma base da operação.",
+        },
+      ],
+    },
+    method: {
+      eyebrow: "Do fluxo ao produto",
+      image: {
+        src: "/media/solutions/sistemas-sob-medida/cycle.webp",
+        width: 1004,
+        height: 876,
+      },
+    },
+    technology: {
+      eyebrow: "Arquitetura",
+      title: "Tecnologia com critério",
+      text: "A arquitetura nasce do que a operação precisa sustentar: dados, integrações, segurança, disponibilidade e ritmo de evolução.",
+      note: "Escolhemos as tecnologias depois de entender o fluxo, para que o sistema seja simples de manter, seguro para operar e preparado para crescer junto com o negócio.",
+    },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      relatedTitle: "Também pode fazer sentido",
+      ctaEyebrow: "Próximo passo",
+      related: [
+        {
+          slug: "automacao-inteligencia-artificial",
+        },
+        {
+          slug: "produtos-digitais-mvp",
+        },
+      ],
+    },
+  },
 } as const satisfies SolutionPage;

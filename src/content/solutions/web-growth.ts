@@ -6,10 +6,12 @@ export const webGrowth = {
   shortTitle: "Web e vendas digitais",
   href: "/solucoes/web-growth",
   preview: {
-    outcome:
-      "Criamos sites e experiências digitais preparados para atrair demanda, medir resultados e transformar visitas em oportunidades e vendas.",
-    summary:
-      "Site, e-commerce e medição trabalhados juntos. Tráfego entra quando existe estrutura para converter e acompanhar.",
+    homeSummary:
+      "Criamos sites, lojas online e experiências digitais orientados a demanda, conversão e mensuração.",
+    indexLead:
+      "Criamos sites, landing pages e lojas virtuais preparados para captar demanda, medir comportamento e transformar visitas em oportunidades.",
+    indexDetail:
+      "Estruturamos analytics, eventos, SEO técnico e otimização de conversão para que presença digital e mídia trabalhem com dados.",
     capabilities: [
       "Sites, landing pages e lojas virtuais",
       "Mensuração e análise",
@@ -17,8 +19,126 @@ export const webGrowth = {
     ],
   },
   intro: {
-    headline: "Presença digital ligada ao negócio — não tráfego solto.",
-    text: "Cuidamos de sites, landing pages, e-commerce, SEO técnico, performance, analytics, eventos, tráfego pago e conversão. Não vendemos tráfego isolado quando falta estrutura para converter e medir. Também não prometemos vendas.",
+    headline: "Seu site pode trazer contatos, pedidos e vendas.",
+    text: "Criamos sites, páginas de campanha e lojas virtuais com um caminho claro para quem visita, e medimos o que acontece em cada etapa.",
+  },
+  webNarrative: {
+    journey: {
+      eyebrow: "Da visita ao pedido",
+      title: "Veja quantos chegam, quantos seguem e quantos compram.",
+      text: "Nem toda visita vira cliente. Com o caminho organizado e medido, você sabe onde as pessoas param e o que vale melhorar.",
+      stages: [
+        {
+          title: "Presença",
+          description:
+            "A pessoa encontra uma página rápida, entende o que você oferece e vê qual é o próximo passo.",
+        },
+        {
+          title: "Medição",
+          description:
+            "Com o consentimento de quem visita, registramos ações como cliques no WhatsApp e envios de formulário.",
+        },
+        {
+          title: "Conversão",
+          description:
+            "A visita vira contato, pedido ou compra. Os dados mostram qual etapa ajustar primeiro.",
+        },
+      ],
+    },
+    formats: {
+      eyebrow: "O que construímos",
+      title: "Um formato para cada objetivo.",
+      text: "A mesma empresa pode precisar de um site, de uma página de campanha ou de uma loja. Nas telas abaixo, usamos uma marcenaria fictícia para mostrar a diferença.",
+      site: {
+        title: "Site da empresa",
+        description:
+          "Apresenta o que você faz, responde às dúvidas mais comuns e leva a pessoa até o contato certo. As páginas ficam prontas para o Google ler e indexar.",
+      },
+      campaign: {
+        title: "Página de campanha",
+        description:
+          "Uma oferta e um único pedido. Quem clica no anúncio encontra o que viu nele e deixa o contato ali mesmo.",
+      },
+      store: {
+        title: "Loja virtual",
+        description:
+          "Catálogo, carrinho e pagamento ligados ao estoque e aos pedidos que a sua equipe acompanha.",
+      },
+    },
+    traffic: {
+      eyebrow: "Quando anunciar",
+      title: "O anúncio entra quando a base está pronta.",
+      text: "Anúncio traz visitas, e visitas custam dinheiro. Por isso, conferimos três coisas antes de investir: a página, a medição e o atendimento.",
+      layers: [
+        {
+          title: "Anúncio",
+          description:
+            "Começa por último, com objetivo e verba combinados com você.",
+        },
+        {
+          title: "Atendimento",
+          description:
+            "Quando chega um contato ou pedido, alguém da equipe responde e sabe o que fazer em seguida.",
+        },
+        {
+          title: "Medição",
+          description:
+            "Contatos e pedidos são registrados, para você saber quais anúncios valem a verba.",
+        },
+        {
+          title: "Página",
+          description:
+            "Abre rápido, explica a oferta e deixa claro como comprar ou pedir contato.",
+        },
+      ],
+    },
+    method: {
+      eyebrow: "Como conduzimos",
+      title: "Quatro etapas, e cada uma termina com uma entrega.",
+      text: "Você acompanha pelo que já dá para ver e usar, e decide com a gente o que entra na etapa seguinte.",
+      deliveryLabel: "Você recebe",
+      steps: [
+        {
+          title: "Entender",
+          description:
+            "Vemos o que o seu site faz hoje, quem chega até ele e o que acontece depois do primeiro contato.",
+          delivery: "Um diagnóstico do que manter, corrigir e criar",
+        },
+        {
+          title: "Desenhar",
+          description:
+            "Definimos as páginas, os textos principais e o que será medido, antes de programar.",
+          delivery: "As telas para você aprovar",
+        },
+        {
+          title: "Construir",
+          description:
+            "Desenvolvemos, testamos no celular e no computador e ligamos a medição.",
+          delivery: "O projeto no ar, com a medição funcionando",
+        },
+        {
+          title: "Melhorar",
+          description:
+            "Com o acompanhamento combinado na proposta, lemos os dados com você e escolhemos o que ajustar primeiro.",
+          delivery: "Uma lista curta dos próximos ajustes",
+        },
+      ],
+    },
+    projects: {
+      eyebrow: "Sites no ar",
+      title: "Conheça sites que já entregamos.",
+      text: "Projetos reais, em uso pelos clientes. Abra cada um e navegue como um visitante faria.",
+      allLabel: "Ver todos os projetos",
+    },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      ctaEyebrow: "Próximo passo",
+      relatedTitle: "Também pode fazer sentido",
+      related: [
+        { slug: "sistemas-sob-medida" },
+        { slug: "automacao-inteligencia-artificial" },
+      ],
+    },
   },
   symptoms: [
     {
@@ -144,45 +264,41 @@ export const webGrowth = {
       },
     ],
   },
-  relatedSlugs: [
-    "sistemas-sob-medida",
-    "produtos-digitais-mvp",
-    "automacao-inteligencia-artificial",
-  ],
+  relatedSlugs: ["sistemas-sob-medida", "automacao-inteligencia-artificial"],
   faqs: [
     {
-      question: "Vocês só fazem anúncio?",
+      question: "Já tenho um site. Preciso começar do zero?",
       answer:
-        "Não. O foco é a presença digital ligada ao negócio: página, medição e conversão. Tráfego pago entra quando essa estrutura existe ou é construída junto.",
+        "Nem sempre. No diagnóstico, vemos o que funciona, o que vale corrigir e o que pode ser aproveitado. Só recomendamos refazer quando manter sai mais caro.",
     },
     {
-      question: "O que vem antes do tráfego?",
+      question: "Vocês também cuidam dos anúncios?",
       answer:
-        "Uma página que conduz, um próximo passo claro e eventos que mostram o que aconteceu. Sem isso, aquisição vira gasto sem leitura.",
+        "Sim, quando a página, a medição e o atendimento estão prontos para receber as visitas. Se faltar uma dessas partes, começamos por ela.",
     },
     {
-      question: "Vocês prometem vendas?",
+      question: "Meu site vai aparecer em primeiro no Google?",
       answer:
-        "Não. Organizamos a presença para captar, medir e converter demanda. Venda depende de oferta, operação e contexto — não de uma garantia nossa.",
+        "Não dá para garantir posição. Entregamos páginas rápidas, bem estruturadas e fáceis de o Google entender. O resultado também depende do conteúdo, da concorrência e do tempo.",
     },
     {
-      question: "SEO técnico resolve posicionamento sozinho?",
+      question: "Vocês garantem aumento nas vendas?",
       answer:
-        "Não. Ele trata base, performance e estrutura. Conteúdo, autoridade e concorrência continuam no jogo — e não inventamos posição.",
+        "Não. O site facilita o caminho até o contato ou a compra e mostra o que está funcionando. A venda também depende da oferta, do preço e do atendimento.",
     },
   ],
   cta: {
-    title: "A presença digital já conduz alguém?",
-    text: "Conte o que o site ou a campanha faz hoje. No diagnóstico, separamos vitrine, medição e o que ainda não deveria receber tráfego.",
+    title: "O que o seu site deveria trazer para você?",
+    text: "Conte o que você tem hoje e o que espera do site, da campanha ou da loja. No diagnóstico, mostramos por onde começar.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
     },
   },
   seo: {
-    title: "Web e Growth",
+    title: "Web e vendas digitais",
     description:
-      "Sites, e-commerce, SEO técnico, analytics e conversão para uma presença digital ligada ao negócio, sem tráfego isolado.",
+      "Criação de sites, páginas de campanha e lojas virtuais com medição de contatos e pedidos, da primeira visita à venda.",
   },
   composition: "funnel",
 } as const satisfies SolutionPage;

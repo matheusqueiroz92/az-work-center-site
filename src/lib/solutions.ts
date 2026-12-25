@@ -27,9 +27,7 @@ export function toServicePreview(solution: SolutionPage): ServicePreview {
     slug: solution.slug,
     href: solution.href,
     title: solution.title,
-    outcome: solution.preview.outcome,
-    summary: solution.preview.summary,
-    capabilities: solution.preview.capabilities,
+    homeSummary: solution.preview.homeSummary,
   };
 }
 

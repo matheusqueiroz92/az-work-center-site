@@ -22,6 +22,7 @@ export type HeadingLevel = (typeof headingLevels)[number];
 export type HeadingSize = keyof typeof headingSizes;
 export type HeadingAlign = "start" | "center";
 export type HeadingMaxWidth = keyof typeof headingMaxWidths;
+export type HeadingLayout = "stacked" | "split";
 
 export type SectionHeadingProps = {
   eyebrow?: ReactNode;
@@ -33,6 +34,7 @@ export type SectionHeadingProps = {
   as?: HeadingLevel;
   size?: HeadingSize;
   className?: string;
+  layout?: HeadingLayout;
 };
 
 const defaultSizeByLevel: Record<HeadingLevel, HeadingSize> = {
@@ -52,8 +54,42 @@ export function SectionHeading({
   as: Heading = "h2",
   size,
   className,
+  layout = "stacked",
 }: SectionHeadingProps) {
   const visualSize = size ?? defaultSizeByLevel[Heading];
+
+  if (layout === "split") {
+    return (
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-x-12",
+          headingMaxWidths[maxWidth],
+          className,
+        )}
+        data-section-heading="split"
+      >
+        {eyebrow ? (
+          <div className="lg:col-span-12">
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </div>
+        ) : null}
+        <Heading
+          id={id}
+          className={cn(
+            "text-foreground lg:col-span-7",
+            headingSizes[visualSize],
+          )}
+        >
+          {title}
+        </Heading>
+        {description ? (
+          <p className="text-lead text-muted-foreground max-w-text lg:col-span-4 lg:col-start-9 lg:self-start">
+            {description}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div

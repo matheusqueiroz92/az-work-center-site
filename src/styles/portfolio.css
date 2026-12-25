@@ -1,0 +1,252 @@
+/* Projetos: página /projetos e seções de projetos nas páginas de solução. */
+
+[data-portfolio-frame] {
+  container-name: portfolio;
+  container-type: inline-size;
+}
+
+[data-project] {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+[data-project-shot] {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+
+[data-project-shot] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+[data-project-empty] {
+  display: grid;
+  height: 100%;
+  padding: 1.5rem;
+  place-items: center;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+[data-project-text] {
+  min-width: 0;
+}
+
+[data-project-text] h2,
+[data-project-text] h3,
+[data-project-text] h4 {
+  margin-top: 0.4rem;
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-project-text] p {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[data-project-text] [data-project-kind] {
+  margin-top: 0;
+  font-size: var(--type-small);
+}
+
+[data-project-text] [data-project-work] {
+  color: var(--foreground);
+}
+
+[data-project-work] span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--type-small);
+}
+
+[data-project-text] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 0.75rem;
+}
+
+[data-projects-intro],
+[data-projects-close] {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+[data-project-featured] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* O print de sistema é mais largo que o de site. */
+[data-project-featured] [data-project-shot] {
+  aspect-ratio: 1917 / 938;
+}
+
+[data-project-list] {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-web-projects] {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Duas seções claras seguidas: o filete separa projetos e perguntas. */
+[data-solution-projects] + [data-solution-close] {
+  padding-top: 0;
+}
+
+[data-solution-projects] + [data-solution-close] [data-solution-close-frame] {
+  padding-top: var(--section-space-compact);
+}
+
+[data-partner-lead] {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-partner-systems] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--border);
+}
+
+[data-partner-systems] li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-partner-systems] h3,
+[data-partner-pages] > h3 {
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-partner-systems] p {
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[data-partner-pages] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+[data-partner-pages] > ul {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-top: 2rem;
+}
+
+[data-web-projects-more] {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+@container portfolio (min-width: 54rem) {
+  [data-projects-intro],
+  [data-projects-close] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: 3rem 5rem;
+  }
+
+  [data-project-featured] [data-project-text] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    column-gap: 5rem;
+  }
+
+  [data-project-featured] [data-project-text] > * {
+    grid-column: 1;
+  }
+
+  [data-project-featured] [data-project-work] {
+    grid-row: 2 / span 2;
+    grid-column: 2;
+  }
+
+  [data-partner-lead] [data-project] {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: end;
+  }
+
+  [data-partner-systems] li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 11rem;
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  [data-partner-pages] > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* A segunda coluna desce para a lista não parecer uma grade de cartões. */
+  [data-project-list] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5rem 3rem;
+    padding-bottom: 6rem;
+  }
+
+  [data-project-list] li:nth-child(even) {
+    transform: translateY(6rem);
+  }
+
+  /* Com número ímpar, o último item fica na coluna que não desce. */
+  [data-project-list]:has(> li:last-child:nth-child(odd)),
+  [data-project-list="pair"] {
+    padding-bottom: 0;
+  }
+
+  [data-project-list="pair"] li:nth-child(even) {
+    transform: none;
+  }
+}
+
+@container solution (min-width: 42rem) {
+  [data-web-projects] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 2rem;
+  }
+
+  [data-solution-projects="lead"] [data-web-projects] li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* O primeiro projeto abre a seção, com o texto ao lado da tela inteira. */
+@container solution (min-width: 64rem) {
+  [data-web-projects] {
+    gap: 5rem 4rem;
+  }
+
+  [data-solution-projects="lead"]
+    [data-web-projects]
+    li:first-child
+    [data-project] {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: end;
+  }
+}

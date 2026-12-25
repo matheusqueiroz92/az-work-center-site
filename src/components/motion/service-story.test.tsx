@@ -1,16 +1,12 @@
 /** @vitest-environment jsdom */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  ServiceStoryDiagram,
-  serviceStoryDiagramLabels,
-  serviceStoryGeometrySignatures,
-} from "@/components/motion/service-story-diagrams";
+import { ServiceStoryArt } from "@/components/motion/service-story-art";
 import {
   bindServiceStoryActiveList,
   bindServiceStoryLoader,
@@ -34,97 +30,22 @@ function readSource(relativePath: string) {
   return readFileSync(join(process.cwd(), "src", relativePath), "utf8");
 }
 
-describe("Service Story diagrams", () => {
-  it("cobre os quatro slugs com geometrias e rótulos distintos", () => {
-    const signatures = solutionSlugs.map(
-      (slug) => serviceStoryGeometrySignatures[slug],
-    );
-
-    expect(signatures).toHaveLength(4);
-    expect(new Set(signatures).size).toBe(4);
-
+describe("Service Story art", () => {
+  it("mostra a cena de cada solução como imagem decorativa", () => {
     for (const slug of solutionSlugs) {
-      const { container } = render(<ServiceStoryDiagram slug={slug} />);
-      const svg = container.querySelector("[data-service-story-diagram]");
-      const text = container.textContent ?? "";
+      const { container } = render(<ServiceStoryArt slug={slug} />);
+      const art = container.querySelector("[data-service-story-art]");
+      const image = art?.querySelector("img");
 
-      expect(svg?.getAttribute("data-service-story-diagram")).toBe(slug);
-      expect(svg?.getAttribute("aria-hidden")).toBe("true");
-      expect(svg?.getAttribute("focusable")).toBe("false");
-      expect(container.querySelectorAll("a, button, [tabindex]").length).toBe(
-        0,
-      );
-      expect(svg?.hasAttribute("data-service-diagram-active")).toBe(false);
-      expect(text).not.toMatch(/\bMVP\b/);
-      expect(text).not.toMatch(/Growth/);
-
-      for (const label of serviceStoryDiagramLabels[slug]) {
-        expect(text).toContain(label);
-      }
-    }
-
-    const { container: activeContainer } = render(
-      <ServiceStoryDiagram slug="sistemas-sob-medida" active />,
-    );
-
-    expect(
-      activeContainer
-        .querySelector("[data-service-story-diagram]")
-        ?.hasAttribute("data-service-diagram-active"),
-    ).toBe(true);
-  });
-
-  it("não conserva os diagramas genéricos de retângulos", () => {
-    const diagrams = readSource("components/motion/service-story-diagrams.tsx");
-    const section = readSource("components/home/services-section.tsx");
-
-    expect(diagrams).not.toMatch(/hub:5-left-modules\+center-column/);
-    expect(diagrams).not.toMatch(/flow:4-staggered-stages\+broken-path/);
-    expect(diagrams).not.toMatch(/scope:outer-field\+inner-release/);
-    expect(diagrams).not.toMatch(/channels:3-bands\+center-gap/);
-    expect(diagrams).not.toMatch(
-      /board:dados\+usuarios\+modulos\+integracoes\+nucleo-gestao/,
-    );
-    expect(diagrams).not.toMatch(/stages:descoberta>prototipo>mvp>evolucao/);
-    expect(diagrams).not.toMatch(
-      /roadmap:descoberta>prototipo>mvp-construcao>evolucao/,
-    );
-    expect(diagrams).not.toMatch(/\bMVP\b/);
-    expect(diagrams).not.toMatch(
-      /cycle:presenca>aquisicao>conversao>analise\+retorno/,
-    );
-    expect(section).not.toMatch(/M124 64 H156/);
-    expect(section).toMatch(/ServiceStoryDiagram/);
-    expect(section).toMatch(/sistemas-sob-medida/);
-  });
-
-  it("usa hierarquia de superfícies e bordas em vez de um único contorno", () => {
-    const diagrams = readSource("components/motion/service-story-diagrams.tsx");
-    const globals = readSource("styles/globals.css");
-
-    expect(diagrams).toMatch(/data-diagram-pane=\{level\}/);
-    expect(diagrams).toMatch(/level="shell"/);
-    expect(diagrams).toMatch(/\? "emphasis"/);
-    expect(diagrams).toMatch(/data-diagram-line/);
-    expect(diagrams).toMatch(/data-diagram-mark/);
-    expect(globals).toMatch(/--diagram-stroke-shell: 0\.52/);
-    expect(globals).toMatch(/--diagram-stroke-surface: 0\.22/);
-    expect(globals).toMatch(/--diagram-stroke-guide: 0\.18/);
-    expect(globals).toMatch(/\[data-diagram-pane="shell"\]/);
-    expect(globals).toMatch(/\[data-diagram-pane="surface"\]/);
-
-    for (const slug of solutionSlugs) {
-      const { container } = render(<ServiceStoryDiagram slug={slug} />);
-
+      expect(art?.getAttribute("data-service-story-art")).toBe(slug);
+      expect(art?.getAttribute("aria-hidden")).toBe("true");
+      expect(image?.getAttribute("alt")).toBe("");
+      expect(image?.getAttribute("src")).toContain(`atuacao-${slug}.webp`);
       expect(
-        container.querySelectorAll('[data-diagram-pane="shell"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        container.querySelectorAll("[data-diagram-pane]").length,
-      ).toBeGreaterThan(3);
-      expect(
-        container.querySelectorAll('[data-diagram-line="guide"]').length,
-      ).toBeGreaterThan(0);
+        existsSync(
+          join(process.cwd(), `public/media/home/atuacao-${slug}.webp`),
+        ),
+      ).toBe(true);
     }
   });
 });
@@ -339,7 +260,7 @@ describe("Service Story architecture", () => {
     expect(panel).toMatch(/import\("\.\/dom-animation"\)/);
     expect(panel).toMatch(/strict/);
     expect(panel).toMatch(/initial=\{false\}/);
-    expect(panel).toMatch(/active=\{slug === activeSlug\}/);
+    expect(panel).toMatch(/opacity: slug === activeSlug \? 1 : 0/);
     expect(panel).toMatch(/MutationObserver/);
     expect(panel).not.toMatch(/observeServiceStoryItems/);
     expect(panel).not.toMatch(/addEventListener\(["']scroll/);

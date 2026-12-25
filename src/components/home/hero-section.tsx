@@ -35,7 +35,18 @@ export function HeroSection() {
             size="h1"
             align="center"
             maxWidth="none"
-            eyebrow={homeHero.eyebrow}
+            eyebrow={
+              <span
+                data-hero-availability=""
+                className="inline-flex max-w-full flex-wrap items-center justify-center gap-2"
+              >
+                <span data-hero-availability-indicator="" aria-hidden="true">
+                  <span data-hero-availability-dot="" />
+                  <span data-hero-availability-ring="" aria-hidden="true" />
+                </span>
+                {homeHero.eyebrow}
+              </span>
+            }
             title={homeHero.title}
           />
           <p className="text-lead text-muted-foreground max-w-text text-pretty">

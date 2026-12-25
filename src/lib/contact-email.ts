@@ -40,16 +40,26 @@ export function buildContactInternalEmail(lead: ContactLead): {
 } {
   const rows: Array<[string, string]> = [
     ["Nome", lead.name],
-    ["Empresa", lead.company],
     ["E-mail", lead.email],
   ];
+
+  if (lead.company !== undefined) {
+    rows.splice(1, 0, ["Empresa", lead.company]);
+  }
 
   if (lead.phone !== undefined) {
     rows.push(["Telefone", lead.phone]);
   }
 
-  rows.push(["Tipo de necessidade", needLabel(lead.need)]);
+  if (lead.need !== undefined) {
+    rows.push(["Tipo de necessidade", needLabel(lead.need)]);
+  }
+
   rows.push(["Contexto", lead.message]);
+
+  if (lead.source === "solucoes") {
+    rows.push(["Origem", "/solucoes"]);
+  }
 
   const text = rows
     .map(([label, value]) => `${label}: ${textValue(value)}`)

@@ -36,16 +36,34 @@ describe("metadata", () => {
   });
 
   it("marca páginas ainda não aprovadas como noindex", () => {
-    const page = createPageMetadata("Soluções", "Description das soluções.");
+    const page = createPageMetadata(
+      "Soluções",
+      "Description das soluções.",
+      "/solucoes",
+    );
     const unpublished = createUnpublishedMetadata(
       "Privacidade",
       "Política ainda não aprovada.",
     );
 
-    expect(page).toEqual({
+    expect(page.robots).toBeUndefined();
+    expect(page).toMatchObject({
       title: "Soluções",
       description: "Description das soluções.",
     });
     expect(unpublished.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("define endereço canônico e imagem de compartilhamento por página", () => {
+    const home = createHomeMetadata();
+    const page = createPageMetadata("Sobre", "Quem conduz.", "/sobre");
+
+    expect(home.alternates?.canonical).toBe("/");
+    expect(page.alternates?.canonical).toBe("/sobre");
+    expect(page.openGraph).toMatchObject({
+      title: "Sobre | AZ Work Center",
+      url: "/sobre",
+      images: [{ width: 1200, height: 630 }],
+    });
   });
 });

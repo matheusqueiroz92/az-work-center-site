@@ -77,7 +77,7 @@ export function ContactSuccessToast({
         "border-border bg-background text-foreground",
         "flex w-full flex-col gap-3 border p-4 shadow-sm",
         // Hide when scripting is unavailable; the inline status covers that path.
-        "[@media(scripting:none)]:hidden",
+        "noscript:hidden",
         // Mobile: in-flow next to the submit control (DOM placement in the form).
         // Desktop: fixed corner, outside the editorial column.
         "md:fixed md:right-6 md:bottom-6 md:z-50 md:max-w-sm",

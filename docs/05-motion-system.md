@@ -65,6 +65,29 @@ Estado vigente do Épico 5 na Home:
 
 Não entram nesta entrega: Section Reveal (5.2), Case Preview (5.5), Metric Transition (5.6) e Page Transition (5.10).
 
+### 5.0 Montagem das aberturas internas
+
+Cada abertura tem um movimento próprio, dura cerca de 3 s e toca uma vez. A peça vermelha entra sempre por último. A exceção é Automação, que tem um ciclo contínuo.
+
+- Como trabalhamos: os quatro degraus surgem um a um e cada um recebe o seu bloco.
+- Sobre: a estação se monta, o código aparece linha por linha e o site surge no celular.
+- Produtos digitais e SaaS: a barra e o menu deslizam para o painel, as próximas peças se afastam para o lado e a primeira versão, vermelha, encaixa.
+- Web e vendas digitais: as visitas chegam pela esquerda, as três janelas se abrem no sentido do caminho e o pedido, vermelho, sai da última.
+- Sistemas sob demanda: os quatro módulos chegam separados, um de cada lado, deslizam até se juntar sobre a base, e o núcleo vermelho desce e trava o conjunto.
+- Automação e IA aplicada: ciclo de 4,8 s, sem emenda. Blocos soltos chegam à esteira, um braço robótico passa cada um para a esteira de saída e o portal vermelho entrega o bloco pronto. O último quadro continua no primeiro.
+
+Regras comuns:
+
+- As peças vêm da mesma cena 3D, reunidas em uma imagem WebP (`hero-parts.webp`). No fim, a ilustração completa assume o lugar delas.
+- Só `transform` e `opacity`, em CSS. `HeroBuild` apenas espera as peças carregarem e a arte entrar na tela.
+- Movimento reduzido, falha ou demora acima de 3 s mostram a ilustração parada. Sem JavaScript, ela aparece sozinha.
+
+Regras do ciclo (`HeroLoop`):
+
+- WebM VP9 e MP4 H.264, 1052×750, cerca de 320 KB cada. O navegador baixa só um. A imagem parada é o primeiro quadro.
+- Pausa fora da tela e com a aba oculta. Há um botão de pausar, porque o movimento dura mais de 5 s (WCAG 2.2.2).
+- Movimento reduzido, economia de dados ou falha mantêm a imagem parada, sem baixar o vídeo quando a preferência já é conhecida.
+
 ### 5.1 Hero Assembly
 
 Entregue no Épico 5 e corrigido depois: mídia 3D Full HD no fundo da Hero, câmera estática. O texto aprovado permanece HTML centralizado. Sem stagger de H1, sem fade de seções e sem Motion no First Load. Sem scale, rotação, translate ou parallax da mídia.
@@ -84,6 +107,8 @@ Nesse caso monta `<video>` com WebM VP9 e MP4 H.264 (`/media/hero/az-hero-transf
 
 A iluminação vermelha continua como um único halo CSS (`HeroInteractiveGlow`). O acompanhamento do ponteiro só existe com `(hover: hover) and (pointer: fine)` e movimento permitido. Sem JavaScript, em touch ou com reduced motion, o halo fica estático no centro. O halo é a única interação de ponteiro da Hero.
 
+A eyebrow da Hero é um indicador de disponibilidade: círculo sólido de 8 px em `--success` e um anel que nasce no mesmo centro. Só o anel anima, em loop de 2,2 s (`--hero-availability-pulse`, variável local da Hero; as durações globais param em 900 ms) com `--ease-standard`, usando apenas `transform` e `opacity`. O anel cresce até 20 px e some. O círculo central não se move. Sem JavaScript, sem Motion e sem Client Component novo. A Home permanece estática. Com `prefers-reduced-motion: reduce`, `animation-name: none` e `transform: none`; o anel fica oculto e o círculo com o texto “Disponíveis para novos projetos” continuam visíveis.
+
 ### 5.2 Section Reveal
 
 Não implementado (D-019). O catálogo original previa opacity/Y de 420 ms; a Home não usa fade-up nem stagger de listas.
@@ -95,13 +120,15 @@ SVG com `pathLength 0 → 1`. Uso em:
 - método;
 - transição para CTA final.
 
-Máximo de duas linhas AZ na Home: Processo e CTA. A Hero deixou de usar line-draw; a mídia 3D ocupa esse momento. O Service Story é um painel de leitura, não uma terceira linha AZ. Deve ser decorativa e `aria-hidden`.
+Máximo de duas linhas AZ na Home: Processo e CTA. A Hero deixou de usar line-draw; a mídia 3D ocupa esse momento. O Service Story é um painel de leitura, não uma terceira linha AZ. Deve ser decorativa e `aria-hidden`. A `FinalCtaSection` não anima painel, campos, botão nem mensagens; o único enhancement dessa seção é a `CtaLine`. Com `prefers-reduced-motion: reduce`, a copy e o formulário permanecem visíveis.
 
-A `ProcessSection` é uma esteira Server: um único `<ol>` com quatro estações. No desktop (`≥1024px`) a narrativa é o PNG oficial (`/media/process/process-narrative.png`, 2172×724, via `next/image`); o trilho e os nós em 12,5% / 37,5% / 62,5% / 87,5% alinham-se aos quatro quartos da imagem. Uma camada-base cinza e uma camada vermelha idêntica (trilho + quatro nós) compartilham a mesma geometria; só a vermelha é revelada por `clip-path` horizontal na View Timeline nomeada (`--process-progress`, faixa `contain 42%` → `exit 52%`). Números e títulos mudam de cor depois do nó correspondente, com os mesmos percentuais da faixa. A imagem permanece estática. Sem listener novo, sem Motion em `src/components/home` e sem animações independentes de nó.
+A `ProcessSection` é uma esteira Server: um único `<ol>` com quatro estações. No desktop (`≥1024px`) a narrativa tem quatro ilustrações (`/media/home/metodo-*.webp`), uma por etapa; o trilho e os nós em 12,5% / 37,5% / 62,5% / 87,5% alinham-se às quatro colunas. Uma camada-base cinza e uma camada vermelha idêntica (trilho + quatro nós) compartilham a mesma geometria; só a vermelha é revelada por `clip-path` horizontal na View Timeline nomeada (`--process-progress`, faixa `contain 42%` → `exit 52%`). Números e títulos mudam de cor depois do nó correspondente, com os mesmos percentuais da faixa. As ilustrações permanecem estáticas. Sem listener novo, sem Motion em `src/components/home` e sem animações independentes de nó.
 
 No mobile e no tablet (`<1024px`) o mesmo PNG é recortado por overflow para mostrar um quarto por etapa. O trilho vertical usa duas camadas geométricas idênticas (linha + quatro nós): a cinza permanece visível; a vermelha é revelada de cima para baixo por um único `clip-path: inset(...)` na View Timeline `--process-progress-mobile` (eixo `block`, subject `[data-process-mobile-set]`, faixa `entry 45%` → `cover 66%`). Um nó só fica vermelho quando o preenchimento alcança a posição dele. Sem carousel, sem rolagem horizontal e sem segunda ilha Client.
 
 Sem JavaScript ou com `prefers-reduced-motion: reduce`, o conteúdo textual permanece visível, o trilho e a composição ficam no estado final/estático e não há translação.
+
+A `EngagementSection` não tem diagrama, ramificação nem animação própria. Os quatro formatos são uma lista editorial estática. O CTA segue o preenchimento já usado em Atuação e Processo.
 
 ### 5.4 Service Story
 
@@ -136,11 +163,15 @@ Somente para métricas aprovadas. Número pode contar uma vez, mas o valor final
 
 ### 5.7 Header Behavior
 
-Header sticky Server, sem hide-on-scroll (D-018). Chrome externo transparente, sem borda inferior nem sombra. A moldura interna usa tinta escura sutil, `backdrop-filter` moderado e borda de baixa opacidade (D-049). Na Home, o Header fica `fixed` sobre a Hero via `data-header-overlay` (D-050); nas páginas internas permanece sticky no fluxo. Em `prefers-reduced-motion`, o blur some e o fundo fica mais opaco. Âncoras continuam compensadas com `scroll-padding-top`.
+Header sticky Server, sem hide-on-scroll (D-018). Chrome externo transparente, sem borda inferior nem sombra. A moldura interna usa tinta escura sutil, `backdrop-filter` moderado e borda de baixa opacidade (D-049). Na Home e no índice `/solucoes`, o Header fica `fixed` e transparente sobre a abertura via `data-header-overlay` (D-050); a moldura flutua sem faixa sólida. As demais páginas internas permanecem com o Header sticky no fluxo. Em `prefers-reduced-motion`, o blur some e o fundo fica mais opaco. Âncoras continuam compensadas com `scroll-padding-top`.
+
+Na Hero de `/solucoes`, a foto dos módulos começa apagada e o módulo vermelho acende uma vez. A camada apagada usa o mesmo arquivo e só muda de opacidade, em CSS, dentro de `prefers-reduced-motion: no-preference`. Não há blur, parallax, escala ou Motion. No desktop, o Header flutua sobre a Hero e a arte horizontal é full-bleed em `min-height: 100svh`, sem transformação. Abaixo de 1024 px a Hero pode crescer além da viewport quando a copy não cabe. O numeral “04” e a animação `solutions-mark-in` foram removidos. O link “Explorar as soluções” rola com `scroll-behavior: smooth` em `html` somente dentro de `prefers-reduced-motion: no-preference`. Em `reduce`, a navegação é imediata (`scroll-behavior: auto`). A compensação do Header sticky é única: `scroll-padding-top: var(--header-height)` em `html`. `#ofertas` não soma `scroll-margin`.
+
+Na seção `#ofertas`, a coluna visual sticky é transparente e os módulos com alpha ficam sobre `var(--az-paper-50)`. A troca usa `IntersectionObserver` e escolhe a frente que cruza a linha de leitura, por volta de 42% da altura da viewport. O crossfade é apenas `opacity`, em `--duration-fast`, sem deslocamento, escala, parallax ou listener de `scroll`. Como só uma frente pode conter essa linha, o índice não oscila. Em `prefers-reduced-motion: reduce`, a troca é imediata. Sem JavaScript, a primeira arte permanece. Abaixo de 1024 px não há sticky nem troca: cada frente traz a própria imagem no fluxo, sobre o papel.
 
 ### 5.8 Accordion
 
-240–320 ms. Ícone gira 90/180 graus. Conteúdo usa clip/grid rows ou biblioteca acessível. Reduced motion: instantâneo.
+O Accordion do FAQ usa `--duration-fast` e `--ease-standard` só em `color`, `border-color` e `background-color` do marcador. Não gira, não escala e não anima altura. O conteúdo permanece no DOM. Em reduced motion, a troca de estado é instantânea.
 
 A `ProblemSection` da Home usa disclosure nativo exclusivo (`details[name="problemas-home"]`): o primeiro item começa aberto, abrir outro fecha o anterior e o usuário pode deixar todos fechados. Animação CSS-only, 240 ms em `opacity`/`transform`, sem ilha Client nem JavaScript de accordion.
 
@@ -157,6 +188,10 @@ A `ServicesSection` reusa o mesmo padrão só abaixo de 1024 px (`details[name="
 ### 5.10 Page Transition
 
 Não implementado no Épico 5: não há `template.tsx`, View Transitions nem `AnimatePresence` de rota. Continua opcional após o MVP. Preferir transição curta por opacity/clip, preservando foco e posição esperada. A View Transition API pode ser avaliada progressivamente, mas não deve comprometer navegação, anúncio de leitores de tela ou compatibilidade.
+
+### 5.11 Instrumento de regra e contexto
+
+Na seção de aderência de `/solucoes/automacao-inteligencia-artificial`, o ponteiro do instrumento ilustra a busca de equilíbrio entre regra conhecida e contexto humano. Uma ilha Client isolada usa Motion, `useInView` e `motion.g`: ao atingir 45% de visibilidade, o ponteiro percorre um arco amplo entre os dois polos e faz oscilações progressivamente menores até retornar ao centro. A sequência dura duas vezes `--duration-narrative` e usa a curva forte de movimento `ease-in-out` (`0.77, 0, 0.175, 1`). A execução ocorre uma vez, usa apenas `transform` e carrega `domAnimation` por `LazyMotion`. Não há loop nem listener manual de scroll. O SVG é decorativo e todo o sentido permanece no texto HTML. Com redução de movimento, `MotionConfig` e `useReducedMotion` mantêm o ponteiro centralizado.
 
 ## 6. Efeitos proibidos
 

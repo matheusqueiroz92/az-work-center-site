@@ -1,17 +1,19 @@
 import Image from "next/image";
 
-export const processNarrativeSrc = "/media/process/process-narrative.png";
-export const processNarrativeWidth = 2172;
-export const processNarrativeHeight = 724;
+/* Uma ilustração por etapa, na ordem de `homeMethod.steps`. */
+export const processMarks = [
+  "/media/home/metodo-entender.webp",
+  "/media/home/metodo-definir.webp",
+  "/media/home/metodo-construir.webp",
+  "/media/home/metodo-evoluir.webp",
+] as const;
 
-const processCrops = ["1", "2", "3", "4"] as const;
-
-function ProcessNarrativeImage({ sizes }: { sizes: string }) {
+function ProcessMark({ src, sizes }: { src: string; sizes: string }) {
   return (
     <Image
-      src={processNarrativeSrc}
-      width={processNarrativeWidth}
-      height={processNarrativeHeight}
+      src={src}
+      width={720}
+      height={520}
       alt=""
       aria-hidden="true"
       draggable={false}
@@ -28,26 +30,31 @@ export function ProcessNarrative() {
       aria-hidden="true"
       className="pointer-events-none"
     >
-      <ProcessNarrativeImage sizes="(min-width: 1024px) min(1280px, calc(100vw - 4rem)), 100vw" />
+      {processMarks.map((src) => (
+        <ProcessMark
+          key={src}
+          src={src}
+          sizes="(min-width: 80rem) 19rem, (min-width: 64rem) 23vw, 1px"
+        />
+      ))}
     </div>
   );
 }
 
 export function ProcessStationMark({ index }: { index: number }) {
-  const crop = processCrops[index];
+  const src = processMarks[index];
 
-  if (!crop) {
+  if (!src) {
     return null;
   }
 
   return (
     <div
-      data-process-mark=""
-      data-process-crop={crop}
+      data-process-mark={String(index + 1)}
       aria-hidden="true"
       className="pointer-events-none"
     >
-      <ProcessNarrativeImage sizes="(max-width: 1023px) 480px, 1px" />
+      <ProcessMark src={src} sizes="(min-width: 64rem) 1px, 15rem" />
     </div>
   );
 }

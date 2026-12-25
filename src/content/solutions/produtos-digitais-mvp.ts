@@ -2,23 +2,142 @@ import type { SolutionPage } from "@/types/content";
 
 export const produtosDigitaisMvp = {
   slug: "produtos-digitais-mvp",
-  title: "Produtos digitais",
-  shortTitle: "Produtos digitais",
+  title: "Produtos digitais e SaaS",
+  shortTitle: "Produtos digitais e SaaS",
   href: "/solucoes/produtos-digitais-mvp",
   preview: {
-    outcome:
-      "Transformamos ideias em produtos digitais validáveis, da descoberta à primeira versão funcional, com uma base técnica preparada para evoluir.",
-    summary:
-      "Da compreensão da ideia à base que pode crescer: descoberta, primeira versão e evolução, sem tratar o primeiro release como produto acabado.",
+    homeSummary:
+      "Transformamos ideias em MVPs, produtos digitais e plataformas SaaS preparados para validar, lançar e evoluir.",
+    indexLead:
+      "Transformamos ideias em produtos digitais validáveis, de MVPs a plataformas SaaS, com uma base técnica preparada para evoluir.",
+    indexDetail:
+      "Trabalhamos da descoberta à primeira versão funcional, validando a proposta antes de ampliar o investimento.",
     capabilities: [
       "Descoberta e validação",
-      "Primeira versão funcional",
-      "Evolução contínua",
+      "MVP e primeira versão funcional",
+      "Plataformas SaaS e evolução contínua",
     ],
   },
   intro: {
-    headline: "Do problema ao primeiro recorte que dá para aprender.",
-    text: "Ajudamos na descoberta, no protótipo navegável, na arquitetura, no MVP, em produtos SaaS e na manutenção depois do primeiro release. O MVP é um recorte com critério — não o produto inteiro no primeiro ciclo nem uma garantia de validação comercial.",
+    headline: "Tire seu produto do papel sem construir tudo de uma vez.",
+    text: "Criamos MVPs e plataformas SaaS a partir de uma primeira versão enxuta, pronta para uso real e preparada para crescer.",
+  },
+  productNarrative: {
+    firstVersion: {
+      eyebrow: "A primeira versão",
+      title: "Comece pelo que alguém já consegue usar.",
+      text: "A primeira versão resolve um problema por inteiro, para um público definido. O restante fica planejado e entra quando o uso mostrar que faz falta.",
+      now: {
+        title: "Entra agora",
+        items: [
+          "O caminho principal, do primeiro acesso ao resultado",
+          "Os dados e os acessos que esse caminho exige",
+          "Uma base técnica preparada para receber o que vem depois",
+        ],
+      },
+      later: {
+        title: "Fica para depois",
+        items: [
+          "Funções que ainda não têm quem use",
+          "Relatórios, perfis e integrações que não impedem o primeiro uso",
+          "Versões para outros públicos e plataformas",
+        ],
+      },
+    },
+    phases: {
+      eyebrow: "Do protótipo ao SaaS",
+      title: "O produto cresce quando o uso pede.",
+      text: "Nem toda ideia precisa passar pelas três etapas. Começamos pela que responde à sua dúvida de agora.",
+      prototype: {
+        question: "A ideia faz sentido?",
+        title: "Protótipo navegável",
+        description:
+          "Definimos o problema e o público e desenhamos as telas. Você percorre o caminho e ajusta o que for preciso antes de desenvolver.",
+      },
+      mvp: {
+        question: "As pessoas usam?",
+        title: "MVP",
+        description:
+          "A primeira versão funciona de verdade, com poucas funções. A arquitetura já considera o que pode vir depois.",
+      },
+      saas: {
+        question: "O produto está pronto para crescer?",
+        title: "Plataforma SaaS",
+        description:
+          "Com o uso confirmado, entram contas, níveis de acesso e operação contínua. Correções, melhorias e novas funções seguem depois do lançamento.",
+      },
+      caption: "Telas de demonstração de um produto fictício de agendamento.",
+    },
+    situations: {
+      eyebrow: "Quando faz sentido",
+      title: "Talvez você esteja em uma destas situações.",
+      text: "O ponto de partida muda, e nenhuma delas exige que o produto inteiro já esteja definido.",
+      items: [
+        {
+          situation: "A ideia é boa, mas tenta resolver tudo de uma vez.",
+          phase: "prototype",
+          start: "Comece pelo protótipo",
+          description:
+            "Escolhemos um problema e um público e mostramos o caminho em telas.",
+        },
+        {
+          situation: "Cada pessoa do time imagina um produto diferente.",
+          phase: "prototype",
+          start: "Comece pelo protótipo",
+          description:
+            "Todos percorrem as mesmas telas e decidem antes de investir no desenvolvimento.",
+        },
+        {
+          situation: "O plano é lançar só quando tudo estiver pronto.",
+          phase: "mvp",
+          start: "Comece pelo MVP",
+          description:
+            "Separamos o que já resolve o problema e colocamos essa parte em uso primeiro.",
+        },
+        {
+          situation: "O sistema que a empresa usa poderia atender outras.",
+          phase: "saas",
+          start: "Comece pela plataforma",
+          description:
+            "Avaliamos o que já existe e preparamos contas, acessos e estrutura para novos clientes.",
+        },
+      ],
+    },
+    afterLaunch: {
+      eyebrow: "Depois do lançamento",
+      title: "O lançamento mostra o que fazer em seguida.",
+      text: "Podemos continuar com você depois da estreia. Cada ciclo parte do uso real do produto e termina com uma versão melhor.",
+      steps: [
+        {
+          title: "Observar o uso",
+          description:
+            "Vemos por onde as pessoas passam, onde param e o que pedem.",
+        },
+        {
+          title: "Corrigir e ajustar",
+          description:
+            "Falhas e pontos de dúvida são resolvidos antes de entrar algo novo.",
+        },
+        {
+          title: "Acrescentar a próxima função",
+          description:
+            "Ela entra na mesma base, sem refazer o que já funciona. E o ciclo recomeça.",
+        },
+      ],
+      note: "O formato do acompanhamento é combinado na proposta.",
+    },
+    projects: {
+      eyebrow: "Produtos no ar",
+      title: "Conheça plataformas que já desenvolvemos.",
+      text: "Duas plataformas por assinatura, feitas para a rotina de clínicas e consultórios.",
+      allLabel: "Ver todos os projetos",
+    },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      ctaEyebrow: "Próximo passo",
+      relatedTitle: "Também pode fazer sentido",
+      related: [{ slug: "sistemas-sob-medida" }, { slug: "web-growth" }],
+    },
   },
   symptoms: [
     {
@@ -144,45 +263,41 @@ export const produtosDigitaisMvp = {
       },
     ],
   },
-  relatedSlugs: [
-    "sistemas-sob-medida",
-    "web-growth",
-    "automacao-inteligencia-artificial",
-  ],
+  relatedSlugs: ["sistemas-sob-medida", "web-growth"],
   faqs: [
     {
       question: "MVP é um produto inacabado?",
       answer:
-        "Não. É um recorte com critério: o suficiente para alguém usar e o time aprender. Incompleto sem critério não é MVP — é só falta de definição.",
+        "Não. É uma versão pequena, mas completa: resolve um problema do começo ao fim para um público definido. O que fica de fora é decidido com você antes de começar.",
     },
     {
-      question: "Vocês entregam o aplicativo inteiro no primeiro ciclo?",
+      question: "Vocês entregam o produto inteiro na primeira etapa?",
       answer:
-        "Não. O objetivo do primeiro ciclo é o recorte validável. O produto maior entra em evolução, quando o uso real mostrar o que importa.",
+        "Não. A primeira etapa coloca em uso a parte que já resolve o problema. O restante entra depois, conforme o uso mostrar o que faz falta.",
     },
     {
-      question: "O MVP garante que a ideia vai funcionar no mercado?",
+      question: "O MVP garante que a ideia vai dar certo?",
       answer:
-        "Não. Ele organiza o aprendizado. Validação comercial depende de uso, contexto e decisões de vocês — não de uma promessa nossa.",
+        "Não. Ele mostra cedo como as pessoas reagem ao produto, antes de um investimento maior. O resultado comercial também depende do mercado, da divulgação e das decisões de vocês.",
     },
     {
       question: "E depois do lançamento?",
       answer:
-        "Podemos acompanhar manutenção e evolução. O formato depende do que foi construído e entra na proposta.",
+        "Podemos acompanhar a manutenção e a evolução do produto. O formato depende do que foi construído e é combinado na proposta.",
     },
   ],
   cta: {
-    title: "A ideia já tem um primeiro recorte?",
-    text: "Conte o problema e o que vocês querem aprender primeiro. No diagnóstico, separamos o recorte do produto inteiro.",
+    title: "Qual problema seu produto vai resolver primeiro?",
+    text: "Conte a ideia e para quem ela é. No diagnóstico, ajudamos a separar a primeira versão do que pode esperar.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
     },
   },
   seo: {
-    title: "Produtos digitais e MVPs",
+    title: "Produtos digitais e SaaS",
     description:
-      "Descoberta, MVP e evolução de produtos digitais e SaaS, com recorte validável e base técnica para crescer.",
+      "Criação de MVPs, produtos digitais e plataformas SaaS a partir de uma primeira versão enxuta, pronta para uso real e preparada para crescer.",
   },
   composition: "scope",
 } as const satisfies SolutionPage;

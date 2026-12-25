@@ -36,20 +36,40 @@ describe("institutional pages", () => {
 
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.querySelector("main")?.id).toBe("conteudo");
-    expect(text).toContain(howWeWork.diagnosis.text);
-    expect(text).toContain(howWeWork.discovery.title);
+    for (const stage of howWeWork.path.stages) {
+      expect(text).toContain(stage.text);
+      expect(text).toContain(stage.delivery);
+    }
+    expect(
+      container.querySelectorAll("#caminho-do-projeto ol > li"),
+    ).toHaveLength(4);
+    for (const item of [
+      ...howWeWork.agreements.scope.items,
+      ...howWeWork.agreements.items,
+    ]) {
+      expect(text).toContain(item.title);
+      expect(text).toContain(item.description);
+    }
+    for (const option of howWeWork.contracting.options) {
+      expect(text).toContain(option.title);
+      expect(text).toContain(option.fit);
+      expect(text).toContain(option.flow);
+    }
+    for (const principle of howWeWork.contracting.principles.items) {
+      expect(text).toContain(principle);
+    }
     expect(text).not.toMatch(/tabela de preço|em breve/i);
     expect(text).not.toMatch(/\d+\s*dias úteis/i);
   });
 
-  it("conta a história familiar sem foto, currículo ou credencial inventada", () => {
+  it("conta a história familiar sem currículo ou credencial inventada", () => {
     const { getAllByRole, getByText, container, queryByText } = render(
       <AboutPage />,
     );
     const text = container.textContent ?? "";
 
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(getByText(about.sections[0]!.title)).toBeTruthy();
+    expect(getByText(about.history.title)).toBeTruthy();
     expect(text).toContain("abril de 2020");
     expect(text).toContain("Gildásio");
     expect(text).toContain("AZ News");
@@ -57,12 +77,12 @@ describe("institutional pages", () => {
     expect(text).toContain(
       "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria.",
     );
-    expect(text).toContain(
-      "não integra o portfólio de soluções tecnológicas apresentado neste site",
-    );
+    expect(text).toContain("o portal foi desenvolvido por nós");
     expect(text).not.toMatch(/não é cliente da AZ Work Center/i);
     expect(queryByText(/bacharel|certificado|linkedin/i)).toBeNull();
-    expect(container.querySelector("img")).toBeNull();
+    expect(
+      container.querySelectorAll("img:not([alt='']):not([alt^='Foto de '])"),
+    ).toHaveLength(0);
     expect(text).not.toMatch(/currículo|especialista número/i);
   });
 
@@ -82,28 +102,127 @@ describe("institutional pages", () => {
       ).toBeTruthy();
       expect(section?.textContent).toContain(founder.role);
       expect(section?.textContent).toContain(founder.bio);
+      for (const area of founder.areas) {
+        expect(section?.textContent).toContain(area);
+      }
     }
 
     expect(
-      container.textContent?.split(about.foundersSection.note),
-    ).toHaveLength(2);
-    expect(section?.querySelector("img")).toBeNull();
+      [...(section?.querySelectorAll("img") ?? [])].map((image) =>
+        image.getAttribute("alt"),
+      ),
+    ).toEqual(about.founders.map((founder) => `Foto de ${founder.name}`));
   });
 
-  it("não ativa o Header overlay nas páginas internas", () => {
+  it("usa o Header sobreposto em Como trabalhamos e em Sobre", () => {
     const about = render(<AboutPage />);
     const howWeWorkPage = render(<HowWeWorkPage />);
+    const aboutMain = about.container.querySelector("main");
+    const howWeWorkMain = howWeWorkPage.container.querySelector("main");
 
-    expect(about.container.querySelector("main")?.id).toBe("conteudo");
+    expect(aboutMain?.hasAttribute("data-header-overlay")).toBe(true);
+    expect(howWeWorkMain?.hasAttribute("data-header-overlay")).toBe(true);
+  });
+
+  it("fecha Como trabalhamos com perguntas, chamada e as quatro soluções", () => {
+    const { container } = render(<HowWeWorkPage />);
+    const close = container.querySelector("#fechamento");
+
+    expect(close?.getAttribute("data-surface")).toBe("dark");
+    expect(close?.textContent).toContain(howWeWork.cta.title);
+    for (const faq of howWeWork.faqs) {
+      expect(close?.textContent).toContain(faq.question);
+    }
     expect(
-      about.container
-        .querySelector("main")
-        ?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
-    expect(
-      howWeWorkPage.container
-        .querySelector("main")
-        ?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
+      close?.querySelectorAll("[data-close='related'] a[href^='/solucoes/']"),
+    ).toHaveLength(4);
+  });
+
+  it("abre Sobre como página informativa, sem botões", () => {
+    const { container } = render(<AboutPage />);
+    const opening = container.querySelector("[data-about-opening]");
+
+    expect(opening?.querySelector("h1")?.textContent).toBe(
+      about.intro.headline,
+    );
+    expect(opening?.textContent).toContain("Vitória da Conquista");
+    expect(opening?.querySelectorAll("img[alt='']")).toHaveLength(2);
+    expect(opening?.querySelector("a[href='/contato'], button")).toBeNull();
+  });
+
+  it("conta a história em ordem, da origem até hoje", () => {
+    const { container } = render(<AboutPage />);
+    const items = [...container.querySelectorAll("#historia ol > li")];
+
+    expect(items).toHaveLength(about.history.moments.length);
+    about.history.moments.forEach((moment, index) => {
+      expect(items[index]?.textContent).toContain(moment.when);
+      expect(items[index]?.querySelector("h3")?.textContent).toBe(moment.title);
+    });
+  });
+
+  it("reúne princípios e região de atuação em Como pensamos", () => {
+    const { container } = render(<AboutPage />);
+    const beliefs = container.querySelector("#como-pensamos");
+
+    expect(beliefs?.textContent).toContain(about.beliefs.region.title);
+    expect(beliefs?.querySelectorAll("ul > li")).toHaveLength(
+      about.beliefs.principles.length,
+    );
+  });
+
+  it("deixa uma única chamada para contato no fim de Sobre", () => {
+    const { container } = render(<AboutPage />);
+    const calls = [...container.querySelectorAll("a[href='/contato']")];
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.closest("#conversa")).toBeTruthy();
+    expect(container.querySelector("main")?.lastElementChild?.id).toBe(
+      "conversa",
+    );
+  });
+
+  it("identifica a página pelo eyebrow, sem breadcrumb", () => {
+    for (const [page, name] of [
+      [<HowWeWorkPage key="como" />, howWeWork.title],
+      [<AboutPage key="sobre" />, about.title],
+    ] as const) {
+      const { container, unmount } = render(page);
+
+      expect(
+        container.querySelector('nav[aria-label="Navegação estrutural"]'),
+      ).toBeNull();
+      expect(container.querySelector("main p")?.textContent).toBe(name);
+      unmount();
+    }
+  });
+
+  it("não repete a mesma ilustração em Como trabalhamos e em Sobre", () => {
+    const { container } = render(
+      <>
+        <HowWeWorkPage />
+        <AboutPage />
+      </>,
+    );
+    const sources = [...container.querySelectorAll("img")].map((image) =>
+      image.getAttribute("src"),
+    );
+
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+
+  it("abre Como trabalhamos com o percurso ilustrado e uma âncora válida", () => {
+    const { container, getByRole } = render(<HowWeWorkPage />);
+    const hero = container.querySelector(
+      "[data-solution-hero='como-trabalhamos']",
+    );
+    const next = getByRole("link", { name: "Ver como funciona" });
+
+    expect(hero?.querySelector("h1")?.textContent).toBe(
+      howWeWork.intro.headline,
+    );
+    expect(hero?.querySelectorAll("img[alt='']")).toHaveLength(2);
+    expect(hero?.textContent).not.toContain("Soluções");
+    expect(container.querySelector(next.getAttribute("href")!)).toBeTruthy();
   });
 });

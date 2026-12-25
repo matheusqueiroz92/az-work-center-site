@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ServiceStoryArt } from "@/components/motion/service-story-art";
 import { homeServices } from "@/content/home";
 import type { ServicePreview } from "@/types/content";
 
@@ -78,27 +79,20 @@ export function ServiceOffer({
           <ServiceMarker />
         </summary>
         <p data-service-copy="" className="text-body text-muted-foreground">
-          {service.outcome}
+          {service.homeSummary}
         </p>
         <div data-service-body="">
-          <p
-            data-service-fronts=""
-            className="text-label font-semibold uppercase"
-          >
-            {homeServices.frontsLabel}
-          </p>
-          <ul data-service-capabilities="">
-            {service.capabilities.map((capability) => (
-              <li key={capability} data-service-capability="">
-                {capability}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 max-w-sm lg:hidden">
+            <ServiceStoryArt
+              slug={service.slug}
+              sizes="(min-width: 64rem) 1px, 92vw"
+            />
+          </div>
           <Link
             href={service.href}
             data-service-cta=""
             aria-label={ctaName}
-            className="text-small min-h-touch border-border mt-6 inline-flex items-center gap-2 rounded-xs border px-4 py-2 font-semibold"
+            className="text-small min-h-touch border-border mt-5 inline-flex items-center gap-2 rounded-xs border px-4 py-2 font-semibold"
           >
             <span>{homeServices.ctaLabel}</span>
             <ServiceCtaArrow />

@@ -6,10 +6,12 @@ export const automacaoInteligenciaArtificial = {
   shortTitle: "Automação e IA",
   href: "/solucoes/automacao-inteligencia-artificial",
   preview: {
-    outcome:
-      "Automatizamos tarefas repetitivas e aceleramos atendimento, análise e decisão com IA aplicada e validação humana — para liberar tempo, não substituir a equipe.",
-    summary:
-      "Automações e inteligência artificial com validação humana — para liberar tempo, não para substituir a equipe.",
+    homeSummary:
+      "Automatizamos tarefas e aplicamos IA com validação humana para liberar tempo e acelerar atendimento, análise e decisão.",
+    indexLead:
+      "Automatizamos tarefas repetitivas e aplicamos IA em atendimento, documentos, análise e busca de informações, com validação humana nos pontos críticos.",
+    indexDetail:
+      "As soluções podem conectar ferramentas, organizar bases de conhecimento e acelerar rotinas administrativas e comerciais sem substituir a equipe.",
     capabilities: [
       "Automação de atendimento",
       "Integração entre ferramentas",
@@ -17,31 +19,118 @@ export const automacaoInteligenciaArtificial = {
     ],
   },
   intro: {
-    headline: "Automatizar o repetitivo. Manter gente onde a decisão importa.",
-    text: "Trabalhamos atendimento, documentos, integração entre ferramentas e rotinas administrativas ou comerciais. A inteligência artificial classifica, busca, extrai e gera com validação humana — não substitui a equipe nem decide o crítico sozinha.",
+    headline:
+      "Automatize rotinas repetitivas. Ganhe tempo para atender e decidir.",
+    text: "Criamos automações para mensagens, documentos e rotinas de trabalho, com revisão humana nos pontos que exigem contexto.",
   },
   symptoms: [
     {
-      title: "A mesma pergunta várias vezes",
+      title: "A mesma pergunta volta todos os dias",
       description:
-        "Atendimento e áreas internas repetem respostas que já existem em algum lugar.",
+        "A resposta existe, mas alguém precisa procurar, adaptar e escrever tudo de novo.",
     },
     {
-      title: "Documento reprocessado à mão",
+      title: "O documento muda, o trabalho não",
       description:
-        "Classificar, extrair e passar adiante consome a equipe sem melhorar a decisão.",
+        "Chegam arquivos diferentes, mas a leitura, a separação e o registro seguem o mesmo roteiro.",
     },
     {
-      title: "Ferramentas que não se falam",
+      title: "A informação troca de sistema à mão",
       description:
-        "Cada etapa pede copiar e colar para abrir o próximo sistema.",
+        "Copiar, colar e atualizar status virou parte fixa da rotina.",
     },
     {
-      title: "Fila que cresce sem critério",
+      title: "A fila cresce, mas a triagem já tem regra",
       description:
-        "O volume aumenta, mas a triagem continua manual e desigual.",
+        "Os itens chegam em volume e alguém repete critérios conhecidos para definir a prioridade.",
     },
   ],
+  automationFit: {
+    eyebrow: "Antes de automatizar",
+    title: "Automação começa onde a rotina já tem regra.",
+    text: "Um bom ponto de partida tem repetição, critérios conhecidos e um próximo passo claro. Quando cada caso pede interpretação, a tecnologia prepara o trabalho e uma pessoa decide.",
+    principle: {
+      automatic: "Quando a regra é clara,",
+      progress: "o fluxo segue.",
+      exception: "Quando o caso muda,",
+      human: "alguém assume.",
+    },
+    band: {
+      automaticLabel: "O fluxo pode seguir sozinho quando",
+      automaticText:
+        "A regra é conhecida, o volume se repete e o próximo passo está claro.",
+      humanLabel: "Uma pessoa assume quando",
+      humanText:
+        "Surge algum risco, aparece uma exceção ou falta uma informação importante.",
+    },
+  },
+  automationNarrative: {
+    applications: {
+      eyebrow: "Onde a automação entra",
+      title: "A automação entra onde o trabalho se repete.",
+      text: "Atendimento, documentos e operação têm tarefas diferentes, mas compartilham etapas que se repetem todos os dias.",
+      summary:
+        "Em todas essas frentes, a automação prepara o caminho. A decisão continua com quem conhece o contexto.",
+      items: [
+        {
+          title: "Atendimento e conhecimento",
+          description:
+            "Organiza perguntas recorrentes, consulta conteúdo aprovado e encaminha os casos que precisam de atenção.",
+        },
+        {
+          title: "Documentos e informações",
+          description:
+            "Lê arquivos e mensagens, separa os dados importantes e sinaliza o que ainda precisa ser conferido.",
+        },
+        {
+          title: "Rotinas e integrações",
+          description:
+            "Atualiza status e leva informações entre ferramentas sem depender de copiar e colar.",
+        },
+      ],
+    },
+    proof: {
+      id: "robo-demandas",
+      eyebrow: "Projeto aplicado",
+      title:
+        "Um robô de demandas que organiza o trabalho antes da análise jurídica.",
+      lead: "O sistema recebe solicitações pelo WhatsApp, usa IA para estruturar as informações e prepara uma minuta para revisão. A tecnologia conduz as etapas previsíveis; o profissional confere, pede ajustes e decide quando o documento pode seguir.",
+      chapters: [
+        {
+          title: "A entrada continua simples",
+          description:
+            "A demanda chega em texto livre pelo canal que já faz parte da rotina. O sistema filtra mensagens irrelevantes, evita registros duplicados e abre um acompanhamento para cada solicitação válida.",
+        },
+        {
+          title: "A IA prepara o material",
+          description:
+            "Os dados são estruturados, as informações ausentes ficam sinalizadas e uma minuta editável é preparada. Quando algo não está no pedido, o fluxo marca a pendência em vez de completar por conta própria.",
+        },
+        {
+          title: "A revisão continua humana",
+          description:
+            "A minuta volta para conferência. O profissional pode aprovar ou pedir uma nova versão, e cada decisão permanece registrada antes de o protocolo ser confirmado.",
+        },
+      ],
+      flow: [
+        "Demanda recebida",
+        "Informações estruturadas",
+        "Minuta preparada",
+        "Revisão humana",
+      ],
+      summary:
+        "A informação chega pronta para conferência, as versões ficam registradas e nenhuma peça segue sem uma decisão humana.",
+    },
+    close: {
+      faqTitle: "Perguntas frequentes",
+      ctaEyebrow: "Próximo passo",
+      relatedTitle: "Também pode fazer sentido",
+      related: [
+        { slug: "sistemas-sob-medida" },
+        { slug: "produtos-digitais-mvp" },
+      ],
+    },
+  },
   outcomes: [
     {
       title: "Menos tarefa repetitiva",
@@ -144,7 +233,7 @@ export const automacaoInteligenciaArtificial = {
       },
     ],
   },
-  relatedSlugs: ["sistemas-sob-medida", "produtos-digitais-mvp", "web-growth"],
+  relatedSlugs: ["sistemas-sob-medida", "produtos-digitais-mvp"],
   faqs: [
     {
       question: "A inteligência artificial substitui a equipe?",
@@ -168,8 +257,8 @@ export const automacaoInteligenciaArtificial = {
     },
   ],
   cta: {
-    title: "Qual rotina está consumindo a equipe?",
-    text: "Descreva o que se repete e onde alguém ainda precisa conferir. No diagnóstico, separamos o que pode ser automatizado do que deve continuar humano.",
+    title: "Qual rotina ainda toma tempo demais?",
+    text: "Conte o que se repete e onde a conferência ainda precisa de contexto. No diagnóstico, separamos o que pode seguir automaticamente do que precisa continuar sob sua decisão.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",

@@ -30,7 +30,7 @@ export function RelatedSolutions({
                 {solution.title}
               </p>
               <p className="text-body text-muted-foreground max-w-text mt-3">
-                {solution.preview.outcome}
+                {solution.preview.homeSummary}
               </p>
               <TextLink
                 href={solution.href}

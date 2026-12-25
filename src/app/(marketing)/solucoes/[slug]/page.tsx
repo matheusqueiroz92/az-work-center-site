@@ -4,7 +4,7 @@ import { AutomacaoSections } from "@/app/(marketing)/solucoes/_compositions/auto
 import { ProdutosSections } from "@/app/(marketing)/solucoes/_compositions/produtos-sections";
 import { SistemasSections } from "@/app/(marketing)/solucoes/_compositions/sistemas-sections";
 import { WebGrowthSections } from "@/app/(marketing)/solucoes/_compositions/web-growth-sections";
-import { createPageMetadata } from "@/lib/metadata";
+import { createPageMetadata, createUnpublishedMetadata } from "@/lib/metadata";
 import { getSolutionBySlug } from "@/lib/solutions";
 import { solutionSlugs, type SolutionSlug } from "@/types/content";
 
@@ -30,13 +30,17 @@ export async function generateMetadata({
   const solution = getSolutionBySlug(slug);
 
   if (!solution) {
-    return createPageMetadata(
+    return createUnpublishedMetadata(
       "Página não encontrada",
       "Esta solução não está disponível.",
     );
   }
 
-  return createPageMetadata(solution.seo.title, solution.seo.description);
+  return createPageMetadata(
+    solution.seo.title,
+    solution.seo.description,
+    solution.href,
+  );
 }
 
 export default async function SolutionPage({
@@ -53,8 +57,19 @@ export default async function SolutionPage({
 
   const Composition = compositions[solution.slug as SolutionSlug];
 
+  const headerOverlay = [
+    "sistemas-sob-medida",
+    "automacao-inteligencia-artificial",
+    "produtos-digitais-mvp",
+    "web-growth",
+  ].includes(solution.slug);
+
   return (
-    <main id="conteudo" tabIndex={-1}>
+    <main
+      id="conteudo"
+      tabIndex={-1}
+      {...(headerOverlay ? { "data-header-overlay": "" } : {})}
+    >
       <Composition solution={solution} />
     </main>
   );

@@ -1,77 +1,235 @@
 export const howWeWork = {
-  eyebrow: "Como trabalhamos",
-  title: "Como a parceria funciona depois da primeira conversa.",
-  text: "Não é uma receita fechada nem um prazo prometido. É o modo de organizar diagnóstico, descoberta, construção e evolução conforme o contexto.",
-  principles: {
-    title: "Princípios de parceria",
-    items: [
+  slug: "como-trabalhamos",
+  title: "Como trabalhamos",
+  intro: {
+    headline: "Você acompanha cada etapa do projeto.",
+    text: "Primeiro entendemos o problema. Depois definimos com você o que será feito, construímos em partes e seguimos melhorando com o uso.",
+  },
+  heroArt: {
+    base: "/media/process/hero-base.webp",
+    piece: "/media/process/hero-top.webp",
+    width: 1390,
+    height: 1238,
+    build: {
+      src: "/media/process/hero-parts.webp",
+      end: 1950,
+      parts: [
+        {
+          from: 24,
+          delay: 0,
+          left: 0.767,
+          top: 63.866,
+          width: 44.125,
+          height: 35.326,
+          sheetWidth: 392.609,
+          sheetHeight: 157.622,
+          sheetX: 0.0,
+          sheetY: 0.0,
+        },
+        {
+          from: 24,
+          delay: 380,
+          left: 19.952,
+          top: 45.557,
+          width: 44.125,
+          height: 35.218,
+          sheetWidth: 392.609,
+          sheetHeight: 158.104,
+          sheetX: 34.175,
+          sheetY: 0.0,
+        },
+        {
+          from: 24,
+          delay: 760,
+          left: 39.233,
+          top: 27.141,
+          width: 44.125,
+          height: 35.218,
+          sheetWidth: 392.609,
+          sheetHeight: 158.104,
+          sheetX: 68.351,
+          sheetY: 0.0,
+        },
+        {
+          from: 24,
+          delay: 1140,
+          left: 58.417,
+          top: 10.339,
+          width: 40.863,
+          height: 33.603,
+          sheetWidth: 423.944,
+          sheetHeight: 165.705,
+          sheetX: 100.0,
+          sheetY: 0.0,
+        },
+        {
+          from: -70,
+          delay: 220,
+          left: 8.633,
+          top: 70.221,
+          width: 20.336,
+          height: 15.832,
+          sheetWidth: 851.887,
+          sheetHeight: 351.701,
+          sheetX: 0.0,
+          sheetY: 88.649,
+        },
+        {
+          from: -70,
+          delay: 600,
+          left: 29.832,
+          top: 50.296,
+          width: 20.719,
+          height: 15.617,
+          sheetWidth: 836.111,
+          sheetHeight: 356.552,
+          sheetX: 13.333,
+          sheetY: 88.172,
+        },
+        {
+          from: -70,
+          delay: 980,
+          left: 49.017,
+          top: 27.141,
+          width: 20.719,
+          height: 20.355,
+          sheetWidth: 836.111,
+          sheetHeight: 273.545,
+          sheetX: 26.918,
+          sheetY: 100.0,
+        },
+        {
+          from: -70,
+          delay: 1360,
+          left: 68.297,
+          top: 8.724,
+          width: 20.719,
+          height: 20.355,
+          sheetWidth: 836.111,
+          sheetHeight: 273.545,
+          sheetX: 40.503,
+          sheetY: 100.0,
+        },
+      ],
+    },
+  },
+  path: {
+    eyebrow: "O caminho do projeto",
+    title: "Em cada etapa, você sabe o que vai receber.",
+    text: "O projeto passa por até quatro etapas. A descoberta só entra quando ainda falta definição para começar a construir.",
+    deliveryLabel: "O que você recebe",
+    image: { width: 720, height: 560 },
+    stages: [
       {
-        title: "Responsabilidade",
-        description: "Prometer apenas o que pode ser entregue.",
+        title: "Diagnóstico",
+        text: "Em uma conversa de 30 a 45 minutos, entendemos o que está travando, qual é a urgência e quem decide.",
+        delivery:
+          "O problema organizado e a indicação do próximo passo. A proposta e o preço vêm depois.",
+        image: "/media/process/etapa-diagnostico.webp",
       },
       {
-        title: "Clareza",
-        description:
-          "Explicar decisões, riscos e limites sem jargão desnecessário.",
+        title: "Descoberta",
+        text: "É uma imersão paga para problemas mais complexos, feita antes de começar a construir.",
+        delivery:
+          "O que entra no projeto, o que fica de fora e o que depende de terceiros.",
+        image: "/media/process/etapa-descoberta.webp",
       },
       {
-        title: "Proximidade",
-        description: "Manter contato direto e compreensão do contexto local.",
+        title: "Construção",
+        text: "Construímos em ciclos curtos e testamos com quem vai usar. O que aprendemos em um ciclo orienta o seguinte.",
+        delivery:
+          "Partes prontas para testar, avaliadas pelos critérios combinados com você.",
+        image: "/media/process/etapa-construcao.webp",
       },
       {
         title: "Evolução",
-        description: "Construir soluções que possam aprender e crescer.",
+        text: "Depois da entrega, podemos continuar com suporte, acompanhamento dos dados de uso e melhorias.",
+        delivery:
+          "Um formato de acompanhamento definido na proposta, de acordo com o que foi construído.",
+        image: "/media/process/etapa-evolucao.webp",
       },
+    ],
+  },
+  agreements: {
+    eyebrow: "O que fica combinado",
+    title: "Antes de construir, você sabe o que esperar.",
+    text: "Alinhamos cinco pontos com você em cada projeto. Os detalhes ficam na proposta e no contrato.",
+    scope: {
+      title: "Escopo",
+      text: "Se o rumo mudar, conversamos e combinamos de novo antes de seguir.",
+      image: {
+        src: "/media/process/escopo-planta.webp",
+        width: 1500,
+        height: 964,
+      },
+      items: [
+        {
+          title: "O que entra",
+          description: "O que vamos construir e entregar.",
+        },
+        {
+          title: "O que fica de fora",
+          description: "O que não faz parte deste projeto.",
+        },
+        {
+          title: "O que depende de terceiros",
+          description: "Acessos, sistemas e serviços de outras empresas.",
+        },
+      ],
+    },
+    items: [
       {
-        title: "Praticidade",
-        description: "Tecnologia precisa melhorar o trabalho real.",
+        title: "Comunicação",
+        description:
+          "Você fala direto com os fundadores e participa das decisões. A frequência das reuniões e o canal são combinados em cada projeto.",
       },
       {
         title: "Qualidade",
         description:
-          "Código, design, segurança e suporte fazem parte da mesma entrega.",
+          "Testamos com quem vai usar. Os critérios para aprovar cada parte são definidos antes de construir.",
       },
       {
-        title: "Parceria",
-        description: "O cliente participa das decisões e entende o processo.",
+        title: "Documentação",
+        description:
+          "Registramos o que é preciso para usar, manter e evoluir o que foi entregue.",
+      },
+      {
+        title: "Propriedade",
+        description:
+          "Você entende o que recebe e o que pode usar. As regras de propriedade intelectual ficam no contrato.",
       },
     ],
   },
-  diagnosis: {
-    title: "Diagnóstico inicial",
-    text: "Conversa de 30 a 45 minutos para entender contexto, gargalo, urgência, impacto, decisores e restrições. O objetivo é organizar o problema — não entregar proposta pronta nem preço na hora.",
-  },
-  discovery: {
-    title: "Descoberta paga",
-    text: "Quando o problema é complexo ou ainda não há escopo suficiente, a próxima etapa é uma imersão paga. Ela existe para tornar o recorte decidível antes da construção — sem antecipar valor de projeto.",
-  },
   contracting: {
-    title: "Modelos de contratação",
-    text: "A construção pode ser um projeto por escopo e marcos ou um time dedicado, conforme previsibilidade e maturidade. Não há tabela pública de preço nem pacote único.",
-  },
-  communication: {
-    title: "Comunicação e rituais",
-    text: "A conversa e a condução ficam com os fundadores. O cliente participa das decisões. Frequência de reunião, canal e rito se combinam no projeto — esta página não fixa prazo de atendimento nem calendário.",
-  },
-  scope: {
-    title: "Definição de escopo",
-    text: "O escopo deixa explícito o que entra, o que fica de fora e o que depende de terceiro. Mudança de rumo vira uma nova conversa, não um acréscimo silencioso.",
-  },
-  quality: {
-    title: "Qualidade e validação",
-    text: "Construímos em ciclos curtos e validamos com quem usa. Os critérios de aceite entram no recorte do ciclo — sem cláusula de garantia jurídica nesta página.",
-  },
-  documentation: {
-    title: "Documentação",
-    text: "Registramos o necessário para operar e evoluir o que foi entregue. O formato depende do projeto; não existe um dossiê padrão para todo trabalho.",
-  },
-  delivery: {
-    title: "Entrega e propriedade intelectual",
-    text: "O cliente precisa entender o que recebe e o que pode usar. As cláusulas de propriedade intelectual ficam no contrato, não neste texto.",
-  },
-  support: {
-    title: "Suporte e evolução",
-    text: "Depois da entrega, podemos acompanhar suporte, analytics, melhorias e crescimento. O formato depende do que foi construído e é definido na proposta — sem prazo de resposta inventado aqui.",
+    eyebrow: "Formas de contratar",
+    title: "Escolhemos o formato pelo que já está definido.",
+    text: "O valor sai de uma proposta feita para o seu caso. Não trabalhamos com pacote pronto.",
+    fitLabel: "Quando faz sentido",
+    flowLabel: "Como avança",
+    image: { width: 1100, height: 720 },
+    options: [
+      {
+        title: "Projeto por escopo",
+        fit: "Você já sabe o que precisa ser feito, e dá para definir a entrega antes de começar.",
+        flow: "Seguimos marcos combinados até a entrega final.",
+        image: "/media/process/formato-escopo.webp",
+      },
+      {
+        title: "Time dedicado",
+        fit: "O produto muda com frequência, e as prioridades precisam ser revistas ao longo do trabalho.",
+        flow: "Definimos com você o que vem primeiro e revisamos essa ordem durante o trabalho.",
+        image: "/media/process/formato-time.webp",
+      },
+    ],
+    principles: {
+      title: "Nos dois formatos",
+      items: [
+        "Prometemos só o que podemos entregar.",
+        "Explicamos decisões, riscos e limites em linguagem simples.",
+        "Você participa das decisões e entende cada passo.",
+        "Design, código, segurança e suporte fazem parte da mesma entrega.",
+      ],
+    },
   },
   faqs: [
     {
@@ -82,7 +240,7 @@ export const howWeWork = {
     {
       question: "O que define o valor do trabalho?",
       answer:
-        "O problema, o recorte, as integrações, o número de pessoas envolvidas e o que já existe. Sem esse contexto, não há estimativa responsável.",
+        "O problema a resolver, o tamanho do projeto, as integrações, o número de pessoas envolvidas e o que já existe. Por isso só passamos um valor depois de entender o contexto.",
     },
     {
       question: "Trabalham com projetos já iniciados?",
@@ -92,16 +250,27 @@ export const howWeWork = {
     {
       question: "Há suporte depois da entrega?",
       answer:
-        "Sim. Podemos acompanhar suporte, analytics, melhorias e evolução. O formato depende do que foi construído e entra na proposta.",
+        "Sim. Podemos continuar com suporte, acompanhamento dos dados de uso e melhorias. O formato depende do que foi construído e entra na proposta.",
     },
   ],
   cta: {
-    title: "O próximo passo é organizar o problema.",
-    text: "Conte o contexto. No diagnóstico, alinhamos se o caminho é conversar, descobrir ou construir.",
+    title: "Conte o que está travando.",
+    text: "No diagnóstico, entendemos o problema e indicamos se o melhor caminho é aprofundar o assunto ou já começar a construir.",
     action: {
       label: "Solicitar diagnóstico",
       href: "/contato",
     },
+  },
+  close: {
+    faqTitle: "Perguntas frequentes",
+    ctaEyebrow: "Próximo passo",
+    relatedTitle: "Veja o que podemos construir",
+    related: [
+      { slug: "sistemas-sob-medida" },
+      { slug: "automacao-inteligencia-artificial" },
+      { slug: "produtos-digitais-mvp" },
+      { slug: "web-growth" },
+    ],
   },
   seo: {
     title: "Como trabalhamos",

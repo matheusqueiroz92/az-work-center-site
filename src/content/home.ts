@@ -9,7 +9,7 @@ export const homeSectionIds = [
 ] as const;
 
 export const homeHero = {
-  eyebrow: "Tecnologia aplicada a negócios • Vitória da Conquista, BA",
+  eyebrow: "Disponíveis para novos projetos",
   title: "Tecnologia que elimina gargalos e acelera empresas.",
   text: "Desenvolvemos sistemas sob medida, automações com inteligência artificial e estruturas digitais para empresas que querem operar melhor e crescer com mais controle.",
   primaryCta: {
@@ -62,7 +62,6 @@ export const homeServices = {
     "Construímos a estrutura digital que o próximo estágio do seu negócio exige.",
   description:
     "Conectamos software, automação, produtos e presença digital para resolver gargalos agora e sustentar o próximo estágio da operação.",
-  frontsLabel: "Frentes de entrega",
   ctaLabel: "Conhecer solução",
 } as const;
 
@@ -108,81 +107,68 @@ export const homeMethod = {
 } as const;
 
 export const homeEngagement = {
-  eyebrow: "Formas de entrega",
-  title: "Do primeiro contato à evolução da operação.",
+  eyebrow: "Formas de trabalhar",
+  title: "Começamos pelo problema. O formato vem depois.",
   description:
-    "Antes de escolher uma ferramenta, alinhamos o contexto. O formato seguinte depende da clareza do problema — não de um pacote único.",
-  modes: [
+    "Uma conversa inicial esclarece o contexto. A partir dela, definimos o modelo de trabalho mais adequado — sem encaixar o desafio em um pacote pronto.",
+  entry: {
+    label: "Ponto de partida",
+    title: "Diagnóstico inicial",
+    duration: "30 a 45 minutos",
+    description:
+      "Entendemos o problema, seu impacto e as restrições para recomendar o próximo passo com clareza.",
+  },
+  formatsLabel: "Depois do diagnóstico",
+  formats: [
     {
-      title: "Diagnóstico",
+      title: "Descoberta estratégica",
       description:
-        "Conversa inicial de 30 a 45 minutos para entender contexto, gargalo, urgência, impacto, decisores e restrições.",
+        "Organiza hipóteses, riscos e prioridades quando o problema ainda não tem escopo claro.",
     },
     {
-      title: "Descoberta",
+      title: "Projeto por escopo",
       description:
-        "Imersão paga quando o problema é complexo ou ainda não há escopo suficiente.",
+        "Organiza entregas previsíveis em marcos claros de construção e validação.",
     },
     {
-      title: "Construção",
+      title: "Time dedicado",
       description:
-        "Projeto por escopo e marcos, ou time dedicado, conforme previsibilidade e maturidade.",
+        "Oferece capacidade contínua para produtos e operações que mudam com frequência.",
     },
     {
-      title: "Evolução",
+      title: "Evolução contínua",
       description:
-        "Acompanhamento de suporte, analytics, melhorias e crescimento.",
-    },
-  ],
-} as const;
-
-export const homeTrust = {
-  eyebrow: "Confiança",
-  title: "Clareza do diagnóstico à evolução.",
-  items: [
-    {
-      title: "Atendimento direto",
-      description:
-        "A conversa e a condução do trabalho ficam com os fundadores, não com uma fila genérica de atendimento.",
-    },
-    {
-      title: "Diagnóstico antes da tecnologia",
-      description:
-        "A ferramenta entra depois do contexto, do gargalo e das restrições.",
-    },
-    {
-      title: "Processo transparente",
-      description:
-        "Escopo, prioridades e limites são explicados, e o cliente participa das decisões.",
-    },
-    {
-      title: "Visão integrada",
-      description:
-        "Software, automação, experiência digital e Growth são pensados em conjunto quando o problema exige.",
-    },
-    {
-      title: "Atuação regional, estrutura expansível",
-      description:
-        "Começamos em Vitória da Conquista e região, com linguagem e arquitetura preparadas para outros contextos.",
-    },
-    {
-      title: "Construção, suporte e evolução",
-      description:
-        "A entrega abre caminho para acompanhar dados, melhorias e crescimento.",
+        "Combina suporte, dados e melhorias priorizadas para soluções já em operação.",
     },
   ],
+  commitment: {
+    title: "Em qualquer formato",
+    text: "O trabalho mantém atendimento direto com os fundadores, decisões transparentes e tecnologia escolhida a partir do contexto. Software, automação, produto e presença digital entram de forma integrada quando o desafio exige.",
+  },
+  cta: {
+    label: "Começar pelo diagnóstico",
+    href: "/contato",
+  },
 } as const;
 
 export const homeFaq = {
   eyebrow: "Perguntas frequentes",
-  title: "Perguntas que costumam aparecer antes do diagnóstico.",
+  title: "Antes do diagnóstico, algumas respostas diretas.",
 } as const;
 
 export const homeCta = {
   title: "Qual processo está limitando o crescimento da sua empresa hoje?",
   text: "Conte o contexto. Em uma conversa inicial, ajudamos a organizar o problema e avaliar o próximo passo mais adequado.",
-  action: {
-    label: "Solicitar diagnóstico",
+  requiredNote: "Todos os campos são obrigatórios.",
+  dataUse:
+    "Os dados deste pedido servem apenas para responder ao diagnóstico. Não há cadastro de newsletter.",
+  submitLabel: "Enviar contexto",
+  alternative: {
+    label: "Prefere outro canal? Ver opções de contato",
+    href: "/contato",
+  },
+  fallback: {
+    label: "Abrir o formulário de contato",
     href: "/contato",
   },
 } as const;

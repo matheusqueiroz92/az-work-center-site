@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 
+import { ChevronIcon } from "@/components/layout/nav-dropdown";
 import { ButtonLink } from "@/components/ui/button-link";
 import { buttonClassName } from "@/components/ui/button-styles";
 import {
@@ -45,12 +46,72 @@ function CloseIcon() {
   );
 }
 
+function MobileNavItem({
+  item,
+  currentHref,
+  onNavigate,
+}: {
+  item: NavItem;
+  currentHref?: string;
+  onNavigate: () => void;
+}) {
+  const { children } = item;
+  const [expanded, setExpanded] = useState(
+    () => children?.some(({ href }) => href === currentHref) ?? false,
+  );
+  const listId = useId();
+
+  return (
+    <li className="border-border border-b">
+      <div data-mobile-nav-row="">
+        <Link
+          href={item.href}
+          aria-current={item.href === currentHref ? "page" : undefined}
+          className="text-foreground min-h-touch text-body-lg flex items-center py-4 font-semibold"
+          onClick={onNavigate}
+        >
+          {item.label}
+        </Link>
+        {children ? (
+          <button
+            type="button"
+            data-nav-dropdown-toggle=""
+            aria-expanded={expanded}
+            aria-controls={listId}
+            aria-label={`Áreas de ${item.label}`}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            <ChevronIcon />
+          </button>
+        ) : null}
+      </div>
+      {children ? (
+        <ul id={listId} data-mobile-nav-children="" hidden={!expanded}>
+          {children.map((child) => (
+            <li key={child.href}>
+              <Link
+                href={child.href}
+                aria-current={child.href === currentHref ? "page" : undefined}
+                className="text-foreground min-h-touch text-body flex items-center py-2"
+                onClick={onNavigate}
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
 export type MobileNavProps = {
   items: readonly NavItem[];
   cta: NavItem;
+  currentHref?: string;
 };
 
-export function MobileNav({ items, cta }: MobileNavProps) {
+export function MobileNav({ items, cta, currentHref }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -82,15 +143,12 @@ export function MobileNav({ items, cta }: MobileNavProps) {
         >
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.href} className="border-border border-b">
-                <Link
-                  href={item.href}
-                  className="text-foreground min-h-touch text-body-lg flex items-center py-4 font-semibold"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              </li>
+              <MobileNavItem
+                key={item.href}
+                item={item}
+                currentHref={currentHref}
+                onNavigate={() => setOpen(false)}
+              />
             ))}
           </ul>
           <div className="mt-8">

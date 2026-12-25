@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  contact,
-  contactNeedKinds,
-  contactNeedOptions,
-} from "@/content/contact";
+import { contactNeedKinds, contactNeedOptions } from "@/content/contact";
 import {
   contactAttemptField,
   contactFieldLimits,
@@ -13,6 +9,7 @@ import {
   isHoneypotFilled,
   isUnrealisticFillTime,
   normalizePhoneInput,
+  parseContactBrief,
   parseContactFormData,
   parseContactLead,
 } from "@/lib/contact-schema";
@@ -25,12 +22,13 @@ function candidate(overrides: Record<string, string> = {}) {
     name: "João da Conceição",
     company: "Açaí Bahia",
     email: "  Contato@Empresa.com.br  ",
-    phone: "(77) 98833-4370",
+    phone: "(77) 98125-7722",
     need: "organizar-integrar-processos",
     message: longContext,
     companyWebsite: "",
     startedAt: String(Date.now() - 5_000),
     attemptId: "550e8400-e29b-41d4-a716-446655440000",
+    source: "",
     ...overrides,
   };
 }
@@ -55,10 +53,11 @@ function formDataFrom(
 }
 
 describe("contact need enum", () => {
-  it("reusa somente os desafios já publicados", () => {
-    expect(contactNeedOptions.map((option) => option.label)).toEqual(
-      contact.challenges.items.map((item) => item.title),
-    );
+  it("mantém um rótulo próprio para cada opção", () => {
+    const labels = contactNeedOptions.map((option) => option.label);
+
+    expect(labels.every((label) => label.length > 0)).toBe(true);
+    expect(new Set(labels).size).toBe(labels.length);
     expect(contactNeedKinds).toEqual(
       contactNeedOptions.map((option) => option.kind),
     );
@@ -72,8 +71,8 @@ describe("normalizePhoneInput", () => {
   });
 
   it("remove formatação conservadora e preserva +", () => {
-    expect(normalizePhoneInput("(77) 98833-4370")).toBe("77988334370");
-    expect(normalizePhoneInput("+55 77 98833-4370")).toBe("+5577988334370");
+    expect(normalizePhoneInput("(77) 98125-7722")).toBe("77981257722");
+    expect(normalizePhoneInput("+55 77 98125-7722")).toBe("+5577981257722");
   });
 });
 
@@ -122,6 +121,7 @@ describe("parseContactFormData", () => {
         companyWebsite: "",
         startedAt: "",
         attemptId: "",
+        source: "",
       },
     });
   });
@@ -136,7 +136,7 @@ describe("parseContactLead", () => {
       expect(parsed.lead.name).toBe("João da Conceição");
       expect(parsed.lead.company).toBe("Açaí Bahia");
       expect(parsed.lead.email).toBe("contato@empresa.com.br");
-      expect(parsed.lead.phone).toBe("77988334370");
+      expect(parsed.lead.phone).toBe("77981257722");
       expect(parsed.lead.need).toBe("organizar-integrar-processos");
     }
   });
@@ -165,6 +165,40 @@ describe("parseContactLead", () => {
     expect(parseContactLead(candidate({ need: "orçamento" })).ok).toBe(false);
     expect(parseContactLead(candidate({ email: "invalido" })).ok).toBe(false);
     expect(parseContactLead(candidate({ phone: "abc" })).ok).toBe(false);
+  });
+});
+
+describe("parseContactBrief", () => {
+  it("aceita nome, e-mail e contexto sem empresa nem tipo", () => {
+    const parsed = parseContactBrief(
+      candidate({
+        company: "",
+        phone: "",
+        need: "",
+        source: "solucoes",
+      }),
+    );
+
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.lead).toEqual({
+        name: "João da Conceição",
+        email: "contato@empresa.com.br",
+        message: longContext,
+        source: "solucoes",
+      });
+      expect(Object.hasOwn(parsed.lead, "company")).toBe(false);
+      expect(Object.hasOwn(parsed.lead, "need")).toBe(false);
+      expect(Object.hasOwn(parsed.lead, "phone")).toBe(false);
+    }
+  });
+
+  it("rejeita nome, e-mail e contexto vazios ou inválidos", () => {
+    expect(parseContactBrief(candidate({ name: " " })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ email: "" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ email: "invalido" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ message: "" })).ok).toBe(false);
+    expect(parseContactBrief(candidate({ message: "curto" })).ok).toBe(false);
   });
 });
 

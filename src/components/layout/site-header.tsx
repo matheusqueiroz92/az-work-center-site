@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 
 export type SiteHeaderProps = {
   className?: string;
+  currentHref?: string;
 };
 
-export function SiteHeader({ className }: SiteHeaderProps) {
+export function SiteHeader({ className, currentHref }: SiteHeaderProps) {
   return (
     <header
       data-surface="dark"
@@ -26,10 +27,14 @@ export function SiteHeader({ className }: SiteHeaderProps) {
         >
           <SiteWordmark />
           <div className="hidden min-w-0 lg:flex" data-header-desktop>
-            <DesktopNav />
+            <DesktopNav currentHref={currentHref} />
           </div>
           <div className="lg:hidden" data-header-mobile>
-            <MobileNav items={navigation.primary} cta={navigation.cta} />
+            <MobileNav
+              items={navigation.primary}
+              cta={navigation.cta}
+              currentHref={currentHref}
+            />
           </div>
         </div>
       </Container>

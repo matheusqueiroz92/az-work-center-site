@@ -2,38 +2,38 @@ import type { FAQItem } from "@/types/content";
 
 export const homeFaqs = [
   {
-    question: "Vocês atendem apenas Vitória da Conquista?",
+    question: "Vocês atendem empresas fora de Vitória da Conquista?",
     answer:
-      "Não. Nosso foco inicial é Vitória da Conquista e região, onde conhecemos de perto a realidade das empresas. Também avaliamos projetos de outras localidades quando o trabalho pode ser conduzido à distância com clareza e proximidade.",
+      "Sim, dependendo do contexto. Nosso foco é Vitória da Conquista e região, mas também avaliamos projetos de outras localidades quando o trabalho pode ser conduzido à distância com comunicação clara e participação próxima nas decisões.",
   },
   {
-    question: "Quanto custa desenvolver um sistema?",
+    question: "Como vocês definem o valor de um projeto?",
     answer:
-      "Depende do problema, do escopo, das integrações, do número de usuários e do que já existe. No diagnóstico inicial, organizamos essas variáveis; quando ainda não há clareza suficiente, recomendamos uma etapa de descoberta antes de estimar a construção.",
+      "Consideramos o problema, o escopo, as integrações, as pessoas envolvidas e o que já existe. O diagnóstico organiza essas variáveis. Se ainda não houver clareza suficiente, recomendamos uma etapa de descoberta antes de estimar a construção.",
   },
   {
-    question: "Quanto tempo leva um projeto?",
+    question: "Como vocês definem o prazo de um projeto?",
     answer:
-      "Varia conforme escopo, integrações, validações e disponibilidade das pessoas envolvidas. Depois de entender o contexto, estruturamos etapas e marcos compatíveis com o projeto — sem prometer um prazo antes de conhecer o trabalho.",
+      "O prazo depende do escopo, das integrações, das validações e da disponibilidade das pessoas envolvidas. Depois de entender o contexto, organizamos etapas, marcos e uma previsão compatível com o trabalho.",
   },
   {
-    question: "Vocês dão suporte depois da entrega?",
+    question: "Há suporte depois da entrega?",
     answer:
-      "Sim. Podemos acompanhar suporte, analytics, melhorias e evolução após a entrega. O formato depende do que foi construído e da necessidade da operação, e é definido na proposta.",
+      "Sim. Conforme a solução e a necessidade da operação, podemos acompanhar suporte, análise de dados, melhorias e evolução. O formato e os limites desse acompanhamento são definidos na proposta.",
   },
   {
-    question: "Trabalham com projetos já iniciados?",
+    question: "Vocês assumem projetos que já foram iniciados?",
     answer:
-      "Sim, após uma avaliação do que já existe. Analisamos código, arquitetura, documentação e objetivos para decidir se o melhor caminho é continuar, modernizar, integrar ou reconstruir parte da solução.",
+      "Sim, depois de avaliar o que já existe. Analisamos código, arquitetura, documentação e objetivos para recomendar se faz mais sentido continuar, modernizar, integrar ou reconstruir parte da solução.",
   },
   {
-    question: "Como identifico o que pode ser automatizado?",
+    question: "Como saber o que vale a pena automatizar?",
     answer:
-      "Começamos pelas tarefas repetitivas, pelo retrabalho, pela transferência manual de dados e pelos pontos em que as ferramentas não se conectam. O diagnóstico ajuda a priorizar o que realmente pode economizar tempo ou melhorar o controle, sempre com validação humana quando houver IA.",
+      "Procuramos tarefas repetitivas, retrabalho, transferência manual de dados e pontos em que as ferramentas não se conectam. A prioridade considera impacto, risco e viabilidade — com validação humana quando houver IA.",
   },
   {
-    question: "Vocês desenvolvem MVPs para novas ideias?",
+    question: "Vocês ajudam a validar novas ideias de produto?",
     answer:
-      "Sim. Ajudamos a transformar a ideia em um recorte validável, da descoberta à primeira versão e à evolução. O objetivo do MVP é aprender com usuários reais sem tentar construir o produto inteiro no primeiro ciclo.",
+      "Sim. Ajudamos a transformar a ideia em um recorte validável, da descoberta à primeira versão funcional. O objetivo é testar as hipóteses mais importantes com uso real antes de investir na construção completa.",
   },
 ] as const satisfies readonly FAQItem[];

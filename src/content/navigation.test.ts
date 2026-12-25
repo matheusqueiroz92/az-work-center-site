@@ -5,8 +5,15 @@ import {
   listNavigationItems,
   navigation,
 } from "@/content/navigation";
+import { listSolutions } from "@/lib/solutions";
 
-const expectedHrefs = ["/solucoes", "/como-trabalhamos", "/sobre", "/contato"];
+const expectedHrefs = [
+  "/solucoes",
+  "/projetos",
+  "/como-trabalhamos",
+  "/sobre",
+  "/contato",
+];
 
 describe("navigation", () => {
   it("contém os destinos públicos atuais", () => {
@@ -17,21 +24,23 @@ describe("navigation", () => {
     }
   });
 
-  it("não aponta para Projetos nem para políticas ainda não aprovadas", () => {
+  it("inclui as políticas aprovadas no Footer", () => {
     const hrefs = listNavigationItems().map((item) => item.href);
 
-    expect(hrefs).not.toContain("/projetos");
-    expect(hrefs).not.toContain("/privacidade");
-    expect(hrefs).not.toContain("/cookies");
+    expect(hrefs).toContain("/privacidade");
+    expect(hrefs).toContain("/cookies");
+    expect(hrefs).toContain("/termos");
   });
 
   it("não usa href vazio nem âncora genérica", () => {
     for (const item of listNavigationItems()) {
       expect(item.href).not.toBe("#");
       expect(item.href).not.toBe("");
-      expect(item.href.startsWith("/")).toBe(true);
       expect(item.href.includes("#")).toBe(false);
       expect(item.label.trim()).not.toBe("");
+      expect(
+        item.href.startsWith("/") || item.href.startsWith("https://"),
+      ).toBe(true);
     }
   });
 
@@ -42,12 +51,23 @@ describe("navigation", () => {
     });
   });
 
-  it("mantém a navegação do Header sem o destino de Projetos", () => {
+  it("mostra Projetos na navegação do Header", () => {
     expect(navigation.primary.map((item) => item.href)).toEqual([
       "/solucoes",
+      "/projetos",
       "/como-trabalhamos",
       "/sobre",
     ]);
+  });
+
+  it("lista em Soluções as mesmas áreas das páginas internas", () => {
+    const areas = navigation.primary.find(
+      (item) => item.href === "/solucoes",
+    )?.children;
+
+    expect(areas?.map(({ label, href }) => ({ label, href }))).toEqual(
+      listSolutions().map(({ title, href }) => ({ label: title, href })),
+    );
   });
 
   it("não repete href nem label entre os grupos públicos do Footer", () => {
@@ -58,19 +78,34 @@ describe("navigation", () => {
     expect(hrefs).toEqual([...new Set(hrefs)]);
     expect(labels).toEqual([...new Set(labels)]);
     expect(hrefs).toEqual([
-      "/solucoes",
-      "/como-trabalhamos",
       "/sobre",
       "/contato",
+      "/solucoes",
+      "/projetos",
+      "/como-trabalhamos",
+      "https://www.instagram.com/azworkcenter",
+      "https://www.linkedin.com/in/az-work-center-214601216/",
+      "/privacidade",
+      "/cookies",
+      "/termos",
     ]);
-    expect(navigation.footer.work.map((item) => item.label)).toEqual([
-      "Soluções",
+    expect(navigation.footer.social.map((item) => item.label)).toEqual([
+      "Instagram",
+      "LinkedIn",
     ]);
     expect(navigation.footer.company.map((item) => item.label)).toEqual([
-      "Como trabalhamos",
       "Sobre",
       "Contato",
     ]);
-    expect(navigation.footer.legal).toEqual([]);
+    expect(navigation.footer.work.map((item) => item.label)).toEqual([
+      "Soluções",
+      "Projetos",
+      "Como trabalhamos",
+    ]);
+    expect(navigation.footer.legal.map((item) => item.label)).toEqual([
+      "Política de privacidade",
+      "Política de cookies",
+      "Termos de uso",
+    ]);
   });
 });

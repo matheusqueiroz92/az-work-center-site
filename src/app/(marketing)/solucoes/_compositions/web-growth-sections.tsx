@@ -1,182 +1,232 @@
-import { ContextualCta } from "@/components/internal/contextual-cta";
-import { EditorialList } from "@/components/internal/editorial-list";
-import { FaqBlock } from "@/components/internal/faq-block";
-import { InternalPageIntro } from "@/components/internal/internal-page-intro";
-import { RelatedSolutions } from "@/components/internal/related-solutions";
+import Image from "next/image";
+
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { listRelatedSolutions } from "@/lib/solutions";
-import type { SolutionPage } from "@/types/content";
+import { listWebPortfolio } from "@/lib/portfolio";
+import { webGrowthHeroArt } from "@/content/solutions/hero-art";
+import type { SolutionPage, WebNarrative } from "@/types/content";
 
-const ancestors = [
-  { label: "Início", href: "/" },
-  { label: "Soluções", href: "/solucoes" },
-] as const;
+import { SolutionClose } from "./solution-close";
+import { SolutionHero } from "./solution-hero";
+import { SolutionProjects } from "./solution-projects";
+import { CampaignScreen, SiteScreen, StoreScreen } from "./web-format-screens";
 
-const bands = [
-  {
-    title: "Presença",
-    text: "Site, landing ou loja com um caminho que o visitante consegue seguir.",
-    surface: "light" as const,
-  },
-  {
-    title: "Medição",
-    text: "Eventos e analytics que mostram o que aconteceu depois do clique.",
-    surface: "dark" as const,
-  },
-  {
-    title: "Conversão",
-    text: "O próximo passo fica explícito. Tráfego só entra quando as duas faixas anteriores existem.",
-    surface: "light" as const,
-  },
-] as const;
+import "@/styles/web-vendas.css";
 
 export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
-  const related = listRelatedSolutions(solution.relatedSlugs);
+  const narrative = solution.webNarrative;
+
+  if (!narrative) {
+    return null;
+  }
 
   return (
     <>
-      <InternalPageIntro
-        eyebrow="Web e vendas digitais"
-        title={solution.intro.headline}
-        description={solution.intro.text}
-        current={solution.title}
-        ancestors={ancestors}
-        titleId="solucao-titulo"
+      <SolutionHero
+        solution={solution}
+        layers={webGrowthHeroArt}
+        nextHref="#da-visita-ao-pedido"
       />
 
-      {bands.map((band, index) => (
-        <Section
-          key={band.title}
-          surface={band.surface}
-          spacing="compact"
-          aria-labelledby={`faixa-${index}-titulo`}
-        >
-          <Container>
-            <div className="grid items-end gap-8 py-8 lg:grid-cols-12">
-              <p className="text-label text-muted-foreground font-semibold lg:col-span-3">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div className="lg:col-span-9">
-                <h2
-                  id={`faixa-${index}-titulo`}
-                  className="text-h2 text-foreground font-semibold"
-                >
-                  {band.title}
-                </h2>
-                <p className="text-lead text-muted-foreground max-w-text mt-4">
-                  {band.text}
-                </p>
+      <VisitJourney content={narrative.journey} />
+      <WebFormats content={narrative.formats} />
+      <TrafficBase content={narrative.traffic} />
+      <WebMethod content={narrative.method} />
+      <SolutionProjects
+        id="sites-no-ar"
+        content={narrative.projects}
+        projects={listWebPortfolio()}
+        lead
+      />
+      <SolutionClose solution={solution} content={narrative.close} />
+    </>
+  );
+}
+
+/* As três imagens são partes iguais da mesma cena. */
+const journeyArt = [
+  "/media/solutions/web-growth/journey-presence.webp",
+  "/media/solutions/web-growth/journey-measure.webp",
+  "/media/solutions/web-growth/journey-conversion.webp",
+] as const;
+
+function VisitJourney({ content }: { content: WebNarrative["journey"] }) {
+  return (
+    <Section
+      id="da-visita-ao-pedido"
+      surface="light"
+      spacing="default"
+      aria-labelledby="jornada-titulo"
+      data-visit-journey=""
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
+          <SectionHeading
+            id="jornada-titulo"
+            as="h2"
+            size="h2"
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
+          />
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
+
+        <ol data-visit-stages="">
+          {content.stages.map((stage, index) => (
+            <li key={stage.title}>
+              <Image
+                src={journeyArt[index]!}
+                alt=""
+                width={800}
+                height={500}
+                loading="lazy"
+                sizes="(min-width: 80rem) 25rem, (min-width: 48rem) 33vw, 92vw"
+              />
+              <div data-visit-stage-text="">
+                <h3>{stage.title}</h3>
+                <p>{stage.description}</p>
               </div>
-            </div>
-          </Container>
-        </Section>
-      ))}
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </Section>
+  );
+}
 
-      <Section
-        surface="dark"
-        spacing="default"
-        aria-labelledby="sintomas-titulo"
-      >
-        <Container>
+function WebFormats({ content }: { content: WebNarrative["formats"] }) {
+  const formats = [
+    { key: "site", screen: <SiteScreen />, ...content.site },
+    { key: "campaign", screen: <CampaignScreen />, ...content.campaign },
+    { key: "store", screen: <StoreScreen />, ...content.store },
+  ];
+
+  return (
+    <Section
+      id="o-que-construimos"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="formatos-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
-            id="sintomas-titulo"
+            id="formatos-titulo"
             as="h2"
             size="h2"
             maxWidth="editorial"
-            title="Quando a presença digital ainda não conduz"
+            eyebrow={content.eyebrow}
+            title={content.title}
           />
-          <EditorialList className="mt-12" items={solution.symptoms} />
-        </Container>
-      </Section>
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
 
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="resultados-titulo"
-      >
-        <Container>
+        <ul data-web-formats="">
+          {formats.map((format) => (
+            <li key={format.key} data-web-format={format.key}>
+              <div data-web-format-screen="" aria-hidden="true">
+                {format.screen}
+              </div>
+              <div data-web-format-text="">
+                <h3>{format.title}</h3>
+                <p>{format.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
+  );
+}
+
+function TrafficBase({ content }: { content: WebNarrative["traffic"] }) {
+  return (
+    <Section
+      id="quando-anunciar"
+      surface="light"
+      spacing="default"
+      aria-labelledby="trafego-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
-            id="resultados-titulo"
+            id="trafego-titulo"
             as="h2"
             size="h2"
             maxWidth="editorial"
-            title="Resultados esperados"
-            description="Sem promessa de vendas e sem tráfego vendido isolado."
+            eyebrow={content.eyebrow}
+            title={content.title}
           />
-          <EditorialList className="mt-12" items={solution.outcomes} />
-        </Container>
-      </Section>
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
 
-      <Section
-        surface="light"
-        spacing="default"
-        aria-labelledby="capacidades-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="capacidades-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Capacidades"
+        <div data-traffic-stack="">
+          <Image
+            src="/media/solutions/web-growth/traffic-stack.webp"
+            alt=""
+            width={1200}
+            height={1740}
+            loading="lazy"
+            sizes="(min-width: 54rem) 30rem, 20rem"
           />
-          <EditorialList className="mt-12" items={solution.capabilities} />
-        </Container>
-      </Section>
+          <ul>
+            {content.layers.map((layer) => (
+              <li key={layer.title}>
+                <h3>{layer.title}</h3>
+                <p>{layer.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
+  );
+}
 
-      <Section
-        surface="dark"
-        spacing="default"
-        aria-labelledby="exemplos-titulo"
-      >
-        <Container>
-          <SectionHeading
-            id="exemplos-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            title="Exemplos de aplicação"
-          />
-          <EditorialList className="mt-12" items={solution.examples} />
-        </Container>
-      </Section>
-
-      <Section
-        surface="light"
-        spacing="narrative"
-        aria-labelledby="metodo-titulo"
-      >
-        <Container width="editorial">
+function WebMethod({ content }: { content: WebNarrative["method"] }) {
+  return (
+    <Section
+      id="como-conduzimos"
+      surface="dark"
+      spacing="default"
+      aria-labelledby="metodo-titulo"
+    >
+      <Container data-solution-frame="">
+        <div data-solution-intro="">
           <SectionHeading
             id="metodo-titulo"
             as="h2"
             size="h2"
-            title={solution.process.title}
-            description={solution.process.text}
+            maxWidth="editorial"
+            eyebrow={content.eyebrow}
+            title={content.title}
           />
-          <EditorialList
-            className="mt-12"
-            items={solution.process.steps}
-            numbered
-          />
-        </Container>
-      </Section>
+          <p className="text-body-lg text-muted-foreground max-w-content">
+            {content.text}
+          </p>
+        </div>
 
-      <RelatedSolutions solutions={related} titleId="relacionadas-titulo" />
-      <FaqBlock
-        title="Perguntas frequentes"
-        items={solution.faqs}
-        idPrefix={`faq-${solution.slug}`}
-        titleId="faq-solucao-titulo"
-      />
-      <ContextualCta
-        title={solution.cta.title}
-        text={solution.cta.text}
-        action={solution.cta.action}
-        titleId="cta-solucao-titulo"
-      />
-    </>
+        <ol data-web-method="">
+          {content.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <p data-web-method-delivery="">
+                <span>{content.deliveryLabel}</span>
+                {step.delivery}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </Section>
   );
 }

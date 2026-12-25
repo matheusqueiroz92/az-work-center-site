@@ -20,8 +20,7 @@ export function AccordionTrigger({
         <AccordionPrimitive.Trigger
           className={cn(
             "group text-foreground min-h-touch text-body-lg flex w-full items-center justify-between gap-4 py-5 text-left font-sans font-semibold",
-            "motion-safe:duration-fast motion-safe:ease-standard motion-safe:transition-colors",
-            "hover:text-foreground",
+            "hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground",
             className,
           )}
           {...props}
@@ -29,10 +28,30 @@ export function AccordionTrigger({
           <span className="text-pretty">{children}</span>
           <span
             aria-hidden="true"
-            className="border-border relative size-5 shrink-0 border"
+            data-accordion-marker=""
+            className={cn(
+              "border-border relative size-5 shrink-0 border bg-transparent",
+              "motion-safe:duration-fast motion-safe:ease-standard motion-safe:transition-[color,border-color,background-color]",
+              "group-hover:border-primary group-focus-visible:border-primary group-data-[state=open]:border-primary",
+            )}
           >
-            <span className="bg-foreground absolute inset-x-1 top-1/2 h-px -translate-y-1/2" />
-            <span className="bg-foreground absolute inset-y-1 left-1/2 w-px -translate-x-1/2 group-data-[state=open]:hidden" />
+            <span
+              data-accordion-marker-horizontal=""
+              className={cn(
+                "bg-foreground absolute inset-x-1 top-1/2 h-px -translate-y-1/2",
+                "motion-safe:duration-fast motion-safe:ease-standard motion-safe:transition-[background-color]",
+                "group-hover:bg-primary group-focus-visible:bg-primary group-data-[state=open]:bg-primary",
+              )}
+            />
+            <span
+              data-accordion-marker-vertical=""
+              className={cn(
+                "bg-foreground absolute inset-y-1 left-1/2 w-px -translate-x-1/2",
+                "motion-safe:duration-fast motion-safe:ease-standard motion-safe:transition-[background-color]",
+                "group-hover:bg-primary group-focus-visible:bg-primary",
+                "group-data-[state=open]:hidden",
+              )}
+            />
           </span>
         </AccordionPrimitive.Trigger>
       </h3>

@@ -64,4 +64,23 @@ describe("buildContactInternalEmail", () => {
     expect(email.text).not.toContain("Telefone:");
     expect(email.html).not.toContain("Telefone");
   });
+
+  it("omite empresa e tipo no diagnóstico curto e registra a origem", () => {
+    const context = "O estoque e os pedidos ainda não conversam entre si.";
+    const email = buildContactInternalEmail({
+      name: "Lia",
+      email: "lia@example.com",
+      message: context,
+      source: "solucoes",
+    });
+
+    expect(email.text).toContain("Nome: Lia");
+    expect(email.text).toContain("E-mail: lia@example.com");
+    expect(email.text).toContain(`Contexto: ${context}`);
+    expect(email.text).toContain("Origem: /solucoes");
+    expect(email.text).not.toContain("Empresa:");
+    expect(email.text).not.toContain("Tipo de necessidade:");
+    expect(email.html).toContain("Origem");
+    expect(email.html).not.toContain("Empresa");
+  });
 });

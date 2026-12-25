@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import * as m from "motion/react-m";
 
-import { ServiceStoryDiagram } from "@/components/motion/service-story-diagrams";
+import { ServiceStoryArt } from "@/components/motion/service-story-art";
 import {
   collectServiceStoryItems,
   readActiveServiceStorySlug,
@@ -136,7 +136,7 @@ export function ServiceStoryPanel() {
                 transition={panelSpring}
                 className="absolute inset-0"
               >
-                <ServiceStoryDiagram slug={slug} active={slug === activeSlug} />
+                <ServiceStoryArt slug={slug} />
               </m.div>
             ))}
           </LazyMotion>

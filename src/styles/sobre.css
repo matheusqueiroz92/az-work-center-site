@@ -1,0 +1,290 @@
+/* Composição de /sobre. */
+
+[data-about-opening] {
+  /* O símbolo de código vermelho sobe até a frente do monitor. */
+  --hero-piece-from: translate3d(0, 7%, 0);
+}
+
+[data-about-opening] h1 {
+  margin-top: 1.25rem;
+  font-size: clamp(3rem, 8cqi, 5.75rem);
+  line-height: 0.96;
+}
+
+[data-about-opening-body] {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+[data-about-opening] [data-solution-hero-art] {
+  width: 100%;
+  max-width: 42rem;
+}
+
+[data-about-opening-text] {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+
+[data-about-opening-text] > p:first-child {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.625rem, 2.9cqi, 2.125rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  [data-about-opening] {
+    padding-top: calc(var(--header-height) + clamp(1.5rem, 4svh, 3.5rem));
+    padding-bottom: clamp(3rem, 6svh, 5rem);
+  }
+}
+
+/* A história: a ilustração acompanha a linha do tempo, da esquerda para a direita. */
+[data-about-history-art] {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+[data-about-history-art] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-about-timeline] {
+  display: grid;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-timeline] > li {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  border-left: 1px solid var(--border);
+  padding: 0 0 2.25rem 1.5rem;
+}
+
+[data-about-timeline] > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Marca de cada momento; a de hoje fica em vermelho. */
+[data-about-timeline] > li::before {
+  position: absolute;
+  top: 0.5rem;
+  left: -0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+  background: var(--foreground);
+  content: "";
+}
+
+[data-about-timeline] > li:last-child::before {
+  background: var(--primary);
+}
+
+[data-about-news] {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+@container solution (min-width: 38rem) {
+  [data-about-timeline] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  [data-about-timeline] > li {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+    padding: 1.75rem 0 0;
+  }
+
+  [data-about-timeline] > li::before {
+    top: -0.4rem;
+    left: 0;
+  }
+}
+
+@container solution (min-width: 54rem) {
+  [data-about-opening-body] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  [data-about-opening] [data-solution-hero-art] {
+    max-width: clamp(27rem, 58svh, 38rem);
+    justify-self: start;
+  }
+
+  [data-about-opening-text] {
+    border-top: 1px solid var(--border);
+    padding-block: 1.75rem 0.5rem;
+  }
+
+  [data-about-timeline] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+  }
+
+  [data-about-timeline] > li {
+    padding-right: 2rem;
+  }
+
+  [data-about-news] {
+    grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+/* Quem conduz: duas colunas, com o nome como título editorial. */
+[data-about-founders] {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-about-founders] > article {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+[data-about-founders] img {
+  width: min(100%, 22rem);
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+[data-about-founders] h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.25rem, 5cqi, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+[data-about-founders] article > p {
+  max-width: 32rem;
+}
+
+[data-about-founders] ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-founders] li {
+  border-top: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+
+@container solution (min-width: 40rem) {
+  [data-about-founders] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem clamp(2rem, 6cqi, 5rem);
+  }
+
+  /* As listas começam na mesma altura nas duas colunas. */
+  [data-about-founders] > article {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* Como pensamos: a frase abre a seção em tamanho grande, como citação. */
+[data-about-beliefs-intro] {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+[data-about-beliefs-intro] h2,
+[data-about-closing] h2 {
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 5.6cqi, 4.25rem);
+  line-height: 1.02;
+}
+
+[data-about-beliefs] {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-about-region] {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+[data-about-region] img {
+  width: min(100%, 32rem);
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+[data-about-region] p {
+  max-width: 30rem;
+}
+
+[data-about-principles] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-principles] > li {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+[data-about-principles] h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 2.8cqi, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@container solution (min-width: 54rem) {
+  [data-about-beliefs] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[data-about-closing] {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+[data-about-closing-copy] {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+  justify-items: start;
+  min-width: 0;
+}
+
+[data-about-closing] img {
+  width: min(100%, 34rem);
+  height: auto;
+}
+
+@container solution (min-width: 54rem) {
+  [data-about-closing] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}

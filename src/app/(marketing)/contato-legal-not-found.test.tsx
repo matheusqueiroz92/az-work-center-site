@@ -14,7 +14,9 @@ import MarketingNotFound, {
 import RootNotFound, {
   metadata as rootNotFoundMetadata,
 } from "@/app/not-found";
+import { LegalPage } from "@/components/legal/legal-page";
 import { about } from "@/content/about";
+import { company } from "@/content/company";
 import { contact, contactChannels } from "@/content/contact";
 import { homeCta, homeHero } from "@/content/home";
 import { heroMp4Src, heroPosterSrc, heroWebmSrc } from "@/lib/hero-media";
@@ -22,7 +24,6 @@ import { howWeWork } from "@/content/how-we-work";
 import { legalPages } from "@/content/legal";
 import { navigation } from "@/content/navigation";
 import { notFoundContent } from "@/content/not-found";
-import { solutionsIndex } from "@/content/solutions-index";
 import { listSolutions } from "@/lib/solutions";
 
 afterEach(() => {
@@ -69,8 +70,8 @@ describe("contato, legal e 404", () => {
     expect(whatsapp).toMatchObject({
       type: "whatsapp",
       actionLabel: "Conversar pelo WhatsApp",
-      displayValue: "(77) 98833-4370",
-      href: "https://wa.me/5577988334370",
+      displayValue: "(77) 98125-7722",
+      href: "https://wa.me/5577981257722",
       openInNewTab: true,
     });
     expect(email).toMatchObject({
@@ -99,9 +100,9 @@ describe("contato, legal e 404", () => {
     expect(getByRole("heading", { level: 1 }).textContent).toBe(contact.title);
     expect(
       container.querySelector("main")?.hasAttribute("data-header-overlay"),
-    ).toBe(false);
+    ).toBe(true);
     expect(form).not.toBeNull();
-    expect(form?.getAttribute("method")?.toLowerCase()).toBe("post");
+    expect(form?.hasAttribute("method")).toBe(false);
     expect(form?.getAttribute("action") ?? "").not.toMatch(
       /[?&](name|email|phone|company|message)=/,
     );
@@ -119,7 +120,9 @@ describe("contato, legal e 404", () => {
       container.querySelector("#contato-campo-phone")?.hasAttribute("required"),
     ).toBe(false);
     expect(queryByRole("checkbox")).toBeNull();
-    expect(container.querySelector('a[href="/privacidade"]')).toBeNull();
+    expect(form?.querySelector('a[href="/privacidade"]')?.textContent).toBe(
+      "Política de privacidade",
+    );
     expect(container.querySelector('a[href="/cookies"]')).toBeNull();
     expect(pageSource).not.toMatch(/^["']use client["']/m);
     expect(pageSource).not.toMatch(/from ["']motion/);
@@ -129,10 +132,7 @@ describe("contato, legal e 404", () => {
     );
 
     const formSource = readFileSync(
-      path.join(
-        process.cwd(),
-        "src/app/(marketing)/contato/_components/contact-form.tsx",
-      ),
+      path.join(process.cwd(), "src/components/contact/contact-form.tsx"),
       "utf8",
     );
     expect(formSource).not.toMatch(/from ["']zod["']/);
@@ -154,12 +154,12 @@ describe("contato, legal e 404", () => {
       /name:|company:|email:|phone:|message:/,
     );
 
-    expect(whatsapp.getAttribute("href")).toBe("https://wa.me/5577988334370");
+    expect(whatsapp.getAttribute("href")).toBe("https://wa.me/5577981257722");
     expect(whatsapp.getAttribute("target")).toBe("_blank");
     expect(whatsapp.getAttribute("rel")?.split(/\s+/)).toEqual(
       expect.arrayContaining(["noopener", "noreferrer"]),
     );
-    expect(text).toContain("(77) 98833-4370");
+    expect(text).toContain("(77) 98125-7722");
 
     expect(email.getAttribute("href")).toBe(
       "mailto:contato@azworkcenter.com.br",
@@ -169,10 +169,10 @@ describe("contato, legal e 404", () => {
 
     expect(text).toContain(contact.form.title);
     expect(text).toContain(contact.channels.title);
-    expect(text).toContain(contact.expectation.title);
-    expect(text).toContain(contact.prepare.title);
-    expect(text).toContain(contact.challenges.title);
-    expect(text).toContain(contact.diagnosis.title);
+    expect(text).toContain(contact.firstCall.title);
+    for (const item of contact.firstCall.prepare.items) {
+      expect(text).toContain(item.title);
+    }
     expect(text).toContain("30 a 45 minutos");
     expect(text).not.toMatch(implementationLeak);
     expect(text).not.toMatch(inventedPendingInfo);
@@ -205,10 +205,9 @@ describe("contato, legal e 404", () => {
     const diagnosisHrefs = [
       navigation.cta.href,
       homeHero.primaryCta.href,
-      homeCta.action.href,
+      homeCta.alternative.href,
       about.cta.action.href,
       howWeWork.cta.action.href,
-      solutionsIndex.cta.action.href,
       ...listSolutions().map((solution) => solution.cta.action.href),
     ];
 
@@ -216,9 +215,34 @@ describe("contato, legal e 404", () => {
     expect(diagnosisHrefs.every((href) => href === "/contato")).toBe(true);
   });
 
-  it("mantém as políticas inéditas fora da publicação", () => {
-    expect(legalPages.privacy.published).toBe(false);
-    expect(legalPages.cookies.published).toBe(false);
+  it("publica privacidade, cookies e termos com índice e dados da empresa", () => {
+    const footerHrefs = navigation.footer.legal.map((item) => item.href);
+    const pages = Object.values(legalPages);
+
+    expect(pages.map((page) => page.href)).toEqual(footerHrefs);
+
+    for (const content of pages) {
+      const { container, getByRole, unmount } = render(
+        <LegalPage content={content} />,
+      );
+      const ids = content.sections.map((section) => section.id);
+
+      expect(getByRole("heading", { level: 1 }).textContent).toBe(
+        content.title,
+      );
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const link of container.querySelectorAll('nav a[href^="#"]')) {
+        expect(
+          container.querySelector(link.getAttribute("href") ?? ""),
+        ).not.toBeNull();
+      }
+      expect(container.textContent).not.toMatch(/—|aprovação jurídica/);
+      unmount();
+    }
+
+    for (const content of [legalPages.privacy, legalPages.terms]) {
+      expect(JSON.stringify(content)).toContain(company.cnpj);
+    }
   });
 
   it("uniformiza metadata noindex das 404 do grupo e da raiz", () => {

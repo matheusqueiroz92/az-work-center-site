@@ -2,7 +2,8 @@ import { solutionSlugs, type SolutionSlug } from "@/types/content";
 
 export const serviceStoryItemSelector = "[data-service-story-item]";
 
-const readingBandMargin = "-32% 0px -48% 0px";
+const readingBandMargin = "-48% 0px -32% 0px";
+const readingLineRatio = 0.58;
 
 export function isSolutionStorySlug(
   value: string | null,
@@ -58,7 +59,7 @@ export function resolveActiveServiceSlug(items: readonly HTMLElement[]) {
     return null;
   }
 
-  const readingLine = window.innerHeight * 0.4;
+  const readingLine = window.innerHeight * readingLineRatio;
   let closest: { slug: SolutionSlug; distance: number } | null = null;
 
   for (const item of items) {

@@ -1,0 +1,119 @@
+/* Privacidade, cookies e termos. */
+
+body:has([data-header-overlay]) [data-legal-opening] {
+  padding-top: calc(var(--header-height) + clamp(3rem, 8vw, 6rem));
+}
+
+[data-legal-opening] h1 {
+  max-width: 16ch;
+  margin-top: 1.25rem;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  line-height: 0.98;
+}
+
+[data-legal-opening] h1 + p {
+  max-width: 42rem;
+  margin-top: 1.75rem;
+  text-wrap: pretty;
+}
+
+[data-legal-opening] time {
+  white-space: nowrap;
+}
+
+[data-legal-opening] p:last-child {
+  margin-top: 1.5rem;
+}
+
+[data-legal-layout] {
+  display: grid;
+  gap: 3rem;
+}
+
+[data-legal-index] ul {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+[data-legal-index] li {
+  border-bottom: 1px solid var(--border);
+}
+
+[data-legal-index] a {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  padding-block: 0.5rem;
+  color: var(--foreground);
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.3rem;
+}
+
+[data-legal-index] a:hover {
+  text-decoration-line: underline;
+}
+
+[data-legal-text] {
+  max-width: 42rem;
+  min-width: 0;
+}
+
+[data-legal-text] section {
+  scroll-margin-top: 1.5rem;
+}
+
+[data-legal-text] section + section {
+  margin-top: 3.5rem;
+}
+
+[data-legal-text] h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.12;
+}
+
+[data-legal-text] :is(p, ul) {
+  margin-top: 1rem;
+  font-size: var(--type-body-lg);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+[data-legal-text] ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+[data-legal-text] li::marker {
+  color: var(--primary);
+}
+
+[data-legal-text] li + li {
+  margin-top: 0.5rem;
+}
+
+[data-legal-links] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 64rem) {
+  [data-legal-layout] {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    gap: clamp(4rem, 8vw, 8rem);
+    align-items: start;
+  }
+
+  [data-legal-index] {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+}
+
+@media print {
+  [data-legal-index] {
+    display: none;
+  }
+}

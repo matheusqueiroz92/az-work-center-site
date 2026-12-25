@@ -238,6 +238,50 @@ describe("HeroSection 3D", () => {
     expect(getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
+  it("mostra a disponibilidade com indicador decorativo e pulsação só em CSS", () => {
+    const { container, getAllByText, getByRole } = render(<HeroSection />);
+    const heroSource = readFileSync(
+      join(process.cwd(), "src/components/home/hero-section.tsx"),
+      "utf8",
+    );
+    const css = readFileSync(
+      join(process.cwd(), "src/styles/globals.css"),
+      "utf8",
+    );
+    const indicator = container.querySelector(
+      "[data-hero-availability-indicator]",
+    );
+    const ring = container.querySelector("[data-hero-availability-ring]");
+    const availability = container.querySelector("[data-hero-availability]");
+
+    expect(getAllByText(homeHero.eyebrow)).toHaveLength(1);
+    expect(container.textContent).not.toContain(
+      "Tecnologia aplicada a negócios",
+    );
+    expect(container.textContent).not.toContain("•");
+    expect(availability?.textContent).not.toContain("Vitória da Conquista");
+    expect(getByRole("heading", { level: 1 }).textContent).toBe(homeHero.title);
+    expect(container.textContent).toContain(homeHero.text);
+    expect(indicator).toBeTruthy();
+    expect(indicator?.getAttribute("aria-hidden")).toBe("true");
+    expect(ring?.getAttribute("aria-hidden")).toBe("true");
+    expect(indicator?.tagName).toBe("SPAN");
+    expect(indicator?.getAttribute("tabindex")).toBeNull();
+    expect(indicator?.getAttribute("href")).toBeNull();
+    expect(indicator?.getAttribute("role")).toBeNull();
+    expect(heroSource).not.toMatch(/['"]use client['"]/);
+    expect(heroSource).not.toMatch(
+      /framer-motion|requestAnimationFrame|setInterval|setTimeout/,
+    );
+    expect(css).toMatch(/@keyframes hero-availability-pulse/);
+    expect(css).toMatch(
+      /hero-availability-pulse[\s\S]*transform: scale\(1\)[\s\S]*opacity: 0[\s\S]*transform: scale\(2\.5\)/,
+    );
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\[data-hero-availability-ring\] \{[\s\S]*?animation-name: none;[\s\S]*?transform: none;/,
+    );
+  });
+
   it("não esconde conteúdo essencial com opacity 0", () => {
     const { container } = render(<HeroSection />);
     const essentials = container.querySelectorAll("h1, p, a");

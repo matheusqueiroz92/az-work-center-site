@@ -1,0 +1,87 @@
+/* Botão flutuante do WhatsApp. O verde escuro mantém 3:1 em fundo claro e escuro. */
+
+[data-whatsapp-button] {
+  --whatsapp: #128c4a;
+
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--az-chalk-0);
+  touch-action: manipulation;
+}
+
+[data-whatsapp-button][data-hidden] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+[data-whatsapp-button]:focus-visible {
+  outline: 3px solid var(--az-carbon-900);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--az-chalk-0);
+}
+
+[data-whatsapp-label] {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.75rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--az-carbon-900);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--az-chalk-0) 20%, transparent);
+  color: var(--az-chalk-0);
+  font-size: var(--type-small);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+[data-whatsapp-button]:focus-visible [data-whatsapp-label] {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-whatsapp-button]:hover [data-whatsapp-label] {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-whatsapp-button] {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-whatsapp-button] {
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard),
+      visibility var(--duration-fast);
+  }
+
+  [data-whatsapp-button]:active {
+    transform: scale(0.96);
+  }
+
+  [data-whatsapp-label] {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+}
+
+@media print {
+  [data-whatsapp-button] {
+    display: none;
+  }
+}

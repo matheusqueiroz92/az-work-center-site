@@ -146,7 +146,9 @@ Entregas possíveis:
 
 Nunca sugerir que a IA substitui integralmente pessoas, elimina erros ou toma decisões críticas sozinha.
 
-### Produtos digitais e MVPs
+### Produtos digitais e SaaS
+
+SaaS permanece nesta frente. Não é uma quinta oferta e não tem rota própria.
 
 Resultado vendido: validar e lançar uma ideia digital com base técnica para evoluir.
 

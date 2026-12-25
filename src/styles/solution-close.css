@@ -1,0 +1,22 @@
+/* Fechamento das soluções. As regras de base de data-close ficam em globals.css. */
+
+[data-solution-close-frame] {
+  container-name: solution-close;
+  container-type: inline-size;
+}
+
+@container solution-close (min-width: 54rem) {
+  [data-solution-close] [data-close="split"] {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: 2.5rem 3rem;
+    align-items: start;
+  }
+
+  [data-solution-close] [data-close="cta"] {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-top: 0;
+    border-left: 2px solid var(--primary);
+  }
+}

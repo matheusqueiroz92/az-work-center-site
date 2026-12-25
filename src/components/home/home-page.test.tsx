@@ -19,7 +19,6 @@ import {
   homeMethod,
   homeProblems,
   homeServices,
-  homeTrust,
 } from "@/content/home";
 import { servicePreviews } from "@/content/services";
 import { company } from "@/content/company";
@@ -73,6 +72,17 @@ function renderHome() {
 }
 
 describe("HomePage", () => {
+  it("permanece página estática", () => {
+    const pageSource = readFileSync(
+      join(process.cwd(), "src/app/(marketing)/page.tsx"),
+      "utf8",
+    );
+
+    expect(pageSource).not.toContain("force-dynamic");
+    expect(pageSource).not.toContain("cookies(");
+    expect(pageSource).not.toContain("headers(");
+  });
+
   it("expõe um único H1 com a headline aprovada", () => {
     const { getAllByRole, getByRole } = render(<HomePage />);
 
@@ -90,6 +100,18 @@ describe("HomePage", () => {
     expect(main?.id).toBe("conteudo");
     expect(main?.getAttribute("tabIndex")).toBe("-1");
     expect(main?.hasAttribute("data-header-overlay")).toBe(true);
+  });
+
+  it("mantém a Home como Server Component estático", () => {
+    const source = readFileSync(
+      join(process.cwd(), "src/app/(marketing)/page.tsx"),
+      "utf8",
+    );
+
+    expect(source).not.toMatch(/['"]use client['"]/);
+    expect(source).not.toMatch(/dynamic\s*=\s*['"]force-dynamic['"]/);
+    expect(source).not.toMatch(/connection\(/);
+    expect(source).toContain("<HeroSection />");
   });
 
   it("ativa o Header overlay na Home e preserva a Hero", () => {
@@ -124,7 +146,7 @@ describe("HomePage", () => {
     expect(heroSource).toContain('data-hero=""');
   });
 
-  it("mantém os sete H2 na ordem real do DOM", () => {
+  it("mantém os seis H2 na ordem real do DOM", () => {
     const { getAllByRole } = render(<HomePage />);
 
     expect(
@@ -136,7 +158,6 @@ describe("HomePage", () => {
       homeServices.title,
       homeMethod.title,
       homeEngagement.title,
-      homeTrust.title,
       homeFaq.title,
       homeCta.title,
     ]);
@@ -177,12 +198,15 @@ describe("HomePage", () => {
       name: homeHero.primaryCta.label,
     });
 
-    expect(diagnosticLinks.length).toBeGreaterThanOrEqual(2);
+    expect(diagnosticLinks).toHaveLength(1);
+    expect(diagnosticLinks[0]?.getAttribute("href")).toBe(
+      homeHero.primaryCta.href,
+    );
     expect(
-      diagnosticLinks.every(
-        (link) => link.getAttribute("href") === homeCta.action.href,
-      ),
-    ).toBe(true);
+      container
+        .querySelector("#diagnostico")
+        ?.textContent?.includes(homeHero.primaryCta.label),
+    ).toBe(false);
     expect(
       getByRole("link", { name: homeHero.secondaryCta.label }).getAttribute(
         "href",
@@ -198,7 +222,9 @@ describe("HomePage", () => {
       expect(solutionLink.hasAttribute("data-service-cta")).toBe(true);
       expect(solutionLink.className).toContain("min-h-touch");
       expect(solutionLink.textContent).toContain(homeServices.ctaLabel);
-      expect(service.capabilities).toHaveLength(3);
+      expect(solutionLink.getAttribute("aria-label")).toBe(
+        `${homeServices.ctaLabel} de ${service.title}`,
+      );
     }
 
     expect(container.querySelector('a[href="#"]')).toBeNull();
@@ -221,19 +247,21 @@ describe("HomePage", () => {
     ).toBeTruthy();
     expect(
       container
-        .querySelector(
-          "[data-service-story-fallback] [data-service-story-diagram]",
-        )
-        ?.getAttribute("data-service-story-diagram"),
+        .querySelector("[data-service-story-fallback] [data-service-story-art]")
+        ?.getAttribute("data-service-story-art"),
     ).toBe("sistemas-sob-medida");
     expect(container.querySelector("[data-service-story-frame]")).toBeTruthy();
-    expect(container.textContent).toContain("Operação");
-    expect(container.textContent).toContain("Estoque");
-    expect(container.textContent).toContain("Atividade recente");
-    expect(container.textContent).toContain("Permissões");
+    // No celular, cada solução mostra a própria cena dentro do item.
+    expect(
+      [
+        ...container.querySelectorAll(
+          "[data-service-story-item] [data-service-story-art]",
+        ),
+      ].map((art) => art.getAttribute("data-service-story-art")),
+    ).toEqual(servicePreviews.map((service) => service.slug));
   });
 
-  it("renderiza problemas, método, entrega e confiança sem vazio", () => {
+  it("renderiza problemas, método e formas de trabalhar sem vazio", () => {
     const { container, getByRole, getByText } = render(<HomePage />);
 
     const problemSection = container.querySelector("#problemas");
@@ -274,16 +302,15 @@ describe("HomePage", () => {
       getByRole("link", { name: homeMethod.cta.label }).getAttribute("href"),
     ).toBe(homeMethod.cta.href);
 
-    for (const mode of homeEngagement.modes) {
-      expect(getByRole("heading", { name: mode.title })).toBeTruthy();
-      expect(getByText(mode.description)).toBeTruthy();
+    for (const format of homeEngagement.formats) {
+      expect(getByRole("heading", { name: format.title })).toBeTruthy();
+      expect(getByText(format.description)).toBeTruthy();
     }
 
-    for (const item of homeTrust.items) {
-      expect(getByRole("heading", { name: item.title })).toBeTruthy();
-    }
-
-    expect(homeTrust.items).toHaveLength(6);
+    expect(
+      getByRole("heading", { name: homeEngagement.commitment.title }),
+    ).toBeTruthy();
+    expect(getByText(homeEngagement.commitment.text)).toBeTruthy();
   });
 
   it("deixa a apresentação dos fundadores para a página Sobre", () => {
@@ -329,6 +356,18 @@ describe("HomePage", () => {
     expect(heading.textContent).toBe(homeHero.title);
     expect(heading.querySelectorAll("span").length).toBe(0);
     expect(container.textContent).toContain(homeHero.eyebrow);
+    expect(container.querySelectorAll("[data-hero-availability]")).toHaveLength(
+      1,
+    );
+    expect(
+      container.querySelector("[data-hero-availability]")?.textContent,
+    ).toContain(homeHero.eyebrow);
+    expect(
+      container.querySelector("[data-hero-availability]")?.textContent,
+    ).not.toContain("Vitória da Conquista");
+    expect(container.textContent).not.toContain(
+      "Tecnologia aplicada a negócios",
+    );
     expect(container.textContent).toContain(homeHero.text);
     const primaryCtas = getAllByRole("link", {
       name: homeHero.primaryCta.label,
@@ -400,6 +439,40 @@ describe("HomePage", () => {
       true,
     );
     expect(getByText(company.descriptor)).toBeTruthy();
+  });
+
+  it("fecha a Home com o formulário compacto e sem o botão isolado", () => {
+    const { container, getAllByRole, getByRole } = render(<HomePage />);
+    const section = container.querySelector("#diagnostico");
+    const forms = section?.querySelectorAll("form") ?? [];
+    const ids = [...(section?.querySelectorAll("[id]") ?? [])].map(
+      (node) => node.id,
+    );
+
+    expect(section).toBeTruthy();
+    expect(forms).toHaveLength(1);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(
+      getByRole("heading", { level: 2, name: homeCta.title }),
+    ).toBeTruthy();
+    expect(section?.textContent).toContain(homeCta.text);
+    expect(section?.textContent).not.toContain("Envie seu contexto");
+    expect(section?.textContent).not.toContain(homeCta.requiredNote);
+    expect(section?.textContent).not.toContain(homeCta.dataUse);
+    expect(section?.textContent).not.toContain(homeCta.alternative.label);
+    expect(section?.getAttribute("data-surface")).toBe("brand");
+    expect(section?.querySelector('[data-surface="dark"]')).toBeNull();
+    expect(container.querySelector("#contato-campo-phone")).toBeNull();
+    expect(getByRole("button", { name: homeCta.submitLabel })).toBeTruthy();
+    expect(
+      getByRole("link", { name: homeCta.fallback.label }).getAttribute("href"),
+    ).toBe("/contato");
+    expect(
+      getAllByRole("link", { name: homeHero.primaryCta.label }).every(
+        (link) => link.closest("#diagnostico") === null,
+      ),
+    ).toBe(true);
+    expect(container.querySelectorAll("form")).toHaveLength(1);
   });
 
   it("não adiciona ilha cliente nem hex nos arquivos da Home", () => {

@@ -3,12 +3,13 @@ import { describe, expect, it } from "vitest";
 import { servicePreviews } from "@/content/services";
 
 describe("servicePreviews", () => {
-  it("expõe quatro soluções com exatamente três capacidades", () => {
+  it("expõe quatro soluções com resumo curto e destino próprio", () => {
     expect(servicePreviews).toHaveLength(4);
 
     for (const service of servicePreviews) {
-      expect(service.capabilities).toHaveLength(3);
+      expect(service.homeSummary.length).toBeGreaterThan(20);
       expect(service.href).toBe(`/solucoes/${service.slug}`);
+      expect(service).not.toHaveProperty("capabilities");
     }
   });
 
