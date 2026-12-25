@@ -16,6 +16,7 @@ import "@/styles/solution-base.css";
 export const metadata = createPageMetadata(
   contact.seo.title,
   contact.seo.description,
+  "/contato",
 );
 
 async function readContactFormTokens() {

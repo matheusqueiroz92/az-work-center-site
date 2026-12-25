@@ -7,6 +7,7 @@ const content = legalPages.terms;
 export const metadata = createPageMetadata(
   content.seo.title,
   content.seo.description,
+  "/termos",
 );
 
 export default function TermsPage() {

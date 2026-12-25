@@ -15,6 +15,7 @@ import "@/styles/sobre.css";
 export const metadata = createPageMetadata(
   about.seo.title,
   about.seo.description,
+  "/sobre",
 );
 
 export default function AboutPage() {

@@ -13,7 +13,11 @@ import "@/styles/portfolio.css";
 
 const { hero, list, close, seo } = projectsPage;
 
-export const metadata = createPageMetadata(seo.title, seo.description);
+export const metadata = createPageMetadata(
+  seo.title,
+  seo.description,
+  "/projetos",
+);
 
 export default function ProjectsPage() {
   const [featured, ...others] = listPortfolio();

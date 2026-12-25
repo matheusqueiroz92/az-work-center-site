@@ -13,6 +13,7 @@ import "@/styles/como-trabalhamos.css";
 export const metadata = createPageMetadata(
   howWeWork.seo.title,
   howWeWork.seo.description,
+  "/como-trabalhamos",
 );
 
 export default function HowWeWorkPage() {

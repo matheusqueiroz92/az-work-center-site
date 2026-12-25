@@ -9,6 +9,33 @@ export const siteDescription =
 
 export const homeTitle = `${company.name} | ${company.descriptor}`;
 
+const shareImage = {
+  url: "/media/brand/compartilhar.jpg",
+  width: 1200,
+  height: 630,
+  alt: "AZ Work Center. Tecnologia que elimina gargalos e acelera empresas.",
+};
+
+function createShareMetadata(
+  title: string,
+  description: string,
+  path: string,
+): Metadata {
+  return {
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: company.name,
+      title,
+      description,
+      url: path,
+      images: [shareImage],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
 export function createRootMetadata(): Metadata {
   return {
     metadataBase: resolveSiteUrlFromEnv(),
@@ -27,14 +54,20 @@ export function createHomeMetadata(): Metadata {
       absolute: homeTitle,
     },
     description: siteDescription,
+    ...createShareMetadata(homeTitle, siteDescription, "/"),
   };
 }
 
 export function createPageMetadata(
   title: string,
   description: string,
+  path: string,
 ): Metadata {
-  return { title, description };
+  return {
+    title,
+    description,
+    ...createShareMetadata(`${title} | ${company.name}`, description, path),
+  };
 }
 
 export function createUnpublishedMetadata(

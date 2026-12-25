@@ -11,6 +11,7 @@ import { listSolutions } from "@/lib/solutions";
 export const metadata = createPageMetadata(
   solutionsIndex.seo.title,
   solutionsIndex.seo.description,
+  "/solucoes",
 );
 
 export default function SolutionsIndexPage() {

@@ -1136,7 +1136,7 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Página Soluções
 
 - Data: 24/12/2026
-- Status: aguardando avaliação de Matheus
+- Status: aprovada por Matheus em 24/12/2026
 - Contexto: Matheus pediu para conferir se `/solucoes` segue o padrão das outras páginas.
 - Problema: a mesma figura de quatro blocos aparecia na abertura e nas quatro soluções, mudando só o bloco vermelho. No computador, metade da seção ficava vazia. A abertura era a única sem animação e o título encostava na foto.
 - Decisão proposta: um objeto 3D próprio por solução, em duas colunas; abertura em que o módulo vermelho acende; filete vermelho no formulário, como no fechamento das páginas de solução.
@@ -1145,10 +1145,24 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 ### Registro — Páginas legais e menu de Soluções
 
 - Data: 24/12/2026
-- Status: aguardando avaliação de Matheus; revisão jurídica recomendada
+- Status: aprovadas por Matheus em 25/12/2026; revisão jurídica recomendada
 - Contexto: Matheus pediu as páginas de privacidade, cookies e termos e um menu com as quatro áreas em "Soluções".
 - Conteúdo: `src/content/legal.ts`. Os textos descrevem o que o código faz: campos dos formulários, Vercel, Resend, código derivado do IP na memória por dez minutos e retenção de até seis meses (D-036). A navegação em seis páginas não gravou cookies nem dados no navegador e não chamou outros domínios.
 - Escolhas a confirmar: razão social pública, sem o endereço cadastral (D-041); `contato@azworkcenter.com.br` como canal de privacidade, porque `privacidade@` ainda não existe (D-042); resposta em até 15 dias; foro de Vitória da Conquista.
 - Pontos para o advogado: os contratos padrão da Vercel e da Resend não citam a LGPD nem as cláusulas-padrão da ANPD (Resolução CD/ANPD 19/2024), e o texto usa o art. 33, IX, da LGPD para o envio do formulário; guarda de registros de acesso pelo art. 15 do Marco Civil da Internet.
 - Menu: `NavDropdown`. O link continua levando a `/solucoes`; o painel abre com o mouse ou pelo botão ao lado, fecha com Escape, clique fora ou saída do foco. No celular, a lista abre dentro do menu.
 - Formulário de contato: ganhou o link para a política de privacidade.
+
+### Registro — Revisão final antes da produção
+
+- Data: 25/12/2026
+- Status: aguardando a aprovação de Matheus para juntar ao `main` e publicar
+- Contexto: Matheus aprovou todas as páginas e pediu uma revisão completa, o teste do formulário, um botão flutuante do WhatsApp e o ícone da aba do navegador.
+- Botão do WhatsApp: `WhatsappButton`, em todas as páginas, com mensagem inicial pronta. Sai da tela enquanto um formulário está visível, para não cobrir campos nem o botão de envio. O verde é mais escuro que o do aplicativo para manter contraste de 3:1 em fundo claro e escuro.
+- Ícone: letras AZ da logo oficial, sem a seta, que some em 16 px (`favicon.ico`, `icon.png` e `apple-icon.png`).
+- Buscadores e compartilhamento: endereço canônico, título, descrição e imagem de compartilhamento em cada página; sitemap com as 13 páginas públicas.
+- Correções: ids repetidos nos ícones do rodapé e na página de termos; ícone do Instagram que quebrava de linha em telas de 375 px.
+- Formulários: Contato, Home e Soluções testados com um servidor local no lugar do Resend, em 1440 e 390 px. Cada envio gerou um e-mail, mesmo com clique duplo, com resposta para o visitante. Campos inválidos e falha do provedor mostram aviso e mantêm o texto digitado. O envio real em produção continua pendente (ver `docs/14-checklist-configuracao-resend.md`).
+- Produção: compilação local com `VERCEL_ENV=production`, `SITE_URL` e `ALLOW_INDEXING=true` liberou os buscadores e manteve `/dev/design-system` em 404.
+- Domínio: em 25/12/2026, `azworkcenter.com.br` já é servido pela Vercel com a versão de setembro do `main`, bloqueada para buscadores. Juntar o PR ao `main` publica o site nesse endereço, sem mudança de DNS.
+- Endereços antigos: os sete caminhos do WordPress previstos em `docs/02-arquitetura-de-informacao-e-conteudo.md` redirecionam para a página equivalente ou para a Home (`src/lib/legacy-redirects.ts`).

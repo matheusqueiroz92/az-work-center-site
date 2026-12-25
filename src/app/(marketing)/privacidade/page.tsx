@@ -7,6 +7,7 @@ const content = legalPages.privacy;
 export const metadata = createPageMetadata(
   content.seo.title,
   content.seo.description,
+  "/privacidade",
 );
 
 export default function PrivacyPage() {
