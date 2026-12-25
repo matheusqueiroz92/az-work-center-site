@@ -27,6 +27,14 @@ export const contactChannels = [
   },
 ] as const satisfies readonly ContactChannel[];
 
+export const whatsappButton = {
+  label: "Conversar pelo WhatsApp",
+  accessibleLabel: "Conversar pelo WhatsApp (abre em nova aba)",
+  href: `${contactChannels[0].href}?text=${encodeURIComponent(
+    "Olá! Vim pelo site da AZ Work Center e quero conversar.",
+  )}`,
+} as const;
+
 export const contactNeedOptions = [
   {
     kind: "organizar-integrar-processos",
