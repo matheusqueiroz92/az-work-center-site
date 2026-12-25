@@ -674,7 +674,10 @@ describe("solutions routes", () => {
     );
     expect(
       container.querySelectorAll("section[data-surface], header[data-surface]"),
-    ).toHaveLength(6);
+    ).toHaveLength(7);
+    expect(container.querySelectorAll("#produtos-no-ar article")).toHaveLength(
+      2,
+    );
   });
 
   it("abre web e vendas com o caminho da visita", async () => {

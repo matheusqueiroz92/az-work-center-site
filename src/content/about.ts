@@ -307,7 +307,7 @@ export const about = {
       title: "Gildásio e o AZ News",
       paragraphs: [
         "Gildásio faz parte da origem e da formação da empresa. Hoje conduz o AZ News e não atua na operação tecnológica do dia a dia.",
-        "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria. Ele faz parte da história da empresa, mas não integra o portfólio de soluções tecnológicas apresentado neste site.",
+        "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria. Ele faz parte da história da empresa, e o portal foi desenvolvido por nós.",
       ],
     },
   },

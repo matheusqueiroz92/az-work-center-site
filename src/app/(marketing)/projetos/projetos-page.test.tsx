@@ -4,6 +4,7 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ProjectsPage from "@/app/(marketing)/projetos/page";
+import { listPortfolio } from "@/lib/portfolio";
 
 afterEach(() => {
   cleanup();
@@ -16,12 +17,19 @@ describe("página de projetos", () => {
     const { container } = render(<ProjectsPage />);
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelectorAll("article")).toHaveLength(4);
+    expect(container.querySelectorAll("article")).toHaveLength(12);
     for (const name of [
       "Óticas Queiroz",
       "Déborah Queiroz Advocacia",
       "Rebouças & Bulhões",
       "Flowra Care",
+      "Dentyvo",
+      "M. Agendy",
+      "AgroGestão 360",
+      "Robô de demandas",
+      "AZ News",
+      "AABB Eunápolis",
+      "DomiMais",
     ]) {
       expect(container.textContent).toContain(name);
     }
@@ -29,11 +37,15 @@ describe("página de projetos", () => {
     expect(container.querySelector('a[href="/contato"]')).toBeTruthy();
   });
 
-  it("mostra os espaços reservados na prévia", () => {
-    vi.stubEnv("PORTFOLIO_PREVIEW", "1");
+  it("mostra cada projeto publicado em um bloco da página", () => {
     const { container } = render(<ProjectsPage />);
 
-    expect(container.querySelector("#outros-projetos")).toBeTruthy();
-    expect(container.textContent).toContain("Espaço reservado");
+    expect(container.querySelectorAll("article")).toHaveLength(
+      listPortfolio().length,
+    );
+    expect(container.querySelectorAll("#produtos article")).toHaveLength(2);
+    expect(
+      container.querySelectorAll("#reboucas-bulhoes article"),
+    ).toHaveLength(4);
   });
 });

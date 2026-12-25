@@ -14,6 +14,7 @@ function project(
     slug: kind,
     name: "Cliente",
     kind,
+    group: "site",
     summary: "Resumo",
     work: "Site",
     image,

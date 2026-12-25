@@ -1,4 +1,4 @@
-/* Projetos: página /projetos e seção de sites em Web e vendas digitais. */
+/* Projetos: página /projetos e seções de projetos nas páginas de solução. */
 
 [data-portfolio-frame] {
   container-name: portfolio;
@@ -41,7 +41,8 @@
 }
 
 [data-project-text] h2,
-[data-project-text] h3 {
+[data-project-text] h3,
+[data-project-text] h4 {
   margin-top: 0.4rem;
   font-size: var(--type-h3);
   font-weight: 600;
@@ -108,12 +109,53 @@
 }
 
 /* Duas seções claras seguidas: o filete separa projetos e perguntas. */
-#sites-no-ar + [data-solution-close] {
+[data-solution-projects] + [data-solution-close] {
   padding-top: 0;
 }
 
-#sites-no-ar + [data-solution-close] [data-solution-close-frame] {
+[data-solution-projects] + [data-solution-close] [data-solution-close-frame] {
   padding-top: var(--section-space-compact);
+}
+
+[data-partner-lead] {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-partner-systems] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--border);
+}
+
+[data-partner-systems] li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-partner-systems] h3,
+[data-partner-pages] > h3 {
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+[data-partner-systems] p {
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[data-partner-pages] {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+[data-partner-pages] > ul {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-top: 2rem;
 }
 
 [data-web-projects-more] {
@@ -144,6 +186,22 @@
     grid-column: 2;
   }
 
+  [data-partner-lead] [data-project] {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: end;
+  }
+
+  [data-partner-systems] li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 11rem;
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  [data-partner-pages] > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /* A segunda coluna desce para a lista não parecer uma grade de cartões. */
   [data-project-list] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -154,6 +212,16 @@
   [data-project-list] li:nth-child(even) {
     transform: translateY(6rem);
   }
+
+  /* Com número ímpar, o último item fica na coluna que não desce. */
+  [data-project-list]:has(> li:last-child:nth-child(odd)),
+  [data-project-list="pair"] {
+    padding-bottom: 0;
+  }
+
+  [data-project-list="pair"] li:nth-child(even) {
+    transform: none;
+  }
 }
 
 @container solution (min-width: 42rem) {
@@ -162,7 +230,7 @@
     gap: 3.5rem 2rem;
   }
 
-  [data-web-projects] li:first-child {
+  [data-solution-projects="lead"] [data-web-projects] li:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -173,7 +241,10 @@
     gap: 5rem 4rem;
   }
 
-  [data-web-projects] li:first-child [data-project] {
+  [data-solution-projects="lead"]
+    [data-web-projects]
+    li:first-child
+    [data-project] {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     gap: 4rem;
     align-items: end;

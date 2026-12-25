@@ -126,6 +126,12 @@ export const produtosDigitaisMvp = {
       ],
       note: "O formato do acompanhamento é combinado na proposta.",
     },
+    projects: {
+      eyebrow: "Produtos no ar",
+      title: "Conheça plataformas que já desenvolvemos.",
+      text: "Duas plataformas por assinatura, feitas para a rotina de clínicas e consultórios.",
+      allLabel: "Ver todos os projetos",
+    },
     close: {
       faqTitle: "Perguntas frequentes",
       ctaEyebrow: "Próximo passo",

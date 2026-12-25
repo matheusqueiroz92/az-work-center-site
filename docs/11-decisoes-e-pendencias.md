@@ -1166,3 +1166,14 @@ Não confundir com bloqueadores do lançamento do site. Detalhamento em `docs/15
 - Produção: compilação local com `VERCEL_ENV=production`, `SITE_URL` e `ALLOW_INDEXING=true` liberou os buscadores e manteve `/dev/design-system` em 404.
 - Domínio: em 25/12/2026, `azworkcenter.com.br` já é servido pela Vercel com a versão de setembro do `main`, bloqueada para buscadores. Juntar o PR ao `main` publica o site nesse endereço, sem mudança de DNS.
 - Endereços antigos: os sete caminhos do WordPress previstos em `docs/02-arquitetura-de-informacao-e-conteudo.md` redirecionam para a página equivalente ou para a Home (`src/lib/legacy-redirects.ts`).
+
+### Registro — Novos projetos
+
+- Data: 25/12/2026
+- Status: aguardando avaliação de Matheus
+- Contexto: Matheus pediu para incluir M. Agendy e Dentyvo em `/projetos` e em Produtos digitais e SaaS, e para planejar como citar AZ News, os trabalhos para a Rebouças & Bulhões, a AABB Eunápolis e o DomiMais.
+- Decisão proposta: `/projetos` passa a ter blocos: Óticas Queiroz em destaque, Produtos digitais, Rebouças & Bulhões (um bloco para os sete trabalhos do mesmo cliente) e Sites e outros trabalhos. Produtos digitais e SaaS ganha a seção "Produtos no ar".
+- AZ News: aparece como portal desenvolvido pela empresa, com operação própria, e não como cliente. O texto de Sobre foi ajustado, porque dizia que o AZ News não fazia parte do portfólio.
+- Robô de demandas: o case era anônimo em Automação. O bloco da Rebouças & Bulhões agora o associa ao escritório, a pedido de Matheus. Falta confirmar a autorização do cliente.
+- Textos: descrevem só o que os próprios sites mostram. Números de uso e depoimentos dos produtos não foram repetidos. O Dentyvo aparece como pré-lançamento, como no site dele.
+- Telas: capturadas em 25/12/2026, sem avisos de cookies e balões. No M. Agendy, o selo "40% menos faltas" foi ocultado por não ter fonte. As plataformas de acesso restrito não têm tela nem link.

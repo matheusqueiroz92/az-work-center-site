@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { productHeroArt } from "@/content/solutions/hero-art";
+import { listPortfolioGroup } from "@/lib/portfolio";
 import type { ProductNarrative, SolutionPage } from "@/types/content";
 
 import {
@@ -13,6 +14,7 @@ import {
 } from "./produtos-phase-screens";
 import { SolutionClose } from "./solution-close";
 import { SolutionHero } from "./solution-hero";
+import { SolutionProjects } from "./solution-projects";
 
 import "@/styles/produtos-digitais.css";
 
@@ -34,6 +36,11 @@ export function ProdutosSections({ solution }: { solution: SolutionPage }) {
       <ProductPhases content={narrative.phases} />
       <ProductSituations content={narrative.situations} />
       <AfterLaunch content={narrative.afterLaunch} />
+      <SolutionProjects
+        id="produtos-no-ar"
+        content={narrative.projects}
+        projects={listPortfolioGroup("produto")}
+      />
       <SolutionClose solution={solution} content={narrative.close} />
     </>
   );

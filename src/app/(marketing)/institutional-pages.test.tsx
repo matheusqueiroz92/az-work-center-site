@@ -77,9 +77,7 @@ describe("institutional pages", () => {
     expect(text).toContain(
       "O AZ News é uma vertente de comunicação e mídia ligada à trajetória da AZ Work Center, conduzida por Gildásio e com operação própria.",
     );
-    expect(text).toContain(
-      "não integra o portfólio de soluções tecnológicas apresentado neste site",
-    );
+    expect(text).toContain("o portal foi desenvolvido por nós");
     expect(text).not.toMatch(/não é cliente da AZ Work Center/i);
     expect(queryByText(/bacharel|certificado|linkedin/i)).toBeNull();
     expect(

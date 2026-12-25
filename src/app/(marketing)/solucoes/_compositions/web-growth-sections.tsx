@@ -3,14 +3,13 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { ProjectEntry } from "@/components/portfolio/project-entry";
-import { TextLink } from "@/components/ui/text-link";
 import { listWebPortfolio } from "@/lib/portfolio";
 import { webGrowthHeroArt } from "@/content/solutions/hero-art";
 import type { SolutionPage, WebNarrative } from "@/types/content";
 
 import { SolutionClose } from "./solution-close";
 import { SolutionHero } from "./solution-hero";
+import { SolutionProjects } from "./solution-projects";
 import { CampaignScreen, SiteScreen, StoreScreen } from "./web-format-screens";
 
 import "@/styles/web-vendas.css";
@@ -34,7 +33,12 @@ export function WebGrowthSections({ solution }: { solution: SolutionPage }) {
       <WebFormats content={narrative.formats} />
       <TrafficBase content={narrative.traffic} />
       <WebMethod content={narrative.method} />
-      <WebProjects content={narrative.projects} />
+      <SolutionProjects
+        id="sites-no-ar"
+        content={narrative.projects}
+        projects={listWebPortfolio()}
+        lead
+      />
       <SolutionClose solution={solution} content={narrative.close} />
     </>
   );
@@ -222,60 +226,6 @@ function WebMethod({ content }: { content: WebNarrative["method"] }) {
             </li>
           ))}
         </ol>
-      </Container>
-    </Section>
-  );
-}
-
-/* Sem projetos publicados, a seção não aparece. */
-function WebProjects({ content }: { content: WebNarrative["projects"] }) {
-  const projects = listWebPortfolio();
-
-  if (projects.length === 0) {
-    return null;
-  }
-
-  return (
-    <Section
-      id="sites-no-ar"
-      surface="light"
-      spacing="default"
-      aria-labelledby="sites-titulo"
-    >
-      <Container data-solution-frame="">
-        <div data-solution-intro="">
-          <SectionHeading
-            id="sites-titulo"
-            as="h2"
-            size="h2"
-            maxWidth="editorial"
-            eyebrow={content.eyebrow}
-            title={content.title}
-          />
-          <p className="text-body-lg text-muted-foreground max-w-content">
-            {content.text}
-          </p>
-        </div>
-
-        <ul data-web-projects="">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <ProjectEntry
-                project={project}
-                sizes="(min-width: 64rem) 46rem, 92vw"
-              />
-            </li>
-          ))}
-        </ul>
-
-        <p data-web-projects-more="">
-          <TextLink
-            href="/projetos"
-            className="min-h-touch inline-flex items-center font-semibold"
-          >
-            {content.allLabel}
-          </TextLink>
-        </p>
       </Container>
     </Section>
   );

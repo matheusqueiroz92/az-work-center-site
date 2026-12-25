@@ -11,11 +11,13 @@ export function ProjectEntry({
   sizes,
   priority = false,
   headingLevel: Heading = "h3",
+  title = project.name,
 }: {
   project: PortfolioProject;
   sizes: string;
   priority?: boolean;
-  headingLevel?: "h2" | "h3";
+  headingLevel?: "h2" | "h3" | "h4";
+  title?: string;
 }) {
   return (
     <article data-project={project.kind}>
@@ -33,10 +35,10 @@ export function ProjectEntry({
       </div>
       <div data-project-text="">
         <p data-project-kind="">{portfolioKindLabels[project.kind]}</p>
-        <Heading>{project.name}</Heading>
+        <Heading>{title}</Heading>
         <p>{project.summary}</p>
         <p data-project-work="">
-          <span>{projectsPage.list.workLabel}</span>
+          <span>{projectsPage.workLabel}</span>
           {project.work}
         </p>
         <ul>
@@ -48,7 +50,7 @@ export function ProjectEntry({
                 className="min-h-touch inline-flex items-center"
               >
                 {link.label}
-                <span className="sr-only">: {project.name}</span>
+                <span className="sr-only">: {title}</span>
               </TextLink>
             </li>
           ))}

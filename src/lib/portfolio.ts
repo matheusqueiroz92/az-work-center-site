@@ -21,6 +21,12 @@ export function listPortfolio(
   );
 }
 
+export function listPortfolioGroup(
+  group: PortfolioProject["group"],
+): PortfolioProject[] {
+  return listPortfolio().filter((project) => project.group === group);
+}
+
 /* Até três projetos, um por formato apresentado na página Web. */
 export function listWebPortfolio(
   list?: readonly PortfolioProject[],

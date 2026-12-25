@@ -185,6 +185,7 @@ export type ProductNarrative = {
     steps: readonly [EditorialItem, EditorialItem, EditorialItem];
     note: string;
   };
+  projects: SolutionProjectsContent;
   close: SolutionCloseContent;
 };
 
@@ -222,12 +223,7 @@ export type WebNarrative = {
     deliveryLabel: string;
     steps: readonly (EditorialItem & { delivery: string })[];
   };
-  projects: {
-    eyebrow: string;
-    title: string;
-    text: string;
-    allLabel: string;
-  };
+  projects: SolutionProjectsContent;
   close: SolutionCloseContent;
 };
 
@@ -309,10 +305,29 @@ export type ServicePreview = {
   homeSummary: string;
 };
 
+export type SolutionProjectsContent = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  allLabel: string;
+};
+
 export type PortfolioProject = {
   slug: string;
   name: string;
-  kind: "site" | "campanha" | "loja" | "sistema" | "saas" | "automacao";
+  kind:
+    | "site"
+    | "campanha"
+    | "loja"
+    | "portal"
+    | "jogo"
+    | "sistema"
+    | "saas"
+    | "automacao";
+  /** Bloco da página /projetos em que o projeto aparece. */
+  group: "destaque" | "produto" | "parceria" | "site";
+  /** Nome usado dentro do bloco da parceria, onde o cliente já está no título. */
+  partnerLabel?: string;
   summary: string;
   work: string;
   image?: { src: string; alt: string; width: number; height: number };
