@@ -49,7 +49,7 @@ function FooterNavGroup({
             <TextLink
               href={item.href}
               openInNewTab={!isInternalHref(item.href)}
-              className="min-h-touch inline-flex max-w-full min-w-0 flex-wrap items-center gap-2"
+              className="min-h-touch inline-flex max-w-full min-w-0 items-center gap-1.5 sm:gap-2"
             >
               <SocialLinkIcon href={item.href} />
               {item.label}
@@ -96,7 +96,7 @@ export function SiteFooter() {
 
           <div
             data-footer-navigation
-            className="grid w-full grid-cols-3 items-start gap-x-6 md:w-max md:max-w-full md:grid-cols-[max-content_max-content_max-content] md:justify-items-start md:gap-x-10 md:justify-self-end lg:gap-x-16"
+            className="grid w-full grid-cols-3 items-start gap-x-4 sm:gap-x-6 md:w-max md:max-w-full md:grid-cols-[max-content_max-content_max-content] md:justify-items-start md:gap-x-10 md:justify-self-end lg:gap-x-16"
           >
             <FooterNavGroup
               label="Empresa"

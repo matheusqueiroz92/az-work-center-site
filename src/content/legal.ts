@@ -262,7 +262,7 @@ export const legalPages = {
         ],
       },
       {
-        id: "conteudo",
+        id: "marcas",
         title: "Textos, imagens e marcas",
         paragraphs: [
           "Os textos, as ilustrações, o código e a marca AZ Work Center pertencem à empresa ou são usados com autorização. Você pode citar trechos com indicação da fonte. Para outros usos, peça autorização.",
